@@ -188,6 +188,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "Who could you support today, as the Philippians supported Paul?",
     },
   },
+  32: {
+    titre: { fr: "La dette clouée", en: "The debt nailed to the cross" },
+    reference: "Colossiens 2",
+    duree: "2 min 02",
+    question: {
+      fr: "Quelle dette continuez-vous de relire, alors que Dieu l'a clouée à la croix ?",
+      en: "Which debt do you keep rereading, when God has nailed it to the cross?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;
