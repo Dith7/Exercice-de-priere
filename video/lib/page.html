@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts/dm-local.css">
+<style>
+  :root {
+    --vert: #03615d; --vert-fonce: #024542; --carte: #0f5a55; --or: #f2a91e; --or-clair: #f6c75a;
+    --encre: #17302d; --fond-bas: #eef2ec; --creme: #fbf6ea;
+    --serif: "DM Serif Display", Georgia, serif; --texte: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 720px; height: 1280px; overflow: hidden; background: #000; font-family: var(--texte); }
+  #scene { position: absolute; left: 0; top: 0; width: 720px; height: 1000px; overflow: hidden; }
+  #scene.plein { height: 1280px; }
+  #scene svg { position: absolute; inset: 0; width: 720px; height: 1000px; }
+  #scene.plein svg { height: 1280px; }
+  #voile { position: absolute; left: 0; top: 0; width: 720px; height: 1000px; background: #0b1614; opacity: 0; pointer-events: none; }
+  #logo { position: absolute; left: 50%; top: 26px; width: 168px; transform: translateX(-50%); }
+  .pill { position: absolute; left: 50%; top: 142px; transform: translateX(-50%); white-space: nowrap; padding: 7px 18px; border-radius: 999px;
+    background: #fff; color: var(--vert-fonce); font: 700 15px/1.2 var(--texte); letter-spacing: .07em; text-transform: uppercase; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .pill.or { background: var(--or); color: #3a2600; }
+  #citation { position: absolute; left: 34px; right: 34px; top: 160px; padding: 22px 26px 18px; border-radius: 26px; background: rgba(2,69,66,.94); text-align: center; }
+  #citation p { font: italic 400 36px/1.2 var(--serif); color: var(--or-clair); }
+  #citation small { display: block; margin-top: 10px; font: 700 16px var(--texte); letter-spacing: .08em; color: #fff; text-transform: uppercase; }
+  #carte { position: absolute; left: 36px; right: 36px; top: 380px; padding: 22px 26px 24px 30px; border-radius: 16px; background: #fffdf7;
+    border-left: 9px solid var(--or); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  #carte em { display: block; font: italic 400 20px var(--serif); color: #b07a12; margin-bottom: 6px; }
+  #carte p { font: 400 34px/1.22 var(--serif); color: var(--vert-fonce); white-space: pre-line; }
+  #bas { position: absolute; left: 0; top: 1000px; width: 720px; height: 280px; background: var(--fond-bas); }
+  #sous { position: absolute; left: 34px; right: 34px; top: 30px; min-height: 150px; padding: 18px 26px; border-radius: 22px; background: var(--carte);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+  #sous .entete { display: flex; gap: 10px; align-items: center; justify-content: center; }
+  #sous .tag { padding: 4px 12px; border-radius: 999px; font: 700 14px var(--texte); letter-spacing: .06em; text-transform: uppercase; }
+  #sous .tag.deb { background: #f2c47a; color: #4a2c00; }
+  #sous .tag.paul { background: #a9b3ea; color: #1d2452; }
+  #sous .tag.femme { background: #f0a7a0; color: #4a1410; }
+  #sous .ref { font: 700 15px var(--texte); color: var(--or-clair); letter-spacing: .03em; }
+  #sous .txt { font: 600 24px/1.35 var(--texte); color: #fff; }
+  #sous .txt.perso { font-style: italic; font-weight: 500; }
+  #sous .txt.paul { color: var(--or-clair); }
+  #noir { position: absolute; inset: 0; background: #000; opacity: 0; }
+  .cache { display: none !important; }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="voile"></div>
+<img id="logo" src="../logo.png" alt="">
+<div id="pill" class="pill cache"></div>
+<div id="citation" class="cache"><p></p><small></small></div>
+<div id="carte" class="cache"><em>À retenir</em><p></p></div>
+<div id="bas"><div id="sous" class="cache"><div class="entete"></div><div class="txt"></div></div></div>
+<div id="noir"></div>
+<script src="personnages.js"></script>
+<script>
+// ---------- Outils d'animation ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lisse = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const entre = (t, a, d) => lisse((t - a) / d);
+const SCENES = {};       // rempli par le fichier du jour
+let TL = null;           // chronologie (timeline.json)
+const PLEIN = new Set(["fin"]);
+const AVANCE = 0.45;     // la scène change un peu avant la voix
+
+/** La bouche s'ouvre et se ferme pendant que ce personnage parle. */
+function boucheDe(ctx, voix, repos = "sourire") {
+  const l = ctx.ligneVoix;
+  if (!l || l.voix !== voix) return repos;
+  return Math.sin(ctx.t * 17) + Math.sin(ctx.t * 7.3) * 0.6 > -0.2 ? "parle" : repos === "sourire" ? "grave" : repos;
+}
+/** Clignement d'yeux régulier, décalé par personnage. */
+function yeuxDe(ctx, graine, base = "ouverts") {
+  const p = (ctx.t + graine * 1.37) % 3.9;
+  return p < 0.13 ? "fermes" : base;
+}
+/** Petite respiration : décalage vertical. */
+const souffle = (ctx, graine = 0) => Math.sin(ctx.t * 1.6 + graine) * 2.2;
+
+function sceneSvg(nom, ctx, plein) {
+  const h = plein ? 1280 : 1000;
+  const zoom = 1 + Math.min(ctx.lt, 30) * 0.0016;
+  const contenu = SCENES[nom](ctx);
+  return `<svg viewBox="0 0 720 ${h}" xmlns="http://www.w3.org/2000/svg"><g transform="translate(360 ${h / 2}) scale(${zoom}) translate(-360 -${h / 2})">${contenu}</g></svg>`;
+}
+
+function indexScene(t) {
+  let k = 0;
+  TL.lignes.forEach((l, i) => {
+    const avance = i > 0 && TL.lignes[i - 1].scene !== l.scene ? AVANCE : 0.15;
+    if (l.debut - avance <= t) k = i;
+  });
+  return k;
+}
+
+function renderAt(t) {
+  const L = TL.lignes;
+  const k = indexScene(t);
+  const ligne = L[k];
+  // Début de la scène courante (première ligne consécutive de la même scène)
+  let d = k; while (d > 0 && L[d - 1].scene === ligne.scene) d--;
+  const debutScene = d === 0 ? 0 : L[d].debut - AVANCE;
+  const ligneVoix = L.find((l) => t >= l.debut && t <= l.fin) || null;
+  const ctx = { t, lt: t - debutScene, ligne, ligneVoix, k,
+    fxDebut: (fx) => { const i = L.findIndex((l) => l.fx === fx && l.scene === ligne.scene); return i < 0 ? Infinity : L[i].debut; },
+    ligneDebut: (i) => L[i].debut };
+  const plein = PLEIN.has(ligne.scene);
+  const sc = document.getElementById("scene");
+  sc.className = plein ? "plein" : "";
+  let html = sceneSvg(ligne.scene, ctx, plein);
+  // Fondu avec la scène précédente
+  if (d > 0) {
+    const fondu = clamp((t - debutScene) / 0.55);
+    if (fondu < 1) {
+      const p = L[d - 1];
+      let dp = d - 1; while (dp > 0 && L[dp - 1].scene === p.scene) dp--;
+      const ctxP = { ...ctx, ligne: p, lt: t - (dp === 0 ? 0 : L[dp].debut - AVANCE) };
+      const pleinP = PLEIN.has(p.scene);
+      html = `<div style="position:absolute;inset:0;opacity:1">${sceneSvg(p.scene, ctxP, pleinP)}</div><div style="position:absolute;inset:0;opacity:${fondu}">${html}</div>`;
+    }
+  }
+  sc.innerHTML = html;
+
+  // Logo : il apparaît au tout début, et se cache sur l'écran final.
+  const logo = document.getElementById("logo");
+  logo.style.opacity = plein ? 0 : entre(t, 0.2, 0.8);
+
+  // Pastille
+  const pill = document.getElementById("pill");
+  if (ligne.pill && !plein) {
+    pill.className = "pill" + (ligne.pillStyle === "or" ? " or" : "");
+    pill.textContent = ligne.pill;
+    const prem = L.findIndex((l) => l.pill === ligne.pill && l.scene === ligne.scene);
+    pill.style.opacity = entre(t, L[prem].debut - 0.4, 0.4);
+  } else pill.className = "pill cache";
+
+  // Citation en haut
+  const cit = document.getElementById("citation");
+  if (ligne.citation && t >= ligne.debut - 0.1) {
+    cit.className = ""; cit.querySelector("p").textContent = ligne.citation; cit.querySelector("small").textContent = ligne.ref || "";
+    cit.style.opacity = entre(t, ligne.debut + 1.5, 0.5);
+    pill.style.opacity = Math.min(Number(pill.style.opacity || 1), 1 - Number(cit.style.opacity));
+  } else cit.className = "cache";
+
+  // Carte « À retenir »
+  const carte = document.getElementById("carte"), voile = document.getElementById("voile");
+  if (ligne.carte && !plein) {
+    const a = entre(t, ligne.debut + 0.2, 0.5);
+    carte.className = ""; carte.querySelector("p").textContent = ligne.carte;
+    carte.style.opacity = a; carte.style.transform = `translateY(${(1 - a) * 30}px)`;
+    voile.style.opacity = a * 0.45;
+  } else { carte.className = "cache"; voile.style.opacity = 0; }
+
+  // Sous-titres
+  const sous = document.getElementById("sous"), bas = document.getElementById("bas");
+  bas.style.display = plein ? "none" : "block";
+  let chunk = null, lc = null;
+  for (const l of L) for (const s of l.sous) if (t >= s.debut - 0.05) { chunk = s; lc = l; }
+  if (!plein && chunk && lc && t <= lc.fin + 0.9 && L.indexOf(lc) <= k) {
+    sous.className = "";
+    const ent = sous.querySelector(".entete");
+    const tag = lc.tag ? `<span class="tag ${lc.voix}">${lc.tag}</span>` : "";
+    const ref = lc.ref ? `<span class="ref">${lc.ref}</span>` : "";
+    ent.innerHTML = tag + ref; ent.style.display = tag || ref ? "flex" : "none";
+    const txt = sous.querySelector(".txt");
+    txt.className = "txt" + (lc.voix === "narr" ? "" : " perso") + (lc.voix === "paul" ? " paul" : "");
+    txt.textContent = chunk.texte;
+  } else sous.className = "cache";
+
+  document.getElementById("noir").style.opacity = entre(t, TL.duree - 0.9, 0.8);
+}
+</script>
+<script src="SCENES_DU_JOUR"></script>
+</body>
+</html>

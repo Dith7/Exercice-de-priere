@@ -1,0 +1,144 @@
+// Personnages de « Parole en Scène », dessinés en SVG (repris de l'artefact « Théâtre du jour »).
+// Repère d'un personnage debout : 240 × 460, pieds à y = 450, centre x = 120.
+// Les bras tournent autour de l'épaule : 0° = le long du corps, 90° = tendu à l'horizontale vers l'avant.
+
+const PEAU = { brun: "#a86a43", clair: "#c08458", fonce: "#8a5434" };
+
+const CASTING = {
+  jesus: { peau: PEAU.brun, robe: "#f1e9da", robeOmbre: "#d9ccb4", manteau: "#9b3b2f", cheveux: "#2a1c14", barbeCourte: true, crepus: true, aureole: true },
+  samaritaine: { peau: PEAU.clair, robe: "#c98a3e", robeOmbre: "#a9702c", voile: "#2f6f7a", voileOmbre: "#245863", ceinture: "#7a3324", femme: true, boucles: true },
+  villageois: { peau: PEAU.fonce, robe: "#5f7f99", robeOmbre: "#4c6880", turban: "#e8dcc4", cheveux: "#2a1d15", barbe: true },
+  villageoise: { peau: PEAU.brun, robe: "#4f8a5b", robeOmbre: "#3f7049", voile: "#c2703d", voileOmbre: "#a65a2c", femme: true },
+  nicodeme: { peau: PEAU.clair, robe: "#3d4f7a", robeOmbre: "#2f3e62", manteau: "#6b5a8e", turban: "#efe4cf", cheveux: "#7d7d7d", barbe: true, barbeGrise: true },
+  // Ajouts pour les jours suivants
+  paul: { peau: PEAU.brun, robe: "#33467a", robeOmbre: "#27375f", manteau: "#8a5a2b", cheveux: "#24170f", barbe: true },
+  debiteur: { peau: PEAU.fonce, robe: "#a37b4c", robeOmbre: "#86633a", ceinture: "#5b3a22", cheveux: "#22160f", barbeCourte: true, crepus: true },
+  creancier: { peau: PEAU.clair, robe: "#8e2f2a", robeOmbre: "#73231f", manteau: "#d29b3c", turban: "#efe4cf", cheveux: "#3a2a1e", barbe: true },
+};
+
+const CRUCHE_SVG = `<path d="M78 20h44v18c34 12 52 46 52 92c0 52-30 88-74 92c-44-4-74-40-74-92c0-46 18-80 52-92z" fill="#c2703d"/><path d="M78 20h44" stroke="#8f4a22" stroke-width="10" stroke-linecap="round"/><path d="M152 62c30 0 38 40 12 60" stroke="#a65a2c" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M40 120c10 30 30 50 60 56" stroke="#e19a64" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6"/><path d="M30 104h140" stroke="#8f4a22" stroke-width="5" opacity=".5"/>`;
+
+// Petit papier tenu en main (reconnaissance de dette) ; barre = barré en rouge.
+function papierSvg(barre) {
+  const lignes = [16, 26, 36, 46].map((y) => `<path d="M10 ${y}h${y === 46 ? 22 : 40}" stroke="#8a6f4a" stroke-width="3" stroke-linecap="round"/>`).join("");
+  const croix = barre ? `<path d="M4 6L56 62M56 6L4 62" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>` : "";
+  return `<g transform="rotate(-8)"><rect x="0" y="0" width="60" height="68" rx="4" fill="#f3e6c4" stroke="#cbb68a" stroke-width="2"/>${lignes}<path d="M34 56q6 -8 10 0t10 -2" stroke="#2b2b55" stroke-width="2.5" fill="none"/>${croix}</g>`;
+}
+
+function bouche(etat, x, y) {
+  if (etat === "parle") return `<ellipse cx="${x}" cy="${y + 2}" rx="7" ry="6" fill="#5c1f17"/><path d="M${x - 5} ${y + 5}q5 3 10 0" fill="#d9776a"/>`;
+  if (etat === "o") return `<ellipse cx="${x}" cy="${y + 3}" rx="5.5" ry="7.5" fill="#5c1f17"/>`;
+  if (etat === "grave") return `<path d="M${x - 8} ${y + 3}h16" stroke="#5c1f17" stroke-width="3.5" stroke-linecap="round"/>`;
+  if (etat === "triste") return `<path d="M${x - 8} ${y + 6}q8 -7 16 0" fill="none" stroke="#5c1f17" stroke-width="3.5" stroke-linecap="round"/>`;
+  return `<path d="M${x - 9} ${y}q9 9 18 0" fill="none" stroke="#5c1f17" stroke-width="3.5" stroke-linecap="round"/>`;
+}
+
+function yeux(etat, femme) {
+  if (etat === "fermes") return `<path d="M100 104q6 5 12 0M128 104q6 5 12 0" stroke="#1f1a17" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  const cils = femme ? `<path d="M100 98l-3-3M140 98l3-3" stroke="#1f1a17" stroke-width="2.5" stroke-linecap="round"/>` : "";
+  const r = etat === "surpris" ? 6.5 : 5.5;
+  return `<ellipse cx="106" cy="104" rx="4.8" ry="${r}" fill="#1f1a17"/><ellipse cx="134" cy="104" rx="4.8" ry="${r}" fill="#1f1a17"/>
+    <circle cx="107.6" cy="101.8" r="1.6" fill="#fff"/><circle cx="135.6" cy="101.8" r="1.6" fill="#fff"/>${cils}`;
+}
+
+function sourcils(etat, couleur) {
+  const dy = etat === "surpris" ? -6 : etat === "triste" ? 0 : -2;
+  const inc = etat === "triste" ? 4 : 0;
+  return `<path d="M98 ${92 + dy + inc}q8 -5 15 -1M127 ${91 + dy}q7 -4 15 1" stroke="${couleur}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+}
+
+function bras(c, cote, angle, objet) {
+  // cote : -1 = bras arrière (gauche à l'écran), 1 = bras avant
+  const px = cote < 0 ? 90 : 150, py = 180;
+  const manche = c.manteau && cote < 0 ? c.manteau : c.robe;
+  let contenu = "";
+  if (objet === "cruche") contenu = `<g transform="rotate(${angle * cote} 0 0) translate(-6 70) scale(.42)">${CRUCHE_SVG}</g>`;
+  if (objet === "papier" || objet === "papierBarre") contenu = `<g transform="rotate(${angle * cote} 0 0) translate(-20 92)">${papierSvg(objet === "papierBarre")}</g>`;
+  if (objet === "plume") contenu = `<g transform="rotate(${angle * cote} 0 0) translate(-2 96)"><path d="M0 0l26 -46q4 8 -2 16z" fill="#f4efe2" stroke="#b9ad92" stroke-width="2"/></g>`;
+  return `<g transform="rotate(${-angle * cote} ${px} ${py})">
+    <path d="M${px - 13} ${py - 4}h26l4 96c0 8-34 8-34 0z" fill="${manche}"/>
+    <circle cx="${px}" cy="${py + 104}" r="12" fill="${c.peau}"/>
+    <g transform="translate(${px} ${py})">${contenu}</g>
+  </g>`;
+}
+
+/**
+ * o : { qui, brasArriere, brasAvant (degrés), bouche, yeux, sourcils, assis, objet, objetArriere, tete (degrés d'inclinaison) }
+ * Renvoie le contenu SVG d'un personnage tourné vers la droite, dans le repère 240 × 460.
+ */
+function personnage(o) {
+  const c = CASTING[o.qui];
+  const assis = Boolean(o.assis);
+  const dy = assis ? 60 : 0;
+  const tete = o.tete || 0;
+
+  // Assis : le buste descend de 60, la cuisse part vers l'avant, la jambe tombe jusqu'au sol.
+  const robe = assis
+    ? `<ellipse cx="150" cy="446" rx="18" ry="7" fill="#6b4f2e"/><ellipse cx="204" cy="446" rx="20" ry="7" fill="#6b4f2e"/>
+       <path d="M88 230q32 -10 64 0l8 88h38q16 0 18 22l8 100q-50 10-98 2l2 -88h-46q-8 -60 6 -124z" fill="${c.robe}"/>
+       <path d="M176 352l8 92q-20 2-40 0l2 -92z" fill="${c.robeOmbre}" opacity=".5"/>
+       <path d="M128 352q40 6 84 -6" stroke="${c.robeOmbre}" stroke-width="4" fill="none" opacity=".7"/>`
+    : `<path d="M88 168q32 -10 64 0l24 272q-56 14-112 0z" fill="${c.robe}"/>
+       <path d="M120 200l4 240q-30 2-60 -2z" fill="${c.robeOmbre}" opacity=".45"/>
+       <ellipse cx="100" cy="446" rx="20" ry="7" fill="#6b4f2e"/><ellipse cx="146" cy="446" rx="20" ry="7" fill="#6b4f2e"/>`;
+  const manteau = c.manteau
+    ? (assis
+      ? `<path d="M150 230q-40 50 -66 100l-10 -6q24 -50 62 -98z" fill="${c.manteau}"/><rect x="80" y="318" width="70" height="16" rx="8" fill="${c.manteau}"/>`
+      : `<path d="M150 170q-50 70 -86 262l-10 -6q30 -150 70 -258z" fill="${c.manteau}"/>`)
+    : "";
+  const ceinture = c.ceinture && !assis ? `<path d="M80 262q40 10 80 0v14q-40 10-80 0z" fill="${c.ceinture}"/>` : "";
+
+  const cheveuxArriere = c.cheveuxLongs
+    ? `<path d="M80 112q-2 -52 40 -54q42 2 40 54l4 54q-14 -8 -18 -40q-26 -20 -52 0q-4 32-18 40z" fill="${c.cheveux}"/>`
+    : "";
+  const voileArriere = c.voile ? `<path d="M74 118q-4 -66 46 -68q50 2 46 68l14 70q-60 16-120 0z" fill="${c.voileOmbre}"/>` : "";
+  const visage = `<rect x="110" y="134" width="20" height="34" rx="8" fill="${c.peau}"/>
+    <circle cx="120" cy="110" r="36" fill="${c.peau}"/>
+    <ellipse cx="86" cy="112" rx="6" ry="9" fill="${c.peau}"/>`;
+  const barbe = c.barbeCourte
+    ? `<path d="M86 112q2 30 18 38q8 4 16 4q8 0 16 -4q16 -8 18 -38q-4 22-14 28q-10 6-20 6q-10 0-20 -6q-10 -6-14 -28z" fill="${c.cheveux}" opacity=".92"/>`
+    : c.barbe
+      ? `<path d="M88 116q2 38 32 42q30 -4 32 -42q-8 22-32 22q-24 0-32 -22z" fill="${c.barbeGrise ? "#9a9a9a" : c.cheveux}"/>`
+      : "";
+  const boucle = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c.cheveux}"/>`;
+  const crepusArriere = c.crepus
+    ? `<ellipse cx="120" cy="92" rx="50" ry="44" fill="${c.cheveux}"/>` +
+      Array.from({ length: 16 }, (_, i) => { const a = Math.PI * (0.95 + (i / 15) * 1.1); return boucle(120 + Math.cos(a) * 48, 94 + Math.sin(a) * 42, 11); }).join("")
+    : "";
+  const crepusAvant = c.crepus
+    ? `<path d="M84 100q4 -34 36 -36q32 2 36 36q-8 -14 -18 -16q-6 6 -18 4q-12 2 -18 -4q-10 2 -18 16z" fill="${c.cheveux}"/>` +
+      [[92, 82, 8], [104, 74, 8], [118, 70, 8], [132, 72, 8], [146, 80, 8]].map(([x, y, r]) => boucle(x, y, r)).join("")
+    : "";
+  const aureole = c.aureole
+    ? `<circle cx="120" cy="96" r="70" fill="#ffd27a" opacity=".28"/><circle cx="120" cy="96" r="62" fill="none" stroke="#f2b93a" stroke-width="5" opacity=".9"/>`
+    : "";
+  const cheveuxCourts = !c.crepus && !c.turban && !c.voile && c.cheveux
+    ? `<path d="M84 104q2 -40 36 -42q34 2 36 42q-6 -20 -16 -24q-20 8 -40 0q-12 6-16 24z" fill="${c.cheveux}"/>`
+    : "";
+  const cheveuxAvant = c.cheveuxLongs ? `<path d="M85 104q6 -36 35 -36q29 0 35 36q-14 -20 -35 -20q-21 0-35 20z" fill="${c.cheveux}"/>` : "";
+  const turban = c.turban ? `<path d="M82 98q4 -40 38 -42q34 2 38 42q-38 -14-76 0z" fill="${c.turban}"/><path d="M84 92q36 -12 72 0" stroke="#cdbf9f" stroke-width="5" fill="none"/>` : "";
+  const voileAvant = c.voile ? `<path d="M80 108q2 -54 40 -56q38 2 40 56q-10 -34 -40 -34q-30 0-40 34z" fill="${c.voile}"/>` : "";
+  const boucles = c.boucles ? `<circle cx="86" cy="124" r="4" fill="#f2b93a"/>` : "";
+  const nez = `<path d="M121 108q5 9 -1 12" stroke="${c.peau === PEAU.fonce ? "#6b3f24" : "#8a5434"}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  const joues = c.femme ? `<circle cx="100" cy="120" r="6" fill="#e0866e" opacity=".35"/><circle cx="140" cy="120" r="6" fill="#e0866e" opacity=".35"/>` : "";
+
+  return `<g>
+    <g transform="translate(0 ${dy}) rotate(${tete} 120 150)">${aureole}${crepusArriere}</g>
+    <g transform="translate(0 ${dy})">${voileArriere}${cheveuxArriere}${bras(c, -1, o.brasArriere || 0, o.objetArriere)}</g>
+    <g>${robe}</g>
+    ${manteau}${ceinture}
+    <g transform="translate(0 ${dy}) rotate(${tete} 120 150)">
+      ${visage}${barbe}${joues}${nez}
+      ${yeux(o.yeux || "ouverts", c.femme)}
+      ${sourcils(o.sourcils || o.yeux, c.barbeGrise ? "#7d7d7d" : "#2a1d15")}
+      ${bouche(o.bouche || "sourire", 120, c.barbe ? 128 : c.barbeCourte ? 130 : 126)}
+      ${cheveuxCourts}${cheveuxAvant}${crepusAvant}${turban}${voileAvant}${boucles}
+    </g>
+    <g transform="translate(0 ${dy})">${bras(c, 1, o.brasAvant || 0, o.objet)}</g>
+  </g>`;
+}
+
+/** Un personnage placé dans une scène : x, y = position des pieds ; sens = 1 vers la droite, -1 vers la gauche. */
+function place(o, x, y, echelle = 1, sens = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${echelle * sens} ${echelle}) translate(-120 -450)">${personnage(o)}</g>`;
+}

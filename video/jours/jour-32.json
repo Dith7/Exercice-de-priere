@@ -1,0 +1,119 @@
+{
+ "jour": 32,
+ "titre": "La dette clouée",
+ "reference": "Colossiens 2",
+ "question": "Quelle dette continuez-vous de relire, alors que Dieu l'a clouée à la croix ?",
+ "lignes": [
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "ref": "Colossiens 2.14",
+   "texte": "« Il a effacé l'acte qui nous condamnait, en le clouant à la croix. » Paul écrit cela aux Colossiens. Mais de quel acte parle-t-il ?"
+  },
+  {
+   "scene": "grec",
+   "voix": "narr",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "texte": "Le saviez-vous ? Le mot grec est cheirographon : littéralement, un écrit de la main.",
+   "dire": "Le saviez-vous ? Le mot grec est khéirographone : littéralement, un écrit de la main."
+  },
+  {
+   "scene": "papier",
+   "voix": "narr",
+   "pill": "Une reconnaissance de dette",
+   "texte": "C'était une reconnaissance de dette. Celui qui empruntait l'écrivait et la signait lui-même, de sa propre main."
+  },
+  {
+   "scene": "maison",
+   "voix": "deb",
+   "pill": "À Colosses",
+   "tag": "Un débiteur raconte",
+   "texte": "J'ai emprunté pour nourrir ma famille. Au bas du papier, j'ai écrit mon nom, de ma main."
+  },
+  {
+   "scene": "porte",
+   "voix": "deb",
+   "pill": "On frappe à la porte",
+   "tag": "Un débiteur raconte",
+   "texte": "Chaque fois qu'on frappait à ma porte, je pensais à ce papier. Il disait vrai : je devais, et je ne pouvais pas payer."
+  },
+  {
+   "scene": "porte",
+   "voix": "narr",
+   "pill": "On frappe à la porte",
+   "texte": "Tant que ce papier existait, la dette restait. Impossible de la nier : elle était signée de sa main."
+  },
+  {
+   "scene": "prison",
+   "voix": "narr",
+   "pill": "Paul écrit aux Colossiens",
+   "texte": "Paul reprend cette image pour parler de nos fautes devant Dieu."
+  },
+  {
+   "scene": "prison",
+   "voix": "paul",
+   "pill": "Paul écrit aux Colossiens",
+   "tag": "Paul, dans sa lettre",
+   "ref": "Colossiens 2.13",
+   "texte": "Vous qui étiez morts par vos offenses, il vous a rendus à la vie avec lui, en nous faisant grâce pour toutes nos offenses ;"
+  },
+  {
+   "scene": "prison",
+   "voix": "paul",
+   "pill": "Paul écrit aux Colossiens",
+   "tag": "Paul, dans sa lettre",
+   "ref": "Colossiens 2.14",
+   "citation": "« Il a effacé l'acte qui nous condamnait… en le clouant à la croix. »",
+   "texte": "il a effacé l'acte dont les ordonnances nous condamnaient et qui subsistait contre nous, et il l'a détruit en le clouant à la croix."
+  },
+  {
+   "scene": "prison",
+   "voix": "narr",
+   "pill": "Paul écrit aux Colossiens",
+   "carte": "La dette était réelle.\nEt elle est effacée.",
+   "texte": "Remarquez : Paul ne dit pas que la dette était fausse. Elle était bien réelle. Mais elle est effacée."
+  },
+  {
+   "scene": "croix",
+   "voix": "narr",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "ref": "Jean 19.19",
+   "texte": "À une crucifixion, on plaçait sur la croix un écriteau qui indiquait le motif de la condamnation."
+  },
+  {
+   "scene": "croix",
+   "voix": "narr",
+   "pill": "Cloué à la croix",
+   "fx": "clou",
+   "texte": "Sur la croix de Jésus, Dieu a cloué un autre écrit : la liste de nos dettes."
+  },
+  {
+   "scene": "croix",
+   "voix": "narr",
+   "pill": "Cloué à la croix",
+   "fx": "efface",
+   "texte": "Les lignes sont effacées. Le papier n'est pas caché au fond d'un tiroir : il est affiché, comme une facture sur laquelle on a écrit : payé."
+  },
+  {
+   "scene": "liberte",
+   "voix": "deb",
+   "pill": "Le papier rendu",
+   "tag": "Un débiteur raconte",
+   "texte": "Le jour où l'on m'a rendu mon papier, barré, j'ai dormi pour la première fois depuis des mois."
+  },
+  {
+   "scene": "liberte",
+   "voix": "narr",
+   "pill": "Le papier rendu",
+   "carte": "Ma dette n'est pas oubliée :\nelle est payée,\net clouée à la croix.",
+   "texte": "Votre dette n'est pas oubliée. Elle est payée. Alors pourquoi relire sans cesse ce que Dieu a effacé ?"
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "texte": "Et vous ? Quelle dette continuez-vous de relire, alors que Dieu l'a clouée à la croix ?"
+  }
+ ]
+}
