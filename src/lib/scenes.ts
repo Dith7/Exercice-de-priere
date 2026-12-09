@@ -191,7 +191,7 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
   32: {
     titre: { fr: "La dette clouée", en: "The debt nailed to the cross" },
     reference: "Colossiens 2",
-    duree: "2 min 02",
+    duree: "2 min 04",
     question: {
       fr: "Quelle dette continuez-vous de relire, alors que Dieu l'a clouée à la croix ?",
       en: "Which debt do you keep rereading, when God has nailed it to the cross?",
