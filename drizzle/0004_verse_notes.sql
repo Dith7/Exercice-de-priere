@@ -1,0 +1,1 @@
+ALTER TABLE "verse_marks" ADD COLUMN "note" text;

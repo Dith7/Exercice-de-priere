@@ -1,0 +1,10 @@
+[Unit]
+Description=Exercice de Prière : à midi, heure de Douala, le premier jour d'une manche, le résultat de la précédente
+
+[Timer]
+OnCalendar=*-*-* 12:00:00 Africa/Douala
+AccuracySec=30s
+Unit=exercice-priere-rappel@manche.service
+
+[Install]
+WantedBy=timers.target

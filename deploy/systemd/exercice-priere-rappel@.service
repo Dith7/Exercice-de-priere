@@ -1,0 +1,8 @@
+[Unit]
+Description=Exercice de Prière : rappel du %i
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/var/www/exercice-priere/.env
+ExecStart=/bin/sh /var/www/exercice-priere/deploy/rappel.sh %i

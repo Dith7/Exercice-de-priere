@@ -1,0 +1,10 @@
+[Unit]
+Description=Exercice de Prière : rappel du matin à 5h30, heure de Douala
+
+[Timer]
+OnCalendar=*-*-* 05:30:00 Africa/Douala
+AccuracySec=30s
+Unit=exercice-priere-rappel@matin.service
+
+[Install]
+WantedBy=timers.target

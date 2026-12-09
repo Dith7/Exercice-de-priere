@@ -1,0 +1,10 @@
+[Unit]
+Description=Exercice de Prière : relance à 18h, heure de Douala, pour la formation ouverte le jour même
+
+[Timer]
+OnCalendar=*-*-* 18:00:00 Africa/Douala
+AccuracySec=30s
+Unit=exercice-priere-rappel@formation-relance.service
+
+[Install]
+WantedBy=timers.target

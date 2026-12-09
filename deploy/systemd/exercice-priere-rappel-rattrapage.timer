@@ -1,0 +1,10 @@
+[Unit]
+Description=Exercice de Prière : rappel de rattrapage le dimanche à 17h, heure de Douala
+
+[Timer]
+OnCalendar=Sun *-*-* 17:00:00 Africa/Douala
+AccuracySec=30s
+Unit=exercice-priere-rappel@rattrapage.service
+
+[Install]
+WantedBy=timers.target

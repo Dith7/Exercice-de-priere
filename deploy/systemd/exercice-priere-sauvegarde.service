@@ -1,0 +1,7 @@
+[Unit]
+Description=Exercice de Prière : sauvegarde de la base
+
+[Service]
+Type=oneshot
+EnvironmentFile=/var/www/exercice-priere/.env
+ExecStart=/bin/sh /var/www/exercice-priere/deploy/sauvegarde.sh

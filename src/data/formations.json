@@ -1,0 +1,895 @@
+[
+ {
+  "n": 1,
+  "titre": "Pourquoi<br><i>tout lire ?</i>",
+  "titreCourt": "Pourquoi tout lire ?",
+  "sous": "Lire, étudier, méditer : ce que 45 jours avec la Parole peuvent changer.",
+  "anneau": 15,
+  "sections": [
+   {
+    "id": "bienvenue",
+    "eti": "BIENVENUE",
+    "rub": "Bienvenue",
+    "titre": "Bonjour, <i>chers amis !</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Quelle joie de vous accueillir ! Si vous lisez ces lignes, c’est que quelque chose en vous désire se rapprocher de Dieu. Ce désir est précieux. Nous ne le prenons pas à la légère, et nous voulons faire ce chemin avec vous."
+     },
+     {
+      "k": "p",
+      "html": "Avant de commencer, il est juste que vous sachiez qui vous parle et ce que nous allons faire ensemble."
+     },
+     {
+      "k": "h3",
+      "html": "Qui sommes-nous ?"
+     },
+     {
+      "k": "p",
+      "html": "Exercice de Prière est un mouvement chrétien. Nous croyons qu’une relation vivante avec Dieu ne naît pas par hasard et ne se maintient pas toute seule. Comme toute relation qui compte, elle se cultive, avec intention, jour après jour."
+     },
+     {
+      "k": "p",
+      "html": "Notre mission est simple : encourager chacun à développer et à entretenir sa relation avec Dieu de façon intentionnelle, grâce à de petits programmes à la portée de tous, comme celui-ci. L’inscription est gratuite, et nous n’avons rien à vous vendre."
+     },
+     {
+      "k": "h3",
+      "html": "Ce que nous allons faire ensemble"
+     },
+     {
+      "k": "p",
+      "html": "Du dimanche 8 novembre au mardi 22 décembre, nous lirons tout le Nouveau Testament : 260 chapitres, soit 5 à 6 par jour. Chacun lit à l’heure qui lui convient, et le groupe WhatsApp sera là pour nous encourager."
+     },
+     {
+      "k": "p",
+      "html": "On ne part pas pour un long voyage sans se préparer. Voici donc trois formations, qui s’ouvrent une par une, jour après jour. Après chaque leçon, 10 questions vous aideront à vérifier ce que vous avez retenu. Si une réponse vous échappe, relisez la leçon."
+     }
+    ]
+   },
+   {
+    "id": "votre-securite",
+    "eti": "POUR VOTRE SÉCURITÉ",
+    "rub": "Votre sécurité",
+    "titre": "Soyez <i>vigilants</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Là où des croyants de bonne foi se rassemblent, des personnes malhonnêtes peuvent se glisser. Quelqu’un peut repérer votre numéro dans le groupe WhatsApp, vous écrire en privé en se présentant comme un responsable d’Exercice de Prière, puis vous parler d’une offrande à envoyer ou d’un code à transmettre."
+     },
+     {
+      "k": "verset",
+      "q": "Soyez donc prudents comme les serpents, et simples comme les colombes.",
+      "cite": "Jésus à ses disciples · Matthieu 10:16"
+     },
+     {
+      "k": "liste",
+      "items": [
+       "<b>Ne donnez jamais d’argent</b> à quelqu’un qui vous le demande au nom d’Exercice de Prière. L’inscription et le programme sont gratuits.",
+       "<b>Ne transmettez jamais un code :</b> ni votre code PIN, ni un code reçu par SMS ou WhatsApp. Le support peut vous envoyer un code temporaire, mais il ne vous demande jamais le vôtre.",
+       "<b>Méfiez-vous des liens reçus en privé.</b> Notre seule adresse est exercice-de-priere.online.",
+       "<b>Un doute ?</b> Ne répondez pas. Écrivez au support d’Exercice de Prière depuis l’application, et signalez cette personne."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lecon-1",
+    "eti": "LEÇON 1",
+    "rub": "Leçon 1",
+    "titre": "Lire, étudier, <i>méditer</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Beaucoup de chrétiens ouvrent leur Bible avec de bonnes intentions, puis s’arrêtent. Ils tombent sur un verset qui les intrigue, s’y attardent des heures, cherchent d’autres passages, et quelques jours plus tard ils n’ont toujours pas quitté le même chapitre. D’autres posent la question inverse : « À quoi bon lire six chapitres d’un coup ? Il vaudrait mieux étudier un seul verset à fond. »"
+     },
+     {
+      "k": "p",
+      "html": "Les uns et les autres ont raison sur un point : la Bible mérite qu’on s’y arrête. Mais ils confondent trois choses différentes, qui n’apportent pas la même chose. Pour les distinguer, imaginez que vous découvrez un pays."
+     },
+     {
+      "k": "carte",
+      "titre": "Lire, c’est traverser le pays",
+      "html": "Vous voyez les régions, les routes et comment tout se relie. La lecture donne la vue d’ensemble.",
+      "svg": "<path d=\"M8 42h68\"></path><path class=\"o\" d=\"M16 32 8 42l8 10M68 32l8 10-8 10\"></path>"
+     },
+     {
+      "k": "carte",
+      "titre": "Étudier, c’est explorer une ville",
+      "html": "Vous vous arrêtez, vous en parcourez les rues, vous apprenez son histoire. L’étude donne la profondeur.",
+      "svg": "<path d=\"M42 8v68\"></path><path class=\"o\" d=\"M32 66l10 10 10-10\"></path>"
+     },
+     {
+      "k": "carte",
+      "titre": "Méditer, c’est s’y installer",
+      "html": "Ce que vous avez vu devient votre vie. La méditation enracine la Parole et la rend applicable.",
+      "svg": "<path d=\"M42 38V22\"></path><path class=\"o\" d=\"M42 24c0-10 8-15 18-15 0 10-8 15-18 15ZM42 30c0-8-6-12-15-12 0 8 6 12 15 12Z\"></path><path d=\"M12 38h60M42 38v36M42 46c-3 8-9 11-16 14M42 46c3 8 9 11 16 14\"></path>"
+     },
+     {
+      "k": "p",
+      "html": "Personne ne connaît un pays en restant dans une seule rue. Et personne ne peut dire qu’il y vit après l’avoir seulement traversé. Il nous faut les trois. Mais celui qui a déjà traversé tout le pays comprend bien mieux chaque ville où il s’arrête ensuite."
+     },
+     {
+      "k": "h3",
+      "html": "Alors, que ferons-nous pendant 45 jours ?"
+     },
+     {
+      "k": "p",
+      "html": "Nous allons lire. Nous allons traverser le pays, des 28 chapitres de Matthieu jusqu’au dernier de l’Apocalypse. L’étude n’est pas moins importante : vous en aurez même bien plus envie après."
+     },
+     {
+      "k": "p",
+      "html": "Si, pendant la lecture, un verset vous donne envie de creuser, ne vous y perdez pas. Notez-le, terminez le passage du jour, puis revenez-y ensuite. Il vous attendra."
+     },
+     {
+      "k": "p",
+      "html": "Lire ne veut pas dire survoler pour autant. Si vous sentez que Dieu vous parle à travers un verset, arrêtez-vous et écoutez. Recevez ce qu’il vous dit avant de continuer. Ce programme n’est pas une course, et aucune vitesse ne vaut la voix de Dieu."
+     },
+     {
+      "k": "retenir",
+      "html": "Il nous faut les trois, mais on étudie mieux un livre qu’on a déjà lu en entier."
+     }
+    ]
+   },
+   {
+    "id": "lecon-1-verification",
+    "eti": "LEÇON 1",
+    "rub": "Leçon 1 · Vérification",
+    "titre": "Vérifiez <i>vos acquis</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "Pourquoi certains chrétiens ne terminent-ils jamais leur lecture ?",
+       "Quelles sont les trois choses que l’on confond souvent ?",
+       "Dans l’image du pays, à quoi correspond la lecture ?",
+       "À quoi correspond l’étude ?",
+       "À quoi correspond la méditation ?",
+       "Complétez : la lecture donne la vue ………, l’étude donne la ………",
+       "Laquelle des trois ferons-nous avant tout pendant ces 45 jours ?",
+       "Que faire d’un verset que l’on veut creuser pendant la lecture ?",
+       "Que faire si vous sentez que Dieu vous parle à travers un verset ?",
+       "Combien de chapitres compte le Nouveau Testament ?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lecon-2",
+    "eti": "LEÇON 2",
+    "rub": "Leçon 2",
+    "titre": "Ce que la lecture suivie <i>vous apporte</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Une longue lecture n’est pas une perte de temps. Au temps d’Esdras, le peuple écoute la Loi du matin jusqu’à midi (Néhémie 8:3). Il pleure, puis il se réjouit, parce qu’il a compris (8:9-12). Que gagne-t-on à tout lire, plutôt que de revenir à ses passages préférés ? Voici trois raisons."
+     },
+     {
+      "k": "h3",
+      "html": "1. Elle remet les versets dans leur contexte"
+     },
+     {
+      "k": "verset",
+      "q": "Je puis tout par celui qui me fortifie.",
+      "cite": "Philippiens 4:13"
+     },
+     {
+      "k": "p",
+      "html": "Beaucoup citent ce verset avant un examen, un match ou un projet. Lisez pourtant ce qui le précède : « j’ai appris à être rassasié et à avoir faim, à être dans l’abondance et à être dans la disette » (4:12). Paul écrit depuis ses chaînes (1:13). Il ne promet pas la réussite. Il dit quelque chose de bien plus fort : le Christ lui suffit, même quand tout manque. Seule la lecture de la lettre entière permet de le voir."
+     },
+     {
+      "k": "h3",
+      "html": "2. Elle vous apprend à reconnaître ce que la Bible ne dit pas"
+     },
+     {
+      "k": "p",
+      "html": "« Aide-toi et le ciel t’aidera » : beaucoup croient que c’est un verset. C’est un proverbe, et il n’est pas dans la Bible. Celui qui a tout lu ne se laisse pas facilement tromper. Il peut dire avec assurance : « Jésus n’a pas dit cela. Les apôtres n’ont pas enseigné cela. » C’était le réflexe des Juifs de Bérée, qui « examinaient chaque jour les Écritures, pour voir si ce qu’on leur disait était exact » (Actes 17:11)."
+     },
+     {
+      "k": "h3",
+      "html": "3. Elle nous nourrit"
+     },
+     {
+      "k": "p",
+      "html": "Après 40 jours de jeûne, Jésus a faim, et le tentateur lui propose de changer des pierres en pains. Il répond : « L’homme ne vivra pas de pain seulement, mais de toute parole qui sort de la bouche de Dieu » (Matthieu 4:4). Toute parole, pas seulement celles que nous préférons. Et cette Parole agit en nous : elle est « vivante et efficace » (Hébreux 4:12)."
+     },
+     {
+      "k": "verset",
+      "q": "Seigneur, à qui irions-nous ? Tu as les paroles de la vie éternelle.",
+      "cite": "Simon Pierre à Jésus · Jean 6:68"
+     },
+     {
+      "k": "retenir",
+      "html": "Un verset se comprend dans son chapitre, un chapitre dans son livre, un livre dans toute la Bible."
+     }
+    ]
+   },
+   {
+    "id": "lecon-2-verification",
+    "eti": "LEÇON 2",
+    "rub": "Leçon 2 · Vérification",
+    "titre": "Vérifiez <i>vos acquis</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "Dans quelle situation Paul écrit-il aux Philippiens ?",
+       "D’après Philippiens 4:12, qu’est-ce que Paul a appris à vivre ?",
+       "Que veut donc dire « Je puis tout par celui qui me fortifie » ?",
+       "« Aide-toi et le ciel t’aidera » est-il dans la Bible ?",
+       "Que faisaient chaque jour les Juifs de Bérée, et pourquoi ?",
+       "Que peut dire avec assurance celui qui a tout lu ?",
+       "Avant quelles occasions cite-t-on souvent Philippiens 4:13 ?",
+       "Combien de temps le peuple écoute-t-il la Loi au temps d’Esdras ?",
+       "Que répond Jésus au tentateur qui lui propose du pain ?",
+       "Comment Hébreux 4:12 décrit-il la parole de Dieu ?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lecon-3",
+    "eti": "LEÇON 3",
+    "rub": "Leçon 3",
+    "titre": "Lire pour <i>la bonne raison</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "On peut lire les 260 chapitres et manquer l’essentiel. Jésus le dit à des hommes qui connaissaient très bien les Écritures :"
+     },
+     {
+      "k": "verset",
+      "q": "Vous sondez les Écritures, parce que vous pensez avoir en elles la vie éternelle : ce sont elles qui rendent témoignage de moi. Et vous ne voulez pas venir à moi pour avoir la vie !",
+      "cite": "Jean 5:39-40"
+     },
+     {
+      "k": "p",
+      "html": "Ils lisaient beaucoup, et ils passaient à côté de celui dont parlaient leurs lectures. Avant de commencer, posons-nous donc une question honnête : pourquoi est-ce que je veux lire ? Trois mauvaises raisons nous guettent."
+     },
+     {
+      "k": "carte",
+      "titre": "Pour se montrer",
+      "html": "Finir pour pouvoir dire qu’on a fini, ou pour monter dans le classement, ne sert à rien. Le tableau du groupe et les ligues sont là pour nous encourager. Ils ne sont pas le but.",
+      "rond": "1"
+     },
+     {
+      "k": "carte",
+      "titre": "Pour racheter une faute",
+      "html": "Lire n’efface rien. Si une faute vous pèse, n’essayez pas de la payer par vos efforts. Christ est mort pour nous (Romains 5:8) : le pardon se reçoit par la repentance et la foi en lui.",
+      "rond": "2"
+     },
+     {
+      "k": "carte",
+      "titre": "Pour obtenir quelque chose",
+      "html": "Dieu peut répondre à vos besoins, et nous prions pour cela. Mais il n’est pas un moyen d’obtenir autre chose. « Cherchez premièrement le royaume et la justice de Dieu » (Matthieu 6:33).",
+      "rond": "3"
+     },
+     {
+      "k": "p",
+      "html": "Ces raisons se mêlent souvent en nous, et personne n’ouvre sa Bible avec un cœur parfaitement pur. N’attendez donc pas d’avoir les bons motifs pour commencer. Commencez, et demandez à Dieu de purifier votre cœur en chemin."
+     },
+     {
+      "k": "nuit",
+      "blocs": [
+       {
+        "k": "p",
+        "html": "Il vous aime déjà. Il vous aimait « lorsque nous étions encore des pécheurs » (Romains 5:8). Vous n’avez rien à gagner en lisant. Vous avez quelqu’un à connaître.",
+        "doux": true
+       },
+       {
+        "k": "verset",
+        "q": "Pour nous, nous l’aimons, parce qu’il nous a aimés le premier.",
+        "cite": "1 Jean 4:19"
+       },
+       {
+        "k": "retenir",
+        "html": "Nous lisons parce que nous l’aimons et que nous voulons le connaître."
+       }
+      ],
+      "eti": "LA BONNE RAISON",
+      "slogan": "Dieu ne vous aimera pas plus <i>au jour 45 qu’au jour 1.</i>"
+     }
+    ]
+   },
+   {
+    "id": "lecon-3-verification",
+    "eti": "LEÇON 3",
+    "rub": "Leçon 3 · Vérification",
+    "titre": "Vérifiez <i>vos acquis</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "Que connaissaient très bien les hommes auxquels Jésus parle en Jean 5 ?",
+       "À qui les Écritures rendent-elles témoignage, selon Jésus ?",
+       "Que reproche Jésus à ces hommes ?",
+       "Quelles sont les trois mauvaises raisons de lire ?",
+       "À quoi servent le tableau du groupe et les ligues ?",
+       "La lecture de la Bible peut-elle effacer une faute ?",
+       "Comment le pardon se reçoit-il ?",
+       "Que nous demande Matthieu 6:33 de chercher en premier ?",
+       "Dieu vous aimera-t-il davantage au jour 45 ? Pourquoi ?",
+       "Complétez : « Pour nous, nous l’aimons, parce qu’il nous a ……… »"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pour-finir",
+    "eti": "",
+    "rub": "Pour finir",
+    "titre": "",
+    "blocs": [
+     {
+      "k": "question",
+      "eti": "À PARTAGER DANS LE GROUPE",
+      "html": "Quel livre du Nouveau Testament n’avez-vous encore jamais lu en entier ?"
+     },
+     {
+      "k": "priere",
+      "paras": [
+       "Père céleste, nous te remercions pour chaque personne qui lit ces lignes. Tu connais son nom, son histoire et ce qu’elle porte aujourd’hui. Si elle est ici, ce n’est pas un hasard. Pardonne-nous d’avoir si souvent laissé notre Bible fermée, ou de l’avoir ouverte pour de mauvaises raisons.",
+       "Donne-nous faim de ta Parole. Ouvre notre esprit, et que chaque chapitre nous conduise à Jésus, non pour nous montrer, mais pour le connaître et l’aimer davantage. Là où le cœur s’est refroidi, rallume le feu. Là où il y a la maladie, le découragement, le manque de travail ou des portes restées fermées, manifeste ta bonté. Réconcilie ce qui est brisé, et fais en nous ce que toi seul peux faire.",
+       "Qu’au bout de ce chemin, toute la gloire te revienne. Au nom de Jésus, nous te prions. Amen."
+      ]
+     },
+     {
+      "k": "signature",
+      "html": "Que Dieu vous bénisse richement. Shalom.<br>L’équipe d’Exercice de Prière"
+     }
+    ]
+   }
+  ],
+  "credit": "Inspiré de la formation au Nouveau Testament de SGS Ministry (mai 2025). Versets : Louis Segond 1910.",
+  "ouverture": "2026-11-05",
+  "minutes": 11
+ },
+ {
+  "n": 2,
+  "titre": "« Je n’ai pas<br><i>le temps. »</i>",
+  "titreCourt": "« Je n’ai pas le temps. »",
+  "sous": "Comment faire de la place à la Parole dans une vie déjà pleine.",
+  "anneau": 30,
+  "sections": [
+   {
+    "id": "bienvenue",
+    "eti": "DEUXIÈME FORMATION",
+    "rub": "Bienvenue",
+    "titre": "Heureux de <i>vous retrouver !</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Bonjour, chers amis. Merci d’être de retour. Dans la première formation, nous avons vu pourquoi tout lire : non pour nous montrer, mais pour connaître celui que nous aimons. Si vous l’avez manquée, elle vous attend dans la liste des formations."
+     },
+     {
+      "k": "p",
+      "html": "Aujourd’hui, regardons en face une petite phrase que nous prononçons tous, nous les premiers, et qui fait abandonner beaucoup de gens avant même d’avoir commencé : « Je n’ai pas le temps. »"
+     }
+    ]
+   },
+   {
+    "id": "lecon-4",
+    "eti": "LEÇON 4",
+    "rub": "Leçon 4",
+    "titre": "Le mythe <i>du manque de temps</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Le prédicateur Peter Tan Chi raconte l’histoire du président d’une grande entreprise. Pendant longtemps, on l’invite à rejoindre un petit groupe d’étude biblique. Sa réponse est toujours la même : il dirige une grande société, il enchaîne les réunions, il n’a pas le temps. Et c’est vrai. Son agenda est plein."
+     },
+     {
+      "k": "p",
+      "html": "Puis vient un contrôle médical de routine. Le médecin regarde les résultats et lui dit : « Je vois quelque chose dans vos poumons. Je pense que vous avez un cancer. »"
+     },
+     {
+      "k": "p",
+      "html": "À partir de ce mot, tout change. Cet homme si occupé trouve du temps. Du temps pour les médecins. Du temps pour les examens. Du temps pour l’étude de la Bible, et du temps pour la prière."
+     },
+     {
+      "k": "p",
+      "html": "Que s’est-il passé ? Ses journées n’ont pas été allongées : elles font toujours 24 heures. Ses priorités, elles, ont changé."
+     },
+     {
+      "k": "verset",
+      "q": "Nous trouvons du temps pour ce qui compte.",
+      "cite": "D’après un message de Peter Tan Chi"
+     },
+     {
+      "k": "p",
+      "html": "La leçon est dure, mais elle libère. Quand nous disons « je n’ai pas le temps », nous voulons souvent dire « ce n’est pas assez important pour moi ». Un père qui ne trouve jamais une heure pour ses enfants ne manque pas de temps : il a mis autre chose avant eux. Il en va de même pour Dieu."
+     },
+     {
+      "k": "p",
+      "html": "Faisons le calcul. Lire tout le Nouveau Testament demande environ 15 à 20 heures, selon votre rythme. Réparties sur 45 jours, cela fait en moyenne 20 à 30 minutes par jour, sur les 1 440 minutes que compte une journée."
+     },
+     {
+      "k": "p",
+      "html": "Soyez honnête : à quoi avez-vous consacré une demi-heure hier, sans même y penser ?",
+      "doux": true
+     },
+     {
+      "k": "h3",
+      "html": "Jésus aussi était occupé"
+     },
+     {
+      "k": "p",
+      "html": "Regardez une de ses journées. Le soir, on lui amène tous les malades, et « toute la ville était rassemblée devant sa porte » (Marc 1:33). Il guérit beaucoup de gens, sans doute tard dans la nuit. Que fait-il le lendemain ?"
+     },
+     {
+      "k": "verset",
+      "q": "Vers le matin, pendant qu’il faisait encore très sombre, il se leva, et sortit pour aller dans un lieu désert, où il pria.",
+      "cite": "Marc 1:35"
+     },
+     {
+      "k": "p",
+      "html": "Quand ses disciples le retrouvent, ils lui disent : « Tous te cherchent » (1:37). Il ne s’est pas retiré parce que son travail était fini. Il s’est retiré au milieu de la demande, avant qu’elle ne reprenne. Si Jésus, face à toute une ville, commence par rencontrer son Père, que dire de nous ?"
+     },
+     {
+      "k": "h3",
+      "html": "Le piège des bonnes choses"
+     },
+     {
+      "k": "p",
+      "html": "Jésus entre dans la maison de Marthe. Elle ne perd pas son temps : elle le reçoit et s’active pour le servir. Sa sœur Marie, elle, s’assied à ses pieds et écoute sa parole. Marthe finit par s’en plaindre : « Dis-lui donc de m’aider. » Jésus lui répond :"
+     },
+     {
+      "k": "verset",
+      "q": "Marthe, Marthe, tu t’inquiètes et tu t’agites pour beaucoup de choses. Une seule chose est nécessaire.",
+      "cite": "Luc 10:41-42"
+     },
+     {
+      "k": "p",
+      "html": "Ce qui nous éloigne de la Parole n’est pas toujours le péché. C’est souvent quelque chose de bon : le travail, la famille, le service, et même l’église. C’est pour cela que ce piège est si difficile à voir. Marthe servait Jésus, et elle manquait pourtant de l’écouter."
+     },
+     {
+      "k": "retenir",
+      "html": "Une journée chargée n’est pas une raison de chercher Dieu moins. C’est une raison de le chercher d’abord."
+     }
+    ]
+   },
+   {
+    "id": "lecon-4-verification",
+    "eti": "LEÇON 4",
+    "rub": "Leçon 4 · Vérification",
+    "titre": "Vérifiez <i>vos acquis</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "Quelle excuse donnait le président de la grande entreprise ?",
+       "Quel mot a tout changé pour lui ?",
+       "Qu’est-ce qui a changé : la durée de ses journées ou ses priorités ?",
+       "Que voulons-nous souvent dire par « je n’ai pas le temps » ?",
+       "Combien de minutes par jour la lecture demande-t-elle en moyenne ?",
+       "Que s’est-il passé la veille du matin décrit en Marc 1:35 ?",
+       "Où Jésus va-t-il ce matin-là, et pour quoi faire ?",
+       "Que lui disent ses disciples quand ils le retrouvent ?",
+       "Pourquoi le piège de Marthe est-il si difficile à voir ?",
+       "Complétez : « Une seule chose est ……… »"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lecon-5",
+    "eti": "LEÇON 5",
+    "rub": "Leçon 5",
+    "titre": "Faire de la place, <i>concrètement</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Paul écrit : « rachetez le temps, car les jours sont mauvais » (Éphésiens 5:16). On rachète ce qui était perdu. Une partie de notre temps part chaque jour sans que nous l’ayons choisi. Il s’agit de la reprendre."
+     },
+     {
+      "k": "p",
+      "html": "Il écrit aussi à Timothée : « Exerce-toi à la piété » (1 Timothée 4:7-8), et il la compare à l’exercice du corps. Un sportif ne s’entraîne pas seulement quand il en a envie. Au début, on se force. Puis cela devient une habitude. Voici quatre gestes pour y arriver."
+     },
+     {
+      "k": "carte",
+      "titre": "Repérez vos voleurs de temps",
+      "html": "Chacun a les siens : les vidéos, les jeux, les conversations qui n’apportent rien. Ce soir, ouvrez « Bien-être numérique » (Android) ou « Temps d’écran » (iPhone). Regardez le chiffre d’hier, sans vous juger, et choisissez une seule chose à réduire pendant 45 jours.",
+      "rond": "1"
+     },
+     {
+      "k": "carte",
+      "titre": "Utilisez les temps morts",
+      "html": "La file d’attente, le trajet en transport, le rendez-vous qui commence en retard. D’autres s’énervent, vous lisez. Une fois ouverte avec connexion, l’application garde les prochains passages lisibles hors ligne.",
+      "rond": "2"
+     },
+     {
+      "k": "carte",
+      "titre": "Coupez la lecture",
+      "html": "Si vous avez le temps, lisez d’une traite. Sinon, six chapitres deviennent trois le matin et trois le soir. Ce qui compte, c’est de finir le passage du jour.",
+      "rond": "3"
+     },
+     {
+      "k": "nuit",
+      "blocs": [
+       {
+        "k": "p",
+        "html": "Choisissez une chose que vous faites de toute façon chaque jour, et décidez de ne la faire qu’après avoir lu. Vous ne décidez qu’une fois : vous n’avez plus à négocier avec vous-même chaque matin."
+       },
+       {
+        "k": "p",
+        "html": "Certains coupent leur wifi le soir et ne le rallument qu’après leur temps avec Dieu. Les messages attendent, le travail attend, les amis attendent, et ils font d’abord la seule chose nécessaire. Si votre travail exige le téléphone dès le réveil, choisissez un autre verrou : le petit-déjeuner, l’ordinateur, la télévision.",
+        "doux": true
+       },
+       {
+        "k": "p",
+        "html": "Pour vous aider, réglez une alarme, activez le mode concentration du téléphone ou coupez les données pendant votre lecture.",
+        "doux": true
+       },
+       {
+        "k": "retenir",
+        "html": "Ne comptez pas sur votre envie. Décidez une fois."
+       }
+      ],
+      "eti": "4. POSEZ UN VERROU",
+      "slogan": "Pas de WhatsApp <i>avant d’avoir lu.</i>"
+     }
+    ]
+   },
+   {
+    "id": "lecon-5-verification",
+    "eti": "LEÇON 5",
+    "rub": "Leçon 5 · Vérification",
+    "titre": "Vérifiez <i>vos acquis</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "Que veut dire « racheter le temps » ?",
+       "À quoi Paul compare-t-il l’exercice de la piété ?",
+       "Pourquoi un sportif est-il un bon exemple pour notre lecture ?",
+       "Où regarder sur votre téléphone le temps passé hier ?",
+       "Combien de choses vous propose-t-on de réduire pendant 45 jours ?",
+       "Citez trois temps morts que vous pouvez utiliser.",
+       "Comment lire même sans connexion ?",
+       "Comment répartir six chapitres si vous manquez de temps d’un coup ?",
+       "Qu’est-ce qu’un verrou, et pourquoi est-il plus sûr que l’envie ?",
+       "Que faire si votre travail exige le téléphone dès le réveil ?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pour-finir",
+    "eti": "",
+    "rub": "Pour finir",
+    "titre": "",
+    "blocs": [
+     {
+      "k": "question",
+      "eti": "ÉCRIVEZ VOTRE PLAN, PUIS PARTAGEZ VOTRE VERROU"
+     },
+     {
+      "k": "plan",
+      "items": [
+       "Je lis à ……… heures, à ………………",
+       "Je réduis ………………",
+       "Pas de ……… avant d’avoir lu."
+      ]
+     },
+     {
+      "k": "priere",
+      "paras": [
+       "Père, nous venons à toi avec nos journées pleines et nos excuses bien préparées. Pardonne-nous d’avoir trouvé du temps pour tant de choses, et si peu pour toi.",
+       "Mets de l’ordre dans nos priorités. Montre à chacun ce qui a pris ta place, et donne-nous le courage de le déplacer. Comme Marie, apprends-nous à nous asseoir à tes pieds. Comme ton Fils, apprends-nous à te chercher d’abord. Au nom de Jésus, amen."
+      ]
+     },
+     {
+      "k": "signature",
+      "html": "Que Dieu vous bénisse richement. Shalom.<br>L’équipe d’Exercice de Prière"
+     }
+    ]
+   }
+  ],
+  "credit": "Inspiré de la formation au Nouveau Testament de SGS Ministry (mai 2025). Versets : Louis Segond 1910.",
+  "ouverture": "2026-11-06",
+  "minutes": 7
+ },
+ {
+  "n": 3,
+  "titre": "Aller<br><i>jusqu’au bout</i>",
+  "titreCourt": "Aller jusqu’au bout",
+  "sous": "Persévérer, résister, bien lire, et reprendre quand on tombe.",
+  "anneau": 45,
+  "sections": [
+   {
+    "id": "bienvenue",
+    "eti": "DERNIÈRE FORMATION",
+    "rub": "Bienvenue",
+    "titre": "Prêts pour <i>le voyage ?</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Bonjour, chers amis. Le voyage commence le dimanche 8 novembre, avec le premier chapitre de Matthieu. Vous savez maintenant pourquoi tout lire, et vous avez commencé à faire de la place dans vos journées."
+     },
+     {
+      "k": "p",
+      "html": "Il reste la question la plus importante : comment aller jusqu’au bout ? Nous allons répondre franchement et vous dire aussi ce qui sera difficile. Mieux vaut le savoir maintenant que le découvrir seul, un soir de fatigue, autour du jour 10."
+     }
+    ]
+   },
+   {
+    "id": "lecon-6",
+    "eti": "LEÇON 6",
+    "rub": "Leçon 6",
+    "titre": "Quatre <i>terrains</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Certaines statistiques sur ce type de programme montrent que, sur 100 personnes qui commencent, seulement 50 environ arrivent jusqu’au bout. Pourquoi ? Jésus l’a expliqué il y a longtemps. Un semeur sort pour semer. La semence est la même partout. Ce qui change, c’est le terrain."
+     },
+     {
+      "k": "carte",
+      "titre": "Le chemin",
+      "html": "On entend la parole sans la comprendre, et « le malin vient et enlève ce qui a été semé » (Matthieu 13:19). C’est celui qui s’inscrit sans savoir pourquoi, et qui repart dès la première semaine.",
+      "svg": "<path d=\"M8 62c16-8 52-8 68 0\"></path><circle class=\"of\" cx=\"30\" cy=\"48\" r=\"3.5\"></circle><circle class=\"of\" cx=\"50\" cy=\"46\" r=\"3.5\"></circle><path d=\"M52 22c6-5 12-5 18 0M56 30c4-3 8-3 12 0\"></path>"
+     },
+     {
+      "k": "carte",
+      "titre": "Les endroits pierreux",
+      "html": "On reçoit la parole « aussitôt avec joie », mais sans racines (13:20-21). C’est l’enthousiasme du premier jour, qui s’éteint quand le passage du jour 10 devient long.",
+      "svg": "<path d=\"M12 66l10-16 14 4 8 12ZM42 66l10-20 18 8 4 12Z\"></path><path class=\"o\" d=\"M34 46V30M34 36c0-6 5-9 11-9 0 6-5 9-11 9Z\"></path>"
+     },
+     {
+      "k": "carte",
+      "titre": "Les épines",
+      "html": "« Les soucis du siècle et la séduction des richesses étouffent cette parole » (13:22). C’est celui qui a commencé dans une période calme. Puis vient un nouveau travail, une fin d’année chargée, et la lecture disparaît sans bruit.",
+      "svg": "<path d=\"M14 70C26 50 26 30 18 14M70 70C58 50 58 30 66 14M18 40l-8-4M24 30l8-5M66 40l8-4M60 30l-8-5\"></path><path class=\"o\" d=\"M42 70V46M42 54c0-6 4-9 10-9\"></path>"
+     },
+     {
+      "k": "carte",
+      "titre": "La bonne terre",
+      "html": "Ceux qui, « ayant entendu la parole avec un cœur honnête et bon, la retiennent, et portent du fruit avec persévérance » (Luc 8:15).",
+      "svg": "<path d=\"M12 70h60M42 70V28\"></path><path class=\"o\" d=\"M42 40c0-11 9-16 20-16 0 11-9 16-20 16ZM42 52c0-10-8-15-19-15 0 10 8 15 19 15Z\"></path><circle class=\"of\" cx=\"42\" cy=\"18\" r=\"7\"></circle>",
+      "or": true
+     },
+     {
+      "k": "p",
+      "html": "Remarquez le dernier mot : persévérance. La bonne terre n’est pas celle qui démarre le plus vite. C’est celle qui garde. Personne ne porte de fruit le premier jour. Ce programme ne vous demande pas un exploit : il vous demande de revenir, demain, puis le jour suivant."
+     },
+     {
+      "k": "p",
+      "html": "Vous seul pouvez répondre : quel terrain êtes-vous aujourd’hui, et qu’est-ce qui menace le plus votre lecture ?",
+      "doux": true
+     },
+     {
+      "k": "retenir",
+      "html": "Ce n’est pas le meilleur départ qui compte, c’est la persévérance."
+     }
+    ]
+   },
+   {
+    "id": "lecon-6-verification",
+    "eti": "LEÇON 6",
+    "rub": "Leçon 6 · Vérification",
+    "titre": "Vérifiez <i>vos acquis</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "Sur 100 personnes qui commencent, combien vont jusqu’au bout environ ?",
+       "Dans la parabole, qu’est-ce qui change d’un endroit à l’autre ?",
+       "Quels sont les quatre terrains ?",
+       "Que se passe-t-il pour la semence tombée le long du chemin ?",
+       "Que manque-t-il à celui qui reçoit la parole dans les endroits pierreux ?",
+       "Quelle forme cela peut-il prendre pendant notre lecture ?",
+       "Qu’est-ce qui étouffe la parole parmi les épines ?",
+       "Complétez Luc 8:15 : « … et portent du fruit avec ……… »",
+       "Que nous demande vraiment ce programme, jour après jour ?",
+       "Quel terrain vous ressemble le plus aujourd’hui ?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lecon-7",
+    "eti": "LEÇON 7",
+    "rub": "Leçon 7",
+    "titre": "Quand viendra <i>la résistance</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Si nous vous disions tout sauf cela, nous vous préparerions mal. Dans la même parabole, Jésus précise : « dès que survient une tribulation ou une persécution à cause de la parole » (Marc 4:17). À cause de la parole. Décider de lire, c’est entrer dans un combat. La question n’est donc pas de savoir si la résistance viendra, mais quand, et sous quelle forme."
+     },
+     {
+      "k": "verset",
+      "q": "Soyez sobres, veillez. Votre adversaire, le diable, rôde comme un lion rugissant, cherchant qui il dévorera.",
+      "cite": "1 Pierre 5:8"
+     },
+     {
+      "k": "p",
+      "html": "Elle n’arrive pas avec des cornes. Elle prend la forme d’une grande fatigue, de l’ennui, d’un nouveau contrat, d’un malade à la maison, d’un téléphone perdu ou d’un message qui vous vexe dans le groupe. Le plus dangereux, c’est souvent une très bonne excuse. Vous vous direz : « Je lirai demain. » Et demain, vous aurez une autre excuse."
+     },
+     {
+      "k": "p",
+      "html": "Restons sages : tout obstacle n’est pas une attaque. Si vous manquez de sommeil, dormez. Si vous êtes malade, soignez-vous. Mais ne soyez pas étonné si tout semble se liguer contre votre lecture.",
+      "doux": true
+     },
+     {
+      "k": "h3",
+      "html": "Votre arme est entre vos mains"
+     },
+     {
+      "k": "p",
+      "html": "Regardez Jésus au désert. Le diable l’attaque sur sa faim : « ordonne que ces pierres deviennent des pains ». Il l’attaque sur son identité : « jette-toi en bas ». Il lui offre enfin « tous les royaumes du monde », s’il se prosterne. Trois tentations, et trois fois la même réponse : « Il est écrit » (Matthieu 4:4, 7, 10). « Alors le diable le laissa » (4:11)."
+     },
+     {
+      "k": "p",
+      "html": "Jésus n’a pas discuté. Il a répondu par la Parole. Paul l’appelle « l’épée de l’Esprit » (Éphésiens 6:17). Ce que vous lirez chaque jour est donc aussi ce qui vous fera tenir. Et la victoire n’est pas à gagner seul : rien « ne pourra nous séparer de l’amour de Dieu manifesté en Jésus-Christ notre Seigneur » (Romains 8:39)."
+     },
+     {
+      "k": "h3",
+      "html": "Trois gestes quand ça arrive"
+     },
+     {
+      "k": "carte",
+      "titre": "Reconnaissez",
+      "html": "Nommez ce qui vous arrête. Est-ce une vraie impossibilité, ou une bonne excuse ?",
+      "rond": "1"
+     },
+     {
+      "k": "carte",
+      "titre": "Résistez",
+      "html": "« Soumettez-vous donc à Dieu ; résistez au diable, et il fuira loin de vous » (Jacques 4:7). Priez une phrase, puis ouvrez le passage, même pour un seul chapitre.",
+      "rond": "2"
+     },
+     {
+      "k": "carte",
+      "titre": "Reprenez",
+      "html": "Si vous êtes tombé, relevez-vous sans attendre d’en avoir envie.",
+      "rond": "3"
+     },
+     {
+      "k": "retenir",
+      "html": "La surprise fait tomber. La vigilance fait tenir."
+     }
+    ]
+   },
+   {
+    "id": "lecon-7-verification",
+    "eti": "LEÇON 7",
+    "rub": "Leçon 7 · Vérification",
+    "titre": "Vérifiez <i>vos acquis</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "D’après Marc 4:17, à cause de quoi l’épreuve survient-elle ?",
+       "Citez quatre formes que peut prendre la résistance.",
+       "Selon cette leçon, qu’est-ce qui est souvent le plus dangereux ?",
+       "Tout obstacle est-il une attaque ? Que faire si vous êtes malade ?",
+       "À quoi 1 Pierre 5:8 compare-t-il le diable ?",
+       "Sur quels trois points le diable attaque-t-il Jésus au désert ?",
+       "Que répond Jésus chaque fois ?",
+       "Comment Paul appelle-t-il la parole de Dieu en Éphésiens 6:17 ?",
+       "Quels sont les trois gestes quand la résistance arrive ?",
+       "Complétez : « résistez au diable, et il ……… »"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lecon-8",
+    "eti": "LEÇON 8",
+    "rub": "Leçon 8",
+    "titre": "Comment <i>bien lire</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Après le pourquoi, le comment. Voici des conseils simples, à garder sous la main."
+     },
+     {
+      "k": "h3",
+      "html": "Avant : priez"
+     },
+     {
+      "k": "p",
+      "html": "Une seule phrase suffit : « Saint-Esprit, parle-moi aujourd’hui pendant que je lis ta Parole. » C’est lui qui a inspiré les Écritures, et c’est lui qui nous les fait comprendre. Sur le chemin d’Emmaüs, les disciples disent : « Notre cœur ne brûlait-il pas au-dedans de nous ? » (Luc 24:32). Plus tard, Jésus « leur ouvrit l’esprit, afin qu’ils comprissent les Écritures » (24:45). Seul, on lit un texte. Avec lui, on rencontre quelqu’un."
+     },
+     {
+      "k": "h3",
+      "html": "Pendant : restez présent"
+     },
+     {
+      "k": "liste",
+      "items": [
+       "<b>Choisissez votre Bible.</b> Papier ou application, peu importe. Dans l’application, le passage du jour est prêt, en Louis Segond.",
+       "<b>Gardez un stylo à la main.</b> Se préparer à noter garde votre attention éveillée.",
+       "<b>Ne lisez pas devant la télévision.</b> Si vous ne savez plus ce que vous venez de lire, arrêtez-vous, respirez, reprenez.",
+       "<b>Le sommeil vous gagne ?</b> Lisez à un moment où vous êtes éveillé, assis plutôt qu’allongé, avec beaucoup de lumière. Grossissez le texte, ou reposez-vous un peu avant de reprendre."
+      ]
+     },
+     {
+      "k": "h3",
+      "html": "Après : trois questions"
+     },
+     {
+      "k": "p",
+      "html": "Que me montre ce passage de Dieu ? Quelle phrase je garde aujourd’hui ? Que vais-je mettre en pratique ? Car Jacques nous avertit : « Mettez en pratique la parole, et ne vous bornez pas à l’écouter » (Jacques 1:22). Notez votre phrase. Dans 45 jours, vous aurez un trésor."
+     },
+     {
+      "k": "h3",
+      "html": "Tenez le rythme"
+     },
+     {
+      "k": "p",
+      "html": "De Matthieu aux Actes, jusqu’au 28 novembre, les chapitres sont les plus longs. Ensuite, la lecture quotidienne est environ 40 % plus courte. Les jours les plus longs demandent 30 à 45 minutes : les 12, 15, 16, 17 et 21 novembre. Prévoyez-les dès maintenant."
+     },
+     {
+      "k": "h3",
+      "html": "Si vous manquez un jour"
+     },
+     {
+      "k": "p",
+      "html": "Ne culpabilisez pas, et surtout n’abandonnez pas. Lisez d’abord le passage du jour, pour ne pas prendre plus de retard. Rattrapez le reste par petites parts, sur deux ou trois jours, puis cochez-le dans le calendrier. Faites comme Paul : « oubliant ce qui est en arrière et me portant vers ce qui est en avant » (Philippiens 3:13)."
+     },
+     {
+      "k": "h3",
+      "html": "Ne restez pas seul"
+     },
+     {
+      "k": "p",
+      "html": "« Veillons les uns sur les autres » (Hébreux 10:24). Choisissez un partenaire et dites-vous où vous en êtes, puis partagez vos questions et vos témoignages dans le groupe. Chaque jour, après votre lecture, touchez « J’ai lu » dans l’application."
+     },
+     {
+      "k": "retenir",
+      "html": "Manquer un jour n’est pas un échec. Reprenez le jour même."
+     }
+    ]
+   },
+   {
+    "id": "lecon-8-verification",
+    "eti": "LEÇON 8",
+    "rub": "Leçon 8 · Vérification",
+    "titre": "Vérifiez <i>vos acquis</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "Que faire avant de commencer à lire ?",
+       "Qui nous fait comprendre les Écritures ?",
+       "Pourquoi garder un stylo à la main ?",
+       "Que faire si vous ne savez plus ce que vous venez de lire ?",
+       "Citez trois conseils contre le sommeil.",
+       "Quelles sont les trois questions à se poser après la lecture ?",
+       "Jusqu’à quelle date s’étend la partie la plus dense du programme ?",
+       "Quels sont les cinq jours les plus longs ?",
+       "Que faire en premier si vous avez manqué un jour ?",
+       "Où cocher vos jours rattrapés, et à qui parler si vous êtes découragé ?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pour-finir",
+    "eti": "",
+    "rub": "Pour finir",
+    "titre": "",
+    "blocs": [
+     {
+      "k": "question",
+      "eti": "À PARTAGER DANS LE GROUPE",
+      "html": "« Chaque jour, je lis à ……… heures, à tel endroit. »"
+     },
+     {
+      "k": "priere",
+      "paras": [
+       "Père, nous te confions ces 45 jours. Ce que tu as commencé en nous, tu peux l’achever. Fais de nous une bonne terre, qui retient ta Parole et porte du fruit avec persévérance.",
+       "Quand viendront la fatigue, l’ennui et les bonnes excuses, ouvre nos yeux et soutiens-nous. Quand nous tomberons, relève-nous. Garde-nous de nous offenser, garde chacun de ceux que tu nous as confiés, et que personne ne reste en chemin. Parle-nous, change-nous, et rencontre chacun là où il en a besoin.",
+       "Le 22 décembre, nous voulons te rendre grâce ensemble. Au nom de Jésus, amen."
+      ]
+     },
+     {
+      "k": "signature",
+      "html": "Que Dieu vous bénisse richement. Rendez-vous sur la ligne d’arrivée !<br>L’équipe d’Exercice de Prière"
+     }
+    ]
+   }
+  ],
+  "credit": "Inspiré de la formation au Nouveau Testament de SGS Ministry (mai 2025). Versets : Louis Segond 1910.",
+  "ouverture": "2026-11-07",
+  "minutes": 9
+ }
+]

@@ -1,0 +1,30 @@
+# Copier vers /etc/nginx/sites-available/exercice-priere en remplaçant DOMAINE,
+# activer le site, puis lancer : certbot --nginx -d DOMAINE -d www.DOMAINE
+server {
+    listen 80;
+    listen [::]:80;
+    server_name DOMAINE;
+
+    # Les rappels sont déclenchés depuis le serveur lui-même, jamais depuis l'extérieur.
+    location /api/cron/ {
+        return 404;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3002;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+    }
+}
+
+# Une seule adresse pour l'app : l'installation et les rappels sont liés à celle-ci.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name www.DOMAINE;
+    return 301 https://DOMAINE$request_uri;
+}

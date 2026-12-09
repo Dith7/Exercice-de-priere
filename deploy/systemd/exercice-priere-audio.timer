@@ -1,0 +1,9 @@
+[Unit]
+Description=Exercice de Prière : Bible audio, chaque matin après la remise à zéro du quota
+
+[Timer]
+OnCalendar=*-*-* 09:20:00 Africa/Douala
+Persistent=true
+
+[Install]
+WantedBy=timers.target

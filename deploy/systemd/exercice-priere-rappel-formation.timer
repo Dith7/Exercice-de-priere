@@ -1,0 +1,10 @@
+[Unit]
+Description=Exercice de Prière : annonce d'une formation à 9h, heure de Douala, le jour où elle s'ouvre
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 Africa/Douala
+AccuracySec=30s
+Unit=exercice-priere-rappel@formation.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.log
+
+# Bible audio produite (hors Git ; sur le serveur, AUDIO_DIR hors du dossier de l app)
+/audio/
+
+# Vidéos « Parole en Scène » (hors Git ; sur le serveur, VIDEO_DIR hors du dossier de l app)
+/videos/

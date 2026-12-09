@@ -1,0 +1,889 @@
+[
+ {
+  "n": 1,
+  "titre": "Why read<br><i>it all?</i>",
+  "titreCourt": "Why read it all?",
+  "sous": "Reading, studying, meditating: what 45 days with the Word can change.",
+  "sections": [
+   {
+    "id": "welcome",
+    "eti": "WELCOME",
+    "rub": "Welcome",
+    "titre": "Hello, <i>dear friends!</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "What a joy to welcome you! If you are reading these lines, something in you wants to draw closer to God. That desire is precious. We do not take it lightly, and we want to walk this road with you."
+     },
+     {
+      "k": "p",
+      "html": "Before we start, it is only right that you know who is speaking to you and what we are going to do together."
+     },
+     {
+      "k": "h3",
+      "html": "Who are we?"
+     },
+     {
+      "k": "p",
+      "html": "Exercice de Prière is a Christian movement. We believe that a living relationship with God does not happen by chance and does not keep itself going on its own. Like every relationship that matters, it is cultivated, on purpose, day after day."
+     },
+     {
+      "k": "p",
+      "html": "Our mission is simple: to encourage everyone to build and keep up their relationship with God intentionally, through small programmes within everyone’s reach, like this one. Joining is free, and we have nothing to sell you."
+     },
+     {
+      "k": "h3",
+      "html": "What we will do together"
+     },
+     {
+      "k": "p",
+      "html": "From Sunday 8 November to Tuesday 22 December, we will read the whole New Testament: 260 chapters, that is 5 or 6 a day. Everyone reads at the time that suits them, and the WhatsApp group will be there to encourage us."
+     },
+     {
+      "k": "p",
+      "html": "Nobody sets off on a long journey without preparing. So here are three trainings, opening one by one, day after day. After each lesson, 10 questions will help you check what you have retained. If an answer escapes you, read the lesson again."
+     }
+    ]
+   },
+   {
+    "id": "your-safety",
+    "eti": "FOR YOUR SAFETY",
+    "rub": "Your safety",
+    "titre": "Be <i>watchful</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Wherever sincere believers gather, dishonest people can slip in. Someone may spot your number in the WhatsApp group, write to you privately claiming to be a leader of Exercice de Prière, and then talk to you about an offering to send or a code to pass on."
+     },
+     {
+      "k": "verset",
+      "q": "Therefore be wise as serpents and harmless as doves.",
+      "cite": "Jesus to his disciples · Matthew 10:16"
+     },
+     {
+      "k": "liste",
+      "items": [
+       "<b>Never give money</b> to anyone who asks for it in the name of Exercice de Prière. Joining and the programme are free.",
+       "<b>Never pass on a code:</b> not your PIN code, and not a code received by SMS or WhatsApp. Support may send you a temporary code, but it will never ask you for yours.",
+       "<b>Be wary of links sent to you privately.</b> Our only address is exercice-de-priere.online.",
+       "<b>In doubt?</b> Do not reply. Write to Exercice de Prière support from the app, and report that person."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lesson-1",
+    "eti": "LESSON 1",
+    "rub": "Lesson 1",
+    "titre": "Reading, studying, <i>meditating</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Many Christians open their Bible with good intentions, then stop. They come across a verse that intrigues them, stay on it for hours, look up other passages, and a few days later they still have not left the same chapter. Others ask the opposite question: “What is the point of reading six chapters at once? It would be better to study a single verse in depth.”"
+     },
+     {
+      "k": "p",
+      "html": "Both are right about one thing: the Bible deserves that we stop and take time over it. But they confuse three different things, which do not give the same thing. To tell them apart, imagine you are discovering a country."
+     },
+     {
+      "k": "carte",
+      "titre": "Reading is crossing the country",
+      "html": "You see the regions, the roads and how everything connects. Reading gives you the overall view.",
+      "svg": "<path d=\"M8 42h68\"></path><path class=\"o\" d=\"M16 32 8 42l8 10M68 32l8 10-8 10\"></path>"
+     },
+     {
+      "k": "carte",
+      "titre": "Studying is exploring a city",
+      "html": "You stop, you walk its streets, you learn its history. Study gives you depth.",
+      "svg": "<path d=\"M42 8v68\"></path><path class=\"o\" d=\"M32 66l10 10 10-10\"></path>"
+     },
+     {
+      "k": "carte",
+      "titre": "Meditating is settling there",
+      "html": "What you have seen becomes your life. Meditation roots the Word in you and makes it something you can live.",
+      "svg": "<path d=\"M42 38V22\"></path><path class=\"o\" d=\"M42 24c0-10 8-15 18-15 0 10-8 15-18 15ZM42 30c0-8-6-12-15-12 0 8 6 12 15 12Z\"></path><path d=\"M12 38h60M42 38v36M42 46c-3 8-9 11-16 14M42 46c3 8 9 11 16 14\"></path>"
+     },
+     {
+      "k": "p",
+      "html": "Nobody knows a country by staying in one street. And nobody can say they live there after only driving through it. We need all three. But someone who has already crossed the whole country understands each city far better when they stop there later."
+     },
+     {
+      "k": "h3",
+      "html": "So what will we do for 45 days?"
+     },
+     {
+      "k": "p",
+      "html": "We are going to read. We are going to cross the country, from the 28 chapters of Matthew to the last chapter of Revelation. Study is no less important: you will even want it much more afterwards."
+     },
+     {
+      "k": "p",
+      "html": "If, while reading, a verse makes you want to dig deeper, do not get lost in it. Note it down, finish the day’s passage, then come back to it afterwards. It will be waiting for you."
+     },
+     {
+      "k": "p",
+      "html": "Reading does not mean skimming, though. If you sense that God is speaking to you through a verse, stop and listen. Receive what he is saying before you go on. This programme is not a race, and no speed is worth the voice of God."
+     },
+     {
+      "k": "retenir",
+      "html": "We need all three, but we study a book better when we have already read it all."
+     }
+    ]
+   },
+   {
+    "id": "lesson-1-review",
+    "eti": "LESSON 1",
+    "rub": "Lesson 1 · Review",
+    "titre": "Check <i>what you learned</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "Why do some Christians never finish their reading?",
+       "What three things do people often confuse?",
+       "In the picture of the country, what does reading correspond to?",
+       "What does study correspond to?",
+       "What does meditation correspond to?",
+       "Fill in the blanks: reading gives the ……… view, study gives ………",
+       "Which of the three will we do above all during these 45 days?",
+       "What should you do with a verse you want to dig into while reading?",
+       "What should you do if you sense God speaking to you through a verse?",
+       "How many chapters does the New Testament have?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lesson-2",
+    "eti": "LESSON 2",
+    "rub": "Lesson 2",
+    "titre": "What reading straight through <i>gives you</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "A long reading is not a waste of time. In the days of Ezra, the people listen to the Law from early morning until midday (Nehemiah 8:3). They weep, then they rejoice, because they have understood (8:9-12). What do we gain by reading everything, rather than going back to our favourite passages? Here are three reasons."
+     },
+     {
+      "k": "h3",
+      "html": "1. It puts verses back in their context"
+     },
+     {
+      "k": "verset",
+      "q": "I can do all things through Christ who strengthens me.",
+      "cite": "Philippians 4:13"
+     },
+     {
+      "k": "p",
+      "html": "Many people quote this verse before an exam, a match or a project. Yet read what comes just before it: “I have learned the secret both to be filled and to be hungry, both to abound and to be in need” (4:12). Paul is writing from his chains (1:13). He is not promising success. He is saying something far stronger: Christ is enough for him, even when everything is lacking. Only reading the whole letter lets you see it."
+     },
+     {
+      "k": "h3",
+      "html": "2. It teaches you to recognise what the Bible does not say"
+     },
+     {
+      "k": "p",
+      "html": "“God helps those who help themselves”: many people think it is a verse. It is a proverb, and it is not in the Bible. Someone who has read it all is not easily fooled. They can say with confidence: “Jesus did not say that. The apostles did not teach that.” That was the habit of the Jews of Berea, who were “examining the Scriptures daily to see whether these things were so” (Acts 17:11)."
+     },
+     {
+      "k": "h3",
+      "html": "3. It feeds us"
+     },
+     {
+      "k": "p",
+      "html": "After 40 days of fasting, Jesus is hungry, and the tempter suggests that he turn stones into bread. He answers: “Man shall not live by bread alone, but by every word that proceeds out of God’s mouth” (Matthew 4:4). Every word, not only the ones we prefer. And that Word works in us: it is “living and active” (Hebrews 4:12)."
+     },
+     {
+      "k": "verset",
+      "q": "Lord, to whom would we go? You have the words of eternal life.",
+      "cite": "Simon Peter to Jesus · John 6:68"
+     },
+     {
+      "k": "retenir",
+      "html": "A verse is understood in its chapter, a chapter in its book, a book in the whole Bible."
+     }
+    ]
+   },
+   {
+    "id": "lesson-2-review",
+    "eti": "LESSON 2",
+    "rub": "Lesson 2 · Review",
+    "titre": "Check <i>what you learned</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "In what situation is Paul writing to the Philippians?",
+       "According to Philippians 4:12, what has Paul learned to live with?",
+       "So what does “I can do all things through Christ who strengthens me” mean?",
+       "Is “God helps those who help themselves” in the Bible?",
+       "What did the Jews of Berea do every day, and why?",
+       "What can someone who has read it all say with confidence?",
+       "Before what occasions is Philippians 4:13 often quoted?",
+       "How long do the people listen to the Law in the days of Ezra?",
+       "What does Jesus answer the tempter who offers him bread?",
+       "How does Hebrews 4:12 describe the word of God?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lesson-3",
+    "eti": "LESSON 3",
+    "rub": "Lesson 3",
+    "titre": "Reading for <i>the right reason</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "You can read all 260 chapters and miss what matters most. Jesus says so to men who knew the Scriptures very well:"
+     },
+     {
+      "k": "verset",
+      "q": "You search the Scriptures, because you think that in them you have eternal life; and these are they which testify about me. Yet you will not come to me, that you may have life.",
+      "cite": "John 5:39-40"
+     },
+     {
+      "k": "p",
+      "html": "They read a great deal, and they missed the one their reading was about. Before we begin, let us ask ourselves an honest question: why do I want to read? Three wrong reasons lie in wait for us."
+     },
+     {
+      "k": "carte",
+      "titre": "To show off",
+      "html": "Finishing so that you can say you finished, or to climb the ranking, is pointless. The group board and the leagues are there to encourage us. They are not the goal.",
+      "rond": "1"
+     },
+     {
+      "k": "carte",
+      "titre": "To make up for a wrong",
+      "html": "Reading erases nothing. If a wrong weighs on you, do not try to pay for it with your efforts. Christ died for us (Romans 5:8): forgiveness is received through repentance and faith in him.",
+      "rond": "2"
+     },
+     {
+      "k": "carte",
+      "titre": "To get something",
+      "html": "God can meet your needs, and we pray for that. But he is not a means of getting something else. “Seek first God’s Kingdom and his righteousness” (Matthew 6:33).",
+      "rond": "3"
+     },
+     {
+      "k": "p",
+      "html": "These reasons are often mixed together in us, and nobody opens their Bible with a perfectly pure heart. So do not wait until your motives are right before you begin. Begin, and ask God to purify your heart along the way."
+     },
+     {
+      "k": "nuit",
+      "blocs": [
+       {
+        "k": "p",
+        "html": "He already loves you. He loved you “while we were yet sinners” (Romans 5:8). You have nothing to earn by reading. You have someone to know.",
+        "doux": true
+       },
+       {
+        "k": "verset",
+        "q": "We love him, because he first loved us.",
+        "cite": "1 John 4:19"
+       },
+       {
+        "k": "retenir",
+        "html": "We read because we love him and we want to know him."
+       }
+      ],
+      "eti": "THE RIGHT REASON",
+      "slogan": "God will not love you more <i>on day 45 than on day 1.</i>"
+     }
+    ]
+   },
+   {
+    "id": "lesson-3-review",
+    "eti": "LESSON 3",
+    "rub": "Lesson 3 · Review",
+    "titre": "Check <i>what you learned</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "What did the men Jesus speaks to in John 5 know very well?",
+       "According to Jesus, about whom do the Scriptures testify?",
+       "What does Jesus reproach these men for?",
+       "What are the three wrong reasons for reading?",
+       "What are the group board and the leagues for?",
+       "Can reading the Bible erase a wrong?",
+       "How is forgiveness received?",
+       "What does Matthew 6:33 ask us to seek first?",
+       "Will God love you more on day 45? Why?",
+       "Fill in the blank: “We love him, because he first ………”"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "to-finish",
+    "eti": "",
+    "rub": "To finish",
+    "titre": "",
+    "blocs": [
+     {
+      "k": "question",
+      "eti": "TO SHARE IN THE GROUP",
+      "html": "Which book of the New Testament have you never read all the way through?"
+     },
+     {
+      "k": "priere",
+      "eti": "Let us pray",
+      "paras": [
+       "Heavenly Father, we thank you for every person reading these lines. You know their name, their story and what they are carrying today. If they are here, it is not by chance. Forgive us for so often leaving our Bible closed, or for opening it for the wrong reasons.",
+       "Give us a hunger for your Word. Open our minds, and may every chapter lead us to Jesus, not to show off, but to know him and love him more. Where hearts have grown cold, light the fire again. Where there is sickness, discouragement, lack of work or doors that have stayed shut, show your goodness. Reconcile what is broken, and do in us what only you can do.",
+       "At the end of this road, may all the glory be yours. In the name of Jesus we pray. Amen."
+      ]
+     },
+     {
+      "k": "signature",
+      "html": "May God richly bless you. Shalom.<br>The Exercice de Prière team"
+     }
+    ]
+   }
+  ],
+  "credit": "Inspired by the New Testament training of SGS Ministry (May 2025). Verses: World English Bible."
+ },
+ {
+  "n": 2,
+  "titre": "“I don’t have<br><i>time.”</i>",
+  "titreCourt": "“I don’t have time.”",
+  "sous": "How to make room for the Word in a life that is already full.",
+  "sections": [
+   {
+    "id": "welcome",
+    "eti": "SECOND TRAINING",
+    "rub": "Welcome",
+    "titre": "Glad to <i>see you again!</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Hello, dear friends. Thank you for coming back. In the first training, we saw why we read it all: not to show off, but to know the one we love. If you missed it, it is waiting for you in the list of trainings."
+     },
+     {
+      "k": "p",
+      "html": "Today, let us look squarely at a little sentence we all say, starting with ourselves, and which makes many people give up before they have even begun: “I don’t have time.”"
+     }
+    ]
+   },
+   {
+    "id": "lesson-4",
+    "eti": "LESSON 4",
+    "rub": "Lesson 4",
+    "titre": "The myth <i>of not having time</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "The preacher Peter Tan Chi tells the story of the president of a large company. For a long time, he is invited to join a small Bible study group. His answer is always the same: he runs a big company, he goes from meeting to meeting, he does not have time. And it is true. His diary is full."
+     },
+     {
+      "k": "p",
+      "html": "Then comes a routine medical check-up. The doctor looks at the results and tells him: “I see something in your lungs. I think you have cancer.”"
+     },
+     {
+      "k": "p",
+      "html": "From that word, everything changes. This very busy man finds time. Time for the doctors. Time for the tests. Time for Bible study, and time for prayer."
+     },
+     {
+      "k": "p",
+      "html": "What happened? His days did not get longer: they still have 24 hours. His priorities, however, changed."
+     },
+     {
+      "k": "verset",
+      "q": "We find time for what matters.",
+      "cite": "After a message by Peter Tan Chi"
+     },
+     {
+      "k": "p",
+      "html": "The lesson is hard, but it sets us free. When we say “I don’t have time”, we often mean “it is not important enough to me”. A father who never finds an hour for his children is not short of time: he has put something else before them. It is the same with God."
+     },
+     {
+      "k": "p",
+      "html": "Let us do the maths. Reading the whole New Testament takes about 15 to 20 hours, depending on your pace. Spread over 45 days, that is on average 20 to 30 minutes a day, out of the 1,440 minutes in a day."
+     },
+     {
+      "k": "p",
+      "html": "Be honest: what did you spend half an hour on yesterday, without even thinking about it?",
+      "doux": true
+     },
+     {
+      "k": "h3",
+      "html": "Jesus was busy too"
+     },
+     {
+      "k": "p",
+      "html": "Look at one of his days. In the evening, all the sick are brought to him, and “All the city was gathered together at the door” (Mark 1:33). He heals many people, no doubt late into the night. What does he do the next day?"
+     },
+     {
+      "k": "verset",
+      "q": "Early in the morning, while it was still dark, he rose up and went out, and departed into a deserted place, and prayed there.",
+      "cite": "Mark 1:35"
+     },
+     {
+      "k": "p",
+      "html": "When his disciples find him, they tell him: “Everyone is looking for you” (1:37). He did not withdraw because his work was finished. He withdrew in the middle of the demand, before it started again. If Jesus, facing a whole city, begins by meeting his Father, what about us?"
+     },
+     {
+      "k": "h3",
+      "html": "The trap of good things"
+     },
+     {
+      "k": "p",
+      "html": "Jesus enters Martha’s house. She does not waste her time: she welcomes him and busies herself serving him. Her sister Mary sits at his feet and listens to his word. Martha ends up complaining: “Tell her to help me.” Jesus answers her:"
+     },
+     {
+      "k": "verset",
+      "q": "Martha, Martha, you are anxious and troubled about many things, but one thing is needed.",
+      "cite": "Luke 10:41-42"
+     },
+     {
+      "k": "p",
+      "html": "What keeps us from the Word is not always sin. It is often something good: work, family, serving, and even church. That is why this trap is so hard to see. Martha was serving Jesus, and yet she was missing out on listening to him."
+     },
+     {
+      "k": "retenir",
+      "html": "A busy day is not a reason to seek God less. It is a reason to seek him first."
+     }
+    ]
+   },
+   {
+    "id": "lesson-4-review",
+    "eti": "LESSON 4",
+    "rub": "Lesson 4 · Review",
+    "titre": "Check <i>what you learned</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "What excuse did the president of the large company give?",
+       "What word changed everything for him?",
+       "What changed: the length of his days or his priorities?",
+       "What do we often mean by “I don’t have time”?",
+       "How many minutes a day does the reading take on average?",
+       "What happened the evening before the morning described in Mark 1:35?",
+       "Where does Jesus go that morning, and to do what?",
+       "What do his disciples tell him when they find him?",
+       "Why is Martha’s trap so hard to see?",
+       "Fill in the blank: “one thing is ………”"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lesson-5",
+    "eti": "LESSON 5",
+    "rub": "Lesson 5",
+    "titre": "Making room, <i>in practice</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Paul writes: “redeeming the time, because the days are evil” (Ephesians 5:16). We redeem what was lost. Part of our time slips away every day without our having chosen it. The point is to take it back."
+     },
+     {
+      "k": "p",
+      "html": "He also writes to Timothy: “Exercise yourself toward godliness” (1 Timothy 4:7-8), and he compares it with bodily exercise. An athlete does not train only when they feel like it. At first, you push yourself. Then it becomes a habit. Here are four steps to get there."
+     },
+     {
+      "k": "carte",
+      "titre": "Spot your time thieves",
+      "html": "Everyone has their own: videos, games, conversations that bring nothing. Tonight, open “Digital Wellbeing” (Android) or “Screen Time” (iPhone). Look at yesterday’s figure, without judging yourself, and choose just one thing to cut down for 45 days.",
+      "rond": "1"
+     },
+     {
+      "k": "carte",
+      "titre": "Use the dead time",
+      "html": "The queue, the journey on public transport, the appointment that starts late. Others get annoyed; you read. Once opened with a connection, the app keeps the next passages readable offline.",
+      "rond": "2"
+     },
+     {
+      "k": "carte",
+      "titre": "Split the reading",
+      "html": "If you have the time, read it in one go. If not, six chapters become three in the morning and three in the evening. What matters is finishing the day’s passage.",
+      "rond": "3"
+     },
+     {
+      "k": "nuit",
+      "blocs": [
+       {
+        "k": "p",
+        "html": "Choose something you do every day anyway, and decide to do it only after you have read. You decide only once: you no longer have to negotiate with yourself every morning."
+       },
+       {
+        "k": "p",
+        "html": "Some people turn off their wifi in the evening and only turn it back on after their time with God. The messages wait, the work waits, the friends wait, and they first do the one thing that is needed. If your work requires your phone as soon as you wake up, choose another lock: breakfast, the computer, the television.",
+        "doux": true
+       },
+       {
+        "k": "p",
+        "html": "To help you, set an alarm, turn on your phone’s focus mode or turn off mobile data while you read.",
+        "doux": true
+       },
+       {
+        "k": "retenir",
+        "html": "Do not rely on feeling like it. Decide once."
+       }
+      ],
+      "eti": "4. SET A LOCK",
+      "slogan": "No WhatsApp <i>before reading.</i>"
+     }
+    ]
+   },
+   {
+    "id": "lesson-5-review",
+    "eti": "LESSON 5",
+    "rub": "Lesson 5 · Review",
+    "titre": "Check <i>what you learned</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "What does “redeeming the time” mean?",
+       "What does Paul compare training in godliness to?",
+       "Why is an athlete a good example for our reading?",
+       "Where on your phone can you see the time you spent yesterday?",
+       "How many things are you asked to cut down for 45 days?",
+       "Name three moments of dead time you can use.",
+       "How can you read even without a connection?",
+       "How can you split six chapters if you are short of time in one go?",
+       "What is a lock, and why is it more reliable than feeling like it?",
+       "What should you do if your work requires your phone as soon as you wake up?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "to-finish",
+    "eti": "",
+    "rub": "To finish",
+    "titre": "",
+    "blocs": [
+     {
+      "k": "question",
+      "eti": "WRITE YOUR PLAN, THEN SHARE YOUR LOCK"
+     },
+     {
+      "k": "plan",
+      "items": [
+       "I read at ……… o’clock, at ………………",
+       "I cut down on ………………",
+       "No ……… before reading."
+      ]
+     },
+     {
+      "k": "priere",
+      "eti": "Let us pray",
+      "paras": [
+       "Father, we come to you with our full days and our well-prepared excuses. Forgive us for finding time for so many things, and so little for you.",
+       "Put our priorities in order. Show each of us what has taken your place, and give us the courage to move it. Like Mary, teach us to sit at your feet. Like your Son, teach us to seek you first. In the name of Jesus, amen."
+      ]
+     },
+     {
+      "k": "signature",
+      "html": "May God richly bless you. Shalom.<br>The Exercice de Prière team"
+     }
+    ]
+   }
+  ],
+  "credit": "Inspired by the New Testament training of SGS Ministry (May 2025). Verses: World English Bible."
+ },
+ {
+  "n": 3,
+  "titre": "Going<br><i>all the way</i>",
+  "titreCourt": "Going all the way",
+  "sous": "Persevering, resisting, reading well, and starting again when we fall.",
+  "sections": [
+   {
+    "id": "welcome",
+    "eti": "LAST TRAINING",
+    "rub": "Welcome",
+    "titre": "Ready for <i>the journey?</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Hello, dear friends. The journey begins on Sunday 8 November, with the first chapter of Matthew. You now know why we read it all, and you have started to make room in your days."
+     },
+     {
+      "k": "p",
+      "html": "The most important question remains: how do we go all the way? We are going to answer frankly and also tell you what will be hard. Better to know it now than to discover it alone, on a tired evening, around day 10."
+     }
+    ]
+   },
+   {
+    "id": "lesson-6",
+    "eti": "LESSON 6",
+    "rub": "Lesson 6",
+    "titre": "Four <i>kinds of ground</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "Some statistics on this kind of programme show that, out of 100 people who start, only about 50 make it to the end. Why? Jesus explained it long ago. A sower goes out to sow. The seed is the same everywhere. What changes is the ground."
+     },
+     {
+      "k": "carte",
+      "titre": "The roadside",
+      "html": "Someone hears the word without understanding it, and “the evil one comes and snatches away that which has been sown” (Matthew 13:19). It is the person who signs up without knowing why, and leaves in the first week.",
+      "svg": "<path d=\"M8 62c16-8 52-8 68 0\"></path><circle class=\"of\" cx=\"30\" cy=\"48\" r=\"3.5\"></circle><circle class=\"of\" cx=\"50\" cy=\"46\" r=\"3.5\"></circle><path d=\"M52 22c6-5 12-5 18 0M56 30c4-3 8-3 12 0\"></path>"
+     },
+     {
+      "k": "carte",
+      "titre": "The rocky places",
+      "html": "Someone “immediately with joy receives it”, but has no root (13:20-21). It is the enthusiasm of the first day, which fades when the passage on day 10 feels long.",
+      "svg": "<path d=\"M12 66l10-16 14 4 8 12ZM42 66l10-20 18 8 4 12Z\"></path><path class=\"o\" d=\"M34 46V30M34 36c0-6 5-9 11-9 0 6-5 9-11 9Z\"></path>"
+     },
+     {
+      "k": "carte",
+      "titre": "The thorns",
+      "html": "“The cares of this age and the deceitfulness of riches choke the word” (13:22). It is the person who started during a calm period. Then comes a new job, a busy end of year, and the reading quietly disappears.",
+      "svg": "<path d=\"M14 70C26 50 26 30 18 14M70 70C58 50 58 30 66 14M18 40l-8-4M24 30l8-5M66 40l8-4M60 30l-8-5\"></path><path class=\"o\" d=\"M42 70V46M42 54c0-6 4-9 10-9\"></path>"
+     },
+     {
+      "k": "carte",
+      "titre": "The good ground",
+      "html": "Those “who with an honest and good heart, having heard the word, hold it tightly, and produce fruit with perseverance” (Luke 8:15).",
+      "svg": "<path d=\"M12 70h60M42 70V28\"></path><path class=\"o\" d=\"M42 40c0-11 9-16 20-16 0 11-9 16-20 16ZM42 52c0-10-8-15-19-15 0 10 8 15 19 15Z\"></path><circle class=\"of\" cx=\"42\" cy=\"18\" r=\"7\"></circle>",
+      "or": true
+     },
+     {
+      "k": "p",
+      "html": "Notice the last word: perseverance. The good ground is not the one that starts fastest. It is the one that holds on. Nobody bears fruit on the first day. This programme does not ask you for a great feat: it asks you to come back, tomorrow, and then the next day."
+     },
+     {
+      "k": "p",
+      "html": "Only you can answer: what kind of ground are you today, and what most threatens your reading?",
+      "doux": true
+     },
+     {
+      "k": "retenir",
+      "html": "It is not the best start that counts, it is perseverance."
+     }
+    ]
+   },
+   {
+    "id": "lesson-6-review",
+    "eti": "LESSON 6",
+    "rub": "Lesson 6 · Review",
+    "titre": "Check <i>what you learned</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "Out of 100 people who start, about how many make it to the end?",
+       "In the parable, what changes from one place to another?",
+       "What are the four kinds of ground?",
+       "What happens to the seed that fell by the roadside?",
+       "What does the person who receives the word in the rocky places lack?",
+       "What form can this take during our reading?",
+       "What chokes the word among the thorns?",
+       "Fill in the blank from Luke 8:15: “…and produce fruit with ………”",
+       "What does this programme really ask of us, day after day?",
+       "Which kind of ground is most like you today?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lesson-7",
+    "eti": "LESSON 7",
+    "rub": "Lesson 7",
+    "titre": "When resistance <i>comes</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "If we told you everything except this, we would be preparing you badly. In the same parable, Jesus adds: “When oppression or persecution arises because of the word” (Mark 4:17). Because of the word. Deciding to read means entering a battle. So the question is not whether resistance will come, but when, and in what form."
+     },
+     {
+      "k": "verset",
+      "q": "Be sober and self-controlled. Be watchful. Your adversary, the devil, walks around like a roaring lion, seeking whom he may devour.",
+      "cite": "1 Peter 5:8"
+     },
+     {
+      "k": "p",
+      "html": "It does not arrive with horns. It takes the form of great tiredness, boredom, a new contract, someone ill at home, a lost phone or a message in the group that offends you. The most dangerous is often a very good excuse. You will say to yourself: “I’ll read tomorrow.” And tomorrow, you will have another excuse."
+     },
+     {
+      "k": "p",
+      "html": "Let us stay wise: not every obstacle is an attack. If you are short of sleep, sleep. If you are ill, take care of yourself. But do not be surprised if everything seems to gang up against your reading.",
+      "doux": true
+     },
+     {
+      "k": "h3",
+      "html": "Your weapon is in your hands"
+     },
+     {
+      "k": "p",
+      "html": "Look at Jesus in the wilderness. The devil attacks him through his hunger: “command that these stones become bread”. He attacks him through his identity: “throw yourself down”. Finally he offers him “all the kingdoms of the world”, if he will bow down. Three temptations, and three times the same answer: “It is written” (Matthew 4:4, 7, 10). “Then the devil left him” (4:11)."
+     },
+     {
+      "k": "p",
+      "html": "Jesus did not argue. He answered with the Word. Paul calls it “the sword of the Spirit” (Ephesians 6:17). So what you read each day is also what will keep you standing. And the victory is not yours to win alone: nothing “will be able to separate us from God’s love which is in Christ Jesus our Lord” (Romans 8:39)."
+     },
+     {
+      "k": "h3",
+      "html": "Three steps when it happens"
+     },
+     {
+      "k": "carte",
+      "titre": "Recognise",
+      "html": "Name what is stopping you. Is it a real impossibility, or a good excuse?",
+      "rond": "1"
+     },
+     {
+      "k": "carte",
+      "titre": "Resist",
+      "html": "“Be subject therefore to God. Resist the devil, and he will flee from you” (James 4:7). Pray one sentence, then open the passage, even for a single chapter.",
+      "rond": "2"
+     },
+     {
+      "k": "carte",
+      "titre": "Start again",
+      "html": "If you have fallen, get back up without waiting until you feel like it.",
+      "rond": "3"
+     },
+     {
+      "k": "retenir",
+      "html": "Surprise makes us fall. Watchfulness keeps us standing."
+     }
+    ]
+   },
+   {
+    "id": "lesson-7-review",
+    "eti": "LESSON 7",
+    "rub": "Lesson 7 · Review",
+    "titre": "Check <i>what you learned</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "According to Mark 4:17, because of what does trouble arise?",
+       "Name four forms resistance can take.",
+       "According to this lesson, what is often the most dangerous?",
+       "Is every obstacle an attack? What should you do if you are ill?",
+       "What does 1 Peter 5:8 compare the devil to?",
+       "On which three points does the devil attack Jesus in the wilderness?",
+       "What does Jesus answer each time?",
+       "What does Paul call the word of God in Ephesians 6:17?",
+       "What are the three steps when resistance comes?",
+       "Fill in the blank: “Resist the devil, and he will ………”"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lesson-8",
+    "eti": "LESSON 8",
+    "rub": "Lesson 8",
+    "titre": "How to <i>read well</i>",
+    "blocs": [
+     {
+      "k": "p",
+      "html": "After the why, the how. Here is some simple advice to keep close at hand."
+     },
+     {
+      "k": "h3",
+      "html": "Before: pray"
+     },
+     {
+      "k": "p",
+      "html": "One sentence is enough: “Holy Spirit, speak to me today as I read your Word.” He inspired the Scriptures, and he is the one who helps us understand them. On the road to Emmaus, the disciples say: “Weren’t our hearts burning within us?” (Luke 24:32). Later, Jesus “opened their minds, that they might understand the Scriptures” (24:45). Alone, we read a text. With him, we meet someone."
+     },
+     {
+      "k": "h3",
+      "html": "During: stay present"
+     },
+     {
+      "k": "liste",
+      "items": [
+       "<b>Choose your Bible.</b> Paper or app, it does not matter. In the app, the day’s passage is ready, in the World English Bible.",
+       "<b>Keep a pen in your hand.</b> Being ready to take notes keeps your attention awake.",
+       "<b>Do not read in front of the television.</b> If you no longer know what you have just read, stop, breathe, start again.",
+       "<b>Feeling sleepy?</b> Read at a time when you are awake, sitting rather than lying down, with plenty of light. Make the text bigger, or rest a little before starting again."
+      ]
+     },
+     {
+      "k": "h3",
+      "html": "After: three questions"
+     },
+     {
+      "k": "p",
+      "html": "What does this passage show me about God? Which sentence am I keeping today? What am I going to put into practice? For James warns us: “be doers of the word, and not only hearers” (James 1:22). Write down your sentence. In 45 days, you will have a treasure."
+     },
+     {
+      "k": "h3",
+      "html": "Keep up the pace"
+     },
+     {
+      "k": "p",
+      "html": "From Matthew to Acts, until 28 November, the chapters are the longest. After that, the daily reading is about 40% shorter. The longest days take 30 to 45 minutes: 12, 15, 16, 17 and 21 November. Plan for them now."
+     },
+     {
+      "k": "h3",
+      "html": "If you miss a day"
+     },
+     {
+      "k": "p",
+      "html": "Do not feel guilty, and above all do not give up. First read the day’s passage, so you do not fall further behind. Catch up on the rest in small portions, over two or three days, then tick it in the calendar. Do as Paul did: “forgetting the things which are behind and stretching forward to the things which are before” (Philippians 3:13)."
+     },
+     {
+      "k": "h3",
+      "html": "Do not stay alone"
+     },
+     {
+      "k": "p",
+      "html": "“Let’s consider how to provoke one another to love and good works” (Hebrews 10:24). Choose a partner and tell each other where you are up to, then share your questions and testimonies in the group. Every day, after your reading, tap “I’ve read it” in the app."
+     },
+     {
+      "k": "retenir",
+      "html": "Missing a day is not a failure. Start again the same day."
+     }
+    ]
+   },
+   {
+    "id": "lesson-8-review",
+    "eti": "LESSON 8",
+    "rub": "Lesson 8 · Review",
+    "titre": "Check <i>what you learned</i>",
+    "blocs": [
+     {
+      "k": "questions",
+      "items": [
+       "What should you do before you start reading?",
+       "Who helps us understand the Scriptures?",
+       "Why keep a pen in your hand?",
+       "What should you do if you no longer know what you have just read?",
+       "Name three tips against sleepiness.",
+       "What are the three questions to ask yourself after reading?",
+       "Up to what date does the densest part of the programme run?",
+       "What are the five longest days?",
+       "What should you do first if you have missed a day?",
+       "Where do you tick the days you catch up, and who can you talk to if you are discouraged?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "to-finish",
+    "eti": "",
+    "rub": "To finish",
+    "titre": "",
+    "blocs": [
+     {
+      "k": "question",
+      "eti": "TO SHARE IN THE GROUP",
+      "html": "“Every day, I read at ……… o’clock, at this place.”"
+     },
+     {
+      "k": "priere",
+      "eti": "Let us pray",
+      "paras": [
+       "Father, we entrust these 45 days to you. What you have begun in us, you can complete. Make us good ground, which holds on to your Word and produces fruit with perseverance.",
+       "When tiredness, boredom and good excuses come, open our eyes and hold us up. When we fall, lift us up. Keep us from taking offence, keep each of those you have entrusted to us, and let no one be left behind on the way. Speak to us, change us, and meet each person where they need you.",
+       "On 22 December, we want to give you thanks together. In the name of Jesus, amen."
+      ]
+     },
+     {
+      "k": "signature",
+      "html": "May God richly bless you. See you at the finish line!<br>The Exercice de Prière team"
+     }
+    ]
+   }
+  ],
+  "credit": "Inspired by the New Testament training of SGS Ministry (May 2025). Verses: World English Bible."
+ }
+]
