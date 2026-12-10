@@ -197,6 +197,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "Which debt do you keep rereading, when God has nailed it to the cross?",
     },
   },
+  33: {
+    titre: { fr: "Pas comme les autres", en: "Not like the others" },
+    reference: "1 Thessaloniciens 4",
+    duree: "2 min 33",
+    question: {
+      fr: "Qui pourriez-vous consoler cette semaine avec l'espérance de la résurrection ?",
+      en: "Who could you comfort this week with the hope of the resurrection?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;
