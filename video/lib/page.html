@@ -53,12 +53,14 @@
 <div id="bas"><div id="sous" class="cache"><div class="entete"></div><div class="txt"></div></div></div>
 <div id="noir"></div>
 <script src="personnages.js"></script>
+<script src="decors.js"></script>
 <script>
 // ---------- Outils d'animation ----------
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lisse = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const entre = (t, a, d) => lisse((t - a) / d);
 const SCENES = {};       // rempli par le fichier du jour
+const HUD = {};          // éléments d'une scène qui ne bougent pas avec la caméra
 let TL = null;           // chronologie (timeline.json)
 const PLEIN = new Set(["fin"]);
 const AVANCE = 0.45;     // la scène change un peu avant la voix
@@ -77,11 +79,26 @@ function yeuxDe(ctx, graine, base = "ouverts") {
 /** Petite respiration : décalage vertical. */
 const souffle = (ctx, graine = 0) => Math.sin(ctx.t * 1.6 + graine) * 2.2;
 
+/** Caméra : chaque ligne peut porter cam / cam2 = [x, y, zoom], interpolés pendant la ligne. */
+function cameraDe(nom, ctx, h) {
+  const L = TL.lignes, cles = [];
+  L.forEach((l) => { if (l.scene === nom && l.cam) { cles.push([l.debut - 0.25, l.cam]); cles.push([l.fin + 0.3, l.cam2 || l.cam]); } });
+  if (!cles.length) return [360, h / 2, 1 + Math.min(ctx.lt, 30) * 0.0016];
+  const t = ctx.t;
+  if (t <= cles[0][0]) return cles[0][1];
+  for (let i = 0; i < cles.length - 1; i++) {
+    const [ta, a] = cles[i], [tb, b] = cles[i + 1];
+    if (t <= tb) { const u = tb > ta ? lisse((t - ta) / (tb - ta)) : 1; return a.map((v, j) => v + (b[j] - v) * u); }
+  }
+  return cles[cles.length - 1][1];
+}
+
 function sceneSvg(nom, ctx, plein) {
   const h = plein ? 1280 : 1000;
-  const zoom = 1 + Math.min(ctx.lt, 30) * 0.0016;
+  const [cx, cy, z] = cameraDe(nom, ctx, h);
   const contenu = SCENES[nom](ctx);
-  return `<svg viewBox="0 0 720 ${h}" xmlns="http://www.w3.org/2000/svg"><g transform="translate(360 ${h / 2}) scale(${zoom}) translate(-360 -${h / 2})">${contenu}</g></svg>`;
+  const hud = HUD[nom] ? HUD[nom](ctx) : "";
+  return `<svg viewBox="0 0 720 ${h}" xmlns="http://www.w3.org/2000/svg"><g transform="translate(360 ${h / 2}) scale(${z}) translate(${-cx} ${-cy})">${contenu}</g>${hud}</svg>`;
 }
 
 function indexScene(t) {
@@ -110,7 +127,7 @@ function renderAt(t) {
   let html = sceneSvg(ligne.scene, ctx, plein);
   // Fondu avec la scène précédente
   if (d > 0) {
-    const fondu = clamp((t - debutScene) / 0.55);
+    const fondu = lisse((t - debutScene) / 0.7);
     if (fondu < 1) {
       const p = L[d - 1];
       let dp = d - 1; while (dp > 0 && L[dp - 1].scene === p.scene) dp--;

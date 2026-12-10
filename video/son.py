@@ -14,30 +14,63 @@ def lire(fichier):
     return np.frombuffer(pcm, dtype=np.float32)
 
 
-def nappe(n, graine=32):
-    """Accords tenus (la mineur, fa, do, sol), sons doux et filtrés."""
+# Accords par ambiance (fréquences en Hz). Sans ambiance : la mineur, fa, do, sol.
+N = {"A2": 110.0, "C3": 130.81, "D3": 146.83, "E3": 164.81, "F3": 174.61, "G3": 196.0, "A3": 220.0, "B3": 246.94, "C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23, "G4": 392.0, "A4": 440.0, "G#3": 207.65}
+AMBIANCES = {
+    None: [["A3", "C4", "E4"], ["F3", "A3", "C4"], ["G3", "C4", "E4"], ["G3", "B3", "D4"]],
+    "grave": [["A3", "C4", "E4"], ["F3", "A3", "C4"], ["D3", "F3", "A3"], ["E3", "G#3", "B3"]],
+    "transition": [["F3", "A3", "C4"], ["C4", "E4", "G4"], ["D3", "F3", "A3"], ["G3", "B3", "D4"]],
+    "espoir": [["C4", "E4", "G4"], ["G3", "B3", "D4"], ["A3", "C4", "E4"], ["F3", "A3", "C4"]],
+}
+
+
+def ambiance_a(tl, t):
+    """Ambiance de la ligne en cours (ou de la dernière commencée) à l'instant t."""
+    amb = None
+    for l in tl["lignes"]:
+        if l["debut"] - 1.0 <= t:
+            amb = l.get("ambiance", amb)
+    return amb
+
+
+def nappe(n, tl, graine=32):
+    """Accords tenus, doux et filtrés, qui suivent l'ambiance ; petites notes de harpe quand l'espoir arrive."""
     t = np.arange(n) / SR
-    accords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [196.0, 261.63, 329.63], [196.0, 246.94, 293.66]]
-    duree_accord = 8.0
+    duree_accord = 6.0
     out = np.zeros(n, dtype=np.float64)
     rng = np.random.default_rng(graine)
+    compte = {}
     for k in range(int(n / SR / duree_accord) + 2):
-        a, b = int((k * duree_accord - 1.5) * SR), int(((k + 1) * duree_accord + 1.5) * SR)
+        debut = k * duree_accord
+        amb = ambiance_a(tl, debut + 1.0)
+        i = compte.get(amb, 0); compte[amb] = i + 1
+        accord = [N[x] for x in AMBIANCES.get(amb, AMBIANCES[None])[i % 4]]
+        a, b = int((debut - 1.5) * SR), int((debut + duree_accord + 1.5) * SR)
         a, b = max(a, 0), min(b, n)
         if a >= b:
             continue
         tt = t[a:b]
-        env = np.clip((tt - (k * duree_accord - 1.5)) / 2.5, 0, 1) * np.clip(((k + 1) * duree_accord + 1.5 - tt) / 2.5, 0, 1)
-        for f in accords[k % len(accords)]:
+        env = np.clip((tt - (debut - 1.5)) / 2.5, 0, 1) * np.clip((debut + duree_accord + 1.5 - tt) / 2.5, 0, 1)
+        for f in accord:
             for det in (-0.6, 0.6):
                 ph = rng.uniform(0, 2 * np.pi)
                 out[a:b] += env * (np.sin(2 * np.pi * (f + det) * tt + ph) + 0.25 * np.sin(2 * np.pi * 2 * (f + det) * tt + ph)) / 6
-        # basse
-        f0 = accords[k % len(accords)][0] / 2
-        out[a:b] += env * np.sin(2 * np.pi * f0 * tt) * 0.35
+        out[a:b] += env * np.sin(2 * np.pi * accord[0] / 2 * tt) * 0.35
+        # Harpe : arpège lent sur l'accord (ambiances transition et espoir)
+        if amb in ("transition", "espoir"):
+            force = 0.16 if amb == "espoir" else 0.09
+            notes = accord + [accord[0] * 2, accord[1] * 2]
+            for j in range(8):
+                t0 = debut + j * duree_accord / 8
+                s0, s1 = int(t0 * SR), min(int((t0 + 2.5) * SR), n)
+                if s0 >= n or s0 < 0:
+                    continue
+                f = notes[[0, 1, 2, 3, 4, 3, 2, 1][j]] * 2
+                u = t[s0:s1] - t0
+                out[s0:s1] += force * np.exp(-u * 2.2) * (np.sin(2 * np.pi * f * u) + 0.3 * np.sin(2 * np.pi * 2 * f * u) * np.exp(-u * 4))
     # filtre passe-bas simple
-    y, alpha, acc = np.empty_like(out), 0.08, 0.0
-    for i in range(0, n, 1):
+    y, alpha, acc = np.empty_like(out), 0.12, 0.0
+    for i in range(n):
         acc += alpha * (out[i] - acc)
         y[i] = acc
     return y / (np.max(np.abs(y)) + 1e-9)
@@ -60,7 +93,7 @@ def main(dossier):
     gain = 0.16 - 0.10 * lisse
     t = np.arange(n) / SR
     gain *= np.clip(t / 1.5, 0, 1) * np.clip((tl["duree"] - t) / 1.5, 0, 1)
-    mus = nappe(n) * gain
+    mus = nappe(n, tl) * gain
     voix *= 0.95 / (np.max(np.abs(voix)) + 1e-9)
     mix = voix + mus
     mix /= max(1.0, np.max(np.abs(mix)) / 0.97)

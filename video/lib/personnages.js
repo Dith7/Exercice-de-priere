@@ -2,7 +2,7 @@
 // Repère d'un personnage debout : 240 × 460, pieds à y = 450, centre x = 120.
 // Les bras tournent autour de l'épaule : 0° = le long du corps, 90° = tendu à l'horizontale vers l'avant.
 
-const PEAU = { brun: "#a86a43", clair: "#c08458", fonce: "#8a5434" };
+const PEAU = { brun: "#a86a43", clair: "#c08458", fonce: "#8a5434", pale: "#cf9a72" };
 
 const CASTING = {
   jesus: { peau: PEAU.brun, robe: "#f1e9da", robeOmbre: "#d9ccb4", manteau: "#9b3b2f", cheveux: "#2a1c14", barbeCourte: true, crepus: true, aureole: true },
@@ -13,6 +13,15 @@ const CASTING = {
   // Ajouts pour les jours suivants
   paul: { peau: PEAU.brun, robe: "#33467a", robeOmbre: "#27375f", manteau: "#8a5a2b", cheveux: "#24170f", barbe: true },
   debiteur: { peau: PEAU.fonce, robe: "#a37b4c", robeOmbre: "#86633a", ceinture: "#5b3a22", cheveux: "#22160f", barbeCourte: true, crepus: true },
+  soeur: { peau: PEAU.pale, robe: "#b5654a", robeOmbre: "#93503a", voile: "#ece1cd", voileOmbre: "#d3c4a8", ceinture: "#6e3a2a", femme: true, boucles: true },
+  voisin: { peau: PEAU.clair, robe: "#6d7f62", robeOmbre: "#58684f", manteau: "#a78b5f", cheveux: "#3b2a1d", barbe: true },
+  voisine: { peau: PEAU.brun, robe: "#7b5a8c", robeOmbre: "#634771", voile: "#3f4f6b", voileOmbre: "#323f57", femme: true },
+  silvain: { peau: PEAU.clair, robe: "#5b7a5a", robeOmbre: "#4a6449", manteau: "#c9b38a", cheveux: "#4a3424", barbe: true },
+  timothee: { peau: PEAU.brun, robe: "#6f87b3", robeOmbre: "#5a7096", ceinture: "#3c3a52", cheveux: "#21160f" },
+  ancien: { peau: PEAU.fonce, robe: "#efe6d4", robeOmbre: "#d6c8ad", manteau: "#7a4b8a", turban: "#e9dfcb", cheveux: "#9a9a9a", barbe: true, barbeGrise: true },
+  frere: { peau: PEAU.brun, robe: "#c48a3a", robeOmbre: "#a5722c", cheveux: "#22160f", barbeCourte: true, crepus: true },
+  soeur2: { peau: PEAU.fonce, robe: "#3f7f86", robeOmbre: "#32676d", voile: "#e3b04b", voileOmbre: "#c4943a", femme: true },
+  enfant: { peau: PEAU.brun, robe: "#e2d3b4", robeOmbre: "#c9b896", ceinture: "#9b3b2f", cheveux: "#22160f", crepus: true },
   creancier: { peau: PEAU.clair, robe: "#8e2f2a", robeOmbre: "#73231f", manteau: "#d29b3c", turban: "#efe4cf", cheveux: "#3a2a1e", barbe: true },
 };
 
@@ -33,12 +42,20 @@ function bouche(etat, x, y) {
   return `<path d="M${x - 9} ${y}q9 9 18 0" fill="none" stroke="#5c1f17" stroke-width="3.5" stroke-linecap="round"/>`;
 }
 
-function yeux(etat, femme) {
+function yeux(etat, femme, regard) {
   if (etat === "fermes") return `<path d="M100 104q6 5 12 0M128 104q6 5 12 0" stroke="#1f1a17" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
   const cils = femme ? `<path d="M100 98l-3-3M140 98l3-3" stroke="#1f1a17" stroke-width="2.5" stroke-linecap="round"/>` : "";
   const r = etat === "surpris" ? 6.5 : 5.5;
+  if (regard === "haut") return `<ellipse cx="107" cy="101" rx="4.8" ry="${r}" fill="#1f1a17"/><ellipse cx="135" cy="101" rx="4.8" ry="${r}" fill="#1f1a17"/>
+    <circle cx="108.6" cy="98.6" r="1.6" fill="#fff"/><circle cx="136.6" cy="98.6" r="1.6" fill="#fff"/>${cils}`;
+  if (regard === "bas") return `<path d="M100 106q6 4 12 0M128 106q6 4 12 0" stroke="#1f1a17" stroke-width="4" fill="none" stroke-linecap="round"/>${cils}`;
   return `<ellipse cx="106" cy="104" rx="4.8" ry="${r}" fill="#1f1a17"/><ellipse cx="134" cy="104" rx="4.8" ry="${r}" fill="#1f1a17"/>
     <circle cx="107.6" cy="101.8" r="1.6" fill="#fff"/><circle cx="135.6" cy="101.8" r="1.6" fill="#fff"/>${cils}`;
+}
+
+function larmes(t) {
+  const goutte = (x, d) => { const p = ((t + d) % 1.6) / 1.6; return `<path d="M${x} ${112 + p * 26}q-4 7 0 10q4 -3 0 -10z" fill="#9fd3ea" opacity="${(1 - p) * 0.95}"/>`; };
+  return `<path d="M101 110q2 14 -1 26M139 110q-2 14 1 26" stroke="#9fd3ea" stroke-width="2.5" opacity=".55" fill="none" stroke-linecap="round"/>${goutte(100, 0)}${goutte(140, 0.7)}`;
 }
 
 function sourcils(etat, couleur) {
@@ -54,6 +71,8 @@ function bras(c, cote, angle, objet) {
   let contenu = "";
   if (objet === "cruche") contenu = `<g transform="rotate(${angle * cote} 0 0) translate(-6 70) scale(.42)">${CRUCHE_SVG}</g>`;
   if (objet === "papier" || objet === "papierBarre") contenu = `<g transform="rotate(${angle * cote} 0 0) translate(-20 92)">${papierSvg(objet === "papierBarre")}</g>`;
+  if (objet === "rouleau") contenu = `<g transform="translate(0 104) rotate(${angle * cote}) translate(-35 -26)"><rect x="8" y="4" width="54" height="40" fill="#efe0bb" stroke="#c4ab7c" stroke-width="2"/><path d="M16 14h38M16 22h34M16 30h38M16 38h24" stroke="#8b6f47" stroke-width="2.2"/><rect x="0" y="0" width="10" height="48" rx="5" fill="#a8874f"/><rect x="60" y="0" width="10" height="48" rx="5" fill="#a8874f"/></g>`;
+  if (objet === "lampe") contenu = `<g transform="translate(0 104) rotate(${angle * cote}) translate(-24 -6)"><path d="M0 14q24 18 48 0q-4 -12 -24 -12q-20 0 -24 12z" fill="#b5653a"/><path d="M44 6q10 -2 14 4" stroke="#b5653a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 8q-6 -14 2 -24q2 12 6 16z" fill="#ffcf57"/></g>`;
   if (objet === "plume") contenu = `<g transform="rotate(${angle * cote} 0 0) translate(-2 96)"><path d="M0 0l26 -46q4 8 -2 16z" fill="#f4efe2" stroke="#b9ad92" stroke-width="2"/></g>`;
   return `<g transform="rotate(${-angle * cote} ${px} ${py})">
     <path d="M${px - 13} ${py - 4}h26l4 96c0 8-34 8-34 0z" fill="${manche}"/>
@@ -78,8 +97,11 @@ function personnage(o) {
        <path d="M88 230q32 -10 64 0l8 88h38q16 0 18 22l8 100q-50 10-98 2l2 -88h-46q-8 -60 6 -124z" fill="${c.robe}"/>
        <path d="M176 352l8 92q-20 2-40 0l2 -92z" fill="${c.robeOmbre}" opacity=".5"/>
        <path d="M128 352q40 6 84 -6" stroke="${c.robeOmbre}" stroke-width="4" fill="none" opacity=".7"/>`
-    : `<path d="M88 168q32 -10 64 0l24 272q-56 14-112 0z" fill="${c.robe}"/>
+    : `<path d="M88 168q32 -10 64 0l24 272q-56 14-112 0z" fill="${c.robe}" stroke="#00000022" stroke-width="2"/>
        <path d="M120 200l4 240q-30 2-60 -2z" fill="${c.robeOmbre}" opacity=".45"/>
+       <path d="M150 190l20 246q-10 3 -20 4z" fill="#000" opacity=".10"/>
+       <path d="M96 200q-6 110 -14 236" stroke="#fff" stroke-width="5" opacity=".12" fill="none" stroke-linecap="round"/>
+       <path d="M132 300q4 70 8 136M108 330q-2 50 -6 104" stroke="${c.robeOmbre}" stroke-width="3" opacity=".55" fill="none" stroke-linecap="round"/>
        <ellipse cx="100" cy="446" rx="20" ry="7" fill="#6b4f2e"/><ellipse cx="146" cy="446" rx="20" ry="7" fill="#6b4f2e"/>`;
   const manteau = c.manteau
     ? (assis
@@ -128,8 +150,9 @@ function personnage(o) {
     <g>${robe}</g>
     ${manteau}${ceinture}
     <g transform="translate(0 ${dy}) rotate(${tete} 120 150)">
-      ${visage}${barbe}${joues}${nez}
-      ${yeux(o.yeux || "ouverts", c.femme)}
+      ${visage}<path d="M138 86q18 22 12 54q-8 18 -26 24q22 -26 14 -78z" fill="#000" opacity=".07"/><path d="M112 150q8 6 16 0v10q-8 4-16 0z" fill="#000" opacity=".12"/>${barbe}${joues}${nez}
+      ${o.larmes ? larmes(o.larmesT || 0) : ""}
+      ${yeux(o.yeux || "ouverts", c.femme, o.regard)}
       ${sourcils(o.sourcils || o.yeux, c.barbeGrise ? "#7d7d7d" : "#2a1d15")}
       ${bouche(o.bouche || "sourire", 120, c.barbe ? 128 : c.barbeCourte ? 130 : 126)}
       ${cheveuxCourts}${cheveuxAvant}${crepusAvant}${turban}${voileAvant}${boucles}
@@ -140,5 +163,6 @@ function personnage(o) {
 
 /** Un personnage placé dans une scène : x, y = position des pieds ; sens = 1 vers la droite, -1 vers la gauche. */
 function place(o, x, y, echelle = 1, sens = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${echelle * sens} ${echelle}) translate(-120 -450)">${personnage(o)}</g>`;
+  const ombre = o.sansOmbre ? "" : `<ellipse cx="${x + (o.assis ? 30 : 4) * echelle * sens}" cy="${y + 2}" rx="${(o.assis ? 82 : 66) * echelle}" ry="${11 * echelle}" fill="#1a0f08" opacity=".22"/>`;
+  return `${ombre}<g transform="translate(${x} ${y}) scale(${echelle * sens} ${echelle}) translate(-120 -450)">${personnage(o)}</g>`;
 }

@@ -1,0 +1,320 @@
+{
+ "jour": 33,
+ "titre": "Pas comme les autres",
+ "reference": "1 Thessaloniciens 4",
+ "passage": "1 Thessaloniciens 4 – 1 Timothée 1",
+ "question": "Qui pourriez-vous consoler cette semaine avec l'espérance de la résurrection ?",
+ "lignes": [
+  {
+   "scene": "stele",
+   "voix": "narr",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    520,
+    1.0
+   ],
+   "cam2": [
+    360,
+    470,
+    1.25
+   ],
+   "texte": "N. F. F. N. S. N. C. Sept lettres, gravées sur des milliers de tombes romaines.",
+   "dire": "N. F. F. N. S. N. C. Sept lettres, gravées sur des milliers de tombes romaines."
+  },
+  {
+   "scene": "stele",
+   "voix": "narr",
+   "fx": "traduction",
+   "pill": "Une formule de tombe romaine",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    470,
+    1.25
+   ],
+   "cam2": [
+    360,
+    500,
+    1.1
+   ],
+   "texte": "Elles voulaient dire : « Je n'étais pas. J'ai été. Je ne suis plus. Peu m'importe. »"
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "ref": "1 Thessaloniciens 4.13",
+   "ambiance": "grave",
+   "texte": "Voilà comment beaucoup voyaient la mort au temps de Paul. Mais aux chrétiens de Thessalonique, Paul écrit : ne soyez pas tristes comme les autres."
+  },
+  {
+   "scene": "port",
+   "voix": "narr",
+   "pill": "Thessalonique, vers l'an 50",
+   "ambiance": "grave",
+   "cam": [
+    470,
+    520,
+    1.15
+   ],
+   "cam2": [
+    300,
+    520,
+    1.15
+   ],
+   "texte": "Thessalonique est un grand port de Macédoine. Paul y a fondé une église, mais il a dû s'enfuir de nuit après quelques semaines seulement.",
+   "ref": "Actes 17.1-10"
+  },
+  {
+   "scene": "cour",
+   "voix": "femme",
+   "pill": "Une maison de Thessalonique",
+   "tag": "Une chrétienne raconte",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    520,
+    1.0
+   ],
+   "cam2": [
+    330,
+    560,
+    1.2
+   ],
+   "texte": "Mon frère est mort il y a trois jours. Il attendait le retour de Jésus de tout son cœur."
+  },
+  {
+   "scene": "cour",
+   "voix": "femme",
+   "pill": "Une maison de Thessalonique",
+   "tag": "Une chrétienne raconte",
+   "fx": "voisins",
+   "ambiance": "grave",
+   "cam": [
+    430,
+    540,
+    1.05
+   ],
+   "cam2": [
+    330,
+    600,
+    1.45
+   ],
+   "texte": "Les voisins disent : « C'est fini, il n'est plus. » Et moi, je me demande : a-t-il tout manqué ?"
+  },
+  {
+   "scene": "cour",
+   "voix": "narr",
+   "pill": "Une vraie question",
+   "ambiance": "grave",
+   "cam": [
+    330,
+    600,
+    1.45
+   ],
+   "cam2": [
+    380,
+    540,
+    1.05
+   ],
+   "texte": "C'était une vraie question pour cette jeune église. Que deviennent ceux qui meurent avant le retour du Seigneur ?"
+  },
+  {
+   "scene": "papyrus",
+   "voix": "narr",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    360,
+    540,
+    1.1
+   ],
+   "texte": "On a retrouvé en Égypte une lettre de condoléances, écrite environ un siècle plus tard. Une femme y console des amis en deuil."
+  },
+  {
+   "scene": "papyrus",
+   "voix": "narr",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "fx": "fin-lettre",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    560,
+    1.1
+   ],
+   "cam2": [
+    360,
+    640,
+    1.3
+   ],
+   "citation": "« Contre ces choses, on ne peut rien. Consolez-vous donc les uns les autres. »",
+   "texte": "Elle termine ainsi : « Contre ces choses, on ne peut rien. Consolez-vous donc les uns les autres. »"
+  },
+  {
+   "scene": "atelier",
+   "voix": "narr",
+   "pill": "Paul écrit de Corinthe",
+   "ambiance": "transition",
+   "cam": [
+    460,
+    560,
+    1.15
+   ],
+   "cam2": [
+    360,
+    540,
+    1.0
+   ],
+   "texte": "Paul, lui, écrit depuis Corinthe, avec Silvain et Timothée. Et il donne une tout autre raison de se consoler."
+  },
+  {
+   "scene": "atelier",
+   "voix": "paul",
+   "pill": "Paul écrit de Corinthe",
+   "tag": "Paul, dans sa lettre",
+   "ref": "1 Thessaloniciens 4.13",
+   "ambiance": "transition",
+   "cam": [
+    360,
+    540,
+    1.0
+   ],
+   "cam2": [
+    250,
+    520,
+    1.35
+   ],
+   "texte": "Nous ne voulons pas, frères, que vous soyez dans l'ignorance au sujet de ceux qui dorment, afin que vous ne vous affligiez pas comme les autres qui n'ont point d'espérance."
+  },
+  {
+   "scene": "atelier",
+   "voix": "paul",
+   "pill": "Paul écrit de Corinthe",
+   "tag": "Paul, dans sa lettre",
+   "ref": "1 Thessaloniciens 4.14",
+   "ambiance": "espoir",
+   "cam": [
+    250,
+    520,
+    1.35
+   ],
+   "cam2": [
+    360,
+    520,
+    1.05
+   ],
+   "citation": "« Dieu ramènera par Jésus et avec lui ceux qui sont morts. »",
+   "texte": "Car, si nous croyons que Jésus est mort et qu'il est ressuscité, croyons aussi que Dieu ramènera par Jésus et avec lui ceux qui sont morts."
+  },
+  {
+   "scene": "atelier",
+   "voix": "narr",
+   "pill": "Paul écrit de Corinthe",
+   "ambiance": "espoir",
+   "carte": "Paul ne dit pas « ne pleurez pas ».\nIl dit : pas comme ceux\nqui n'ont pas d'espérance.",
+   "texte": "Remarquez : Paul ne dit pas « ne pleurez pas ». Il dit : ne pleurez pas comme ceux qui n'ont pas d'espérance."
+  },
+  {
+   "scene": "aube",
+   "voix": "narr",
+   "pill": "« Ceux qui dorment »",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    560,
+    1.25
+   ],
+   "cam2": [
+    360,
+    500,
+    1.0
+   ],
+   "texte": "Et il parle de « ceux qui dorment ». On ne dort pas pour toujours : au matin, on se réveille."
+  },
+  {
+   "scene": "eglise",
+   "voix": "paul",
+   "pill": "La lettre lue à l'église",
+   "tag": "Paul, dans sa lettre",
+   "ref": "1 Thessaloniciens 4.18",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    540,
+    1.15
+   ],
+   "cam2": [
+    360,
+    520,
+    1.0
+   ],
+   "texte": "Consolez-vous donc les uns les autres par ces paroles."
+  },
+  {
+   "scene": "eglise",
+   "voix": "narr",
+   "pill": "La lettre lue à l'église",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    520,
+    1.0
+   ],
+   "cam2": [
+    300,
+    560,
+    1.2
+   ],
+   "texte": "Les mêmes mots que la lettre d'Égypte. Mais cette fois, avec une raison d'espérer : Jésus est ressuscité."
+  },
+  {
+   "scene": "tombe",
+   "voix": "femme",
+   "pill": "Au lever du jour",
+   "tag": "Une chrétienne raconte",
+   "ambiance": "espoir",
+   "cam": [
+    330,
+    580,
+    1.3
+   ],
+   "cam2": [
+    360,
+    520,
+    1.0
+   ],
+   "texte": "Je pleure encore mon frère. Mais je sais que ce n'est pas un adieu. C'est un « à bientôt »."
+  },
+  {
+   "scene": "tombe",
+   "voix": "narr",
+   "pill": "Au lever du jour",
+   "ambiance": "espoir",
+   "carte": "Les chrétiens pleurent aussi,\nmais avec espérance :\nleur Seigneur est vivant.",
+   "cam": [
+    360,
+    520,
+    1.0
+   ],
+   "cam2": [
+    360,
+    480,
+    1.08
+   ],
+   "texte": "Les chrétiens pleurent aussi. Mais leur tristesse n'a pas le dernier mot, parce que leur Seigneur est vivant."
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Et vous ? Qui pourriez-vous consoler cette semaine avec l'espérance de la résurrection ?"
+  }
+ ]
+}
