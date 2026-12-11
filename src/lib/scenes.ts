@@ -242,6 +242,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "What still keeps you from drawing near to God with confidence?",
     },
   },
+  38: {
+    titre: { fr: "Un petit feu", en: "A small fire" },
+    reference: "Jacques 3",
+    duree: "2 min 36",
+    question: {
+      fr: "Quelle parole pouvez-vous dire aujourd'hui pour construire plutôt que pour blesser ?",
+      en: "What word can you speak today to build up rather than to hurt?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;
