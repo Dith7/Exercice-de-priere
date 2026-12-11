@@ -1,0 +1,237 @@
+{
+ "jour": 37,
+ "titre": "Le voile déchiré",
+ "reference": "Hébreux 10",
+ "passage": "Hébreux 5 – 10",
+ "question": "Qu'est-ce qui vous retient encore de vous approcher de Dieu avec assurance ?",
+ "lignes": [
+  {
+   "scene": "jerusalem",
+   "voix": "narr",
+   "texte": "Jérusalem. Au cœur du Temple, derrière un immense rideau, se trouve le lieu très saint : la pièce où Dieu manifeste sa présence.",
+   "pill": "Jérusalem, le Temple",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    380,
+    470,
+    1.35
+   ]
+  },
+  {
+   "scene": "voile",
+   "voix": "narr",
+   "texte": "Personne n'a le droit d'y entrer. Ce rideau, le voile, sépare le peuple de Dieu.",
+   "pill": "Le lieu saint",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    560,
+    1.25
+   ],
+   "cam2": [
+    360,
+    520,
+    1.0
+   ]
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "texte": "La lettre aux Hébreux explique ce que ce voile signifiait… et pourquoi, un jour, tout a changé.",
+   "ambiance": "transition"
+  },
+  {
+   "scene": "pretre",
+   "voix": "narr",
+   "texte": "Une seule fois par an, le jour des Expiations, un seul homme pouvait franchir ce voile : le grand prêtre.",
+   "pill": "Le jour des Expiations",
+   "ref": "Lévitique 16",
+   "ambiance": "grave",
+   "cam": [
+    260,
+    600,
+    1.2
+   ],
+   "cam2": [
+    380,
+    560,
+    1.05
+   ]
+  },
+  {
+   "scene": "lin",
+   "voix": "narr",
+   "texte": "Ce jour-là, il quittait ses vêtements d'or, de bleu et de pourpre, pour ne porter que du simple lin blanc.",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "fx": "lin",
+   "ref": "Lévitique 16.4",
+   "ambiance": "grave"
+  },
+  {
+   "scene": "saint",
+   "voix": "narr",
+   "texte": "Il entrait avec un encensoir fumant et le sang d'un sacrifice, pour les péchés du peuple… puis il ressortait. Et l'année suivante, tout recommençait.",
+   "pill": "Le lieu très saint",
+   "ref": "Hébreux 9.7",
+   "ambiance": "grave",
+   "cam": [
+    400,
+    600,
+    1.3
+   ],
+   "cam2": [
+    360,
+    540,
+    1.0
+   ]
+  },
+  {
+   "scene": "epaisseur",
+   "voix": "narr",
+   "texte": "Selon la tradition juive, ce voile était épais comme une main. Impossible de passer au travers… et impossible de le déchirer.",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "fx": "main",
+   "ambiance": "grave"
+  },
+  {
+   "scene": "pretres",
+   "voix": "narr",
+   "texte": "Et chaque jour, les prêtres se tenaient debout, offrant encore et encore les mêmes sacrifices, qui ne pouvaient jamais ôter les péchés.",
+   "pill": "Chaque jour",
+   "ref": "Hébreux 10.11",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    560,
+    1.15
+   ],
+   "cam2": [
+    360,
+    540,
+    1.0
+   ]
+  },
+  {
+   "scene": "croix",
+   "voix": "narr",
+   "texte": "Puis un vendredi, vers trois heures de l'après-midi, Jésus meurt sur une croix, hors de la ville.",
+   "pill": "Golgotha",
+   "ref": "Matthieu 27.45-50",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    520,
+    1.0
+   ],
+   "cam2": [
+    360,
+    470,
+    1.3
+   ]
+  },
+  {
+   "scene": "dechire",
+   "voix": "narr",
+   "texte": "Au même moment, dans le Temple, le voile se déchire en deux… de haut en bas. Comme si Dieu lui-même l'ouvrait.",
+   "pill": "Au même instant",
+   "ref": "Matthieu 27.51",
+   "fx": "dechire",
+   "ambiance": "transition",
+   "cam": [
+    360,
+    420,
+    1.3
+   ],
+   "cam2": [
+    360,
+    560,
+    1.0
+   ]
+  },
+  {
+   "scene": "ouvert",
+   "voix": "paul",
+   "texte": "Christ est entré une fois pour toutes dans le lieu très saint, non avec le sang des boucs et des veaux, mais avec son propre sang.",
+   "tag": "La lettre aux Hébreux",
+   "ref": "Hébreux 9.12",
+   "ambiance": "espoir",
+   "cam": [
+    300,
+    600,
+    1.2
+   ],
+   "cam2": [
+    400,
+    540,
+    1.05
+   ]
+  },
+  {
+   "scene": "assis",
+   "voix": "paul",
+   "texte": "Lui, après avoir offert un seul sacrifice pour les péchés, s'est assis pour toujours à la droite de Dieu.",
+   "tag": "La lettre aux Hébreux",
+   "ref": "Hébreux 10.12",
+   "citation": "« Un seul sacrifice… et il s'est assis. »",
+   "ambiance": "espoir",
+   "fx": "assis"
+  },
+  {
+   "scene": "assis",
+   "voix": "narr",
+   "texte": "Remarquez : les prêtres restaient toujours debout, car leur travail n'était jamais fini. Jésus, lui, s'est assis : tout est accompli.",
+   "carte": "Les prêtres restaient debout :\nleur travail n'était jamais fini.\nJésus s'est assis : c'est accompli.",
+   "ambiance": "espoir"
+  },
+  {
+   "scene": "approche",
+   "voix": "paul",
+   "texte": "Ainsi donc, frères, puisque nous avons, au moyen du sang de Jésus, une libre entrée dans le sanctuaire, approchons-nous avec un cœur sincère, dans la plénitude de la foi.",
+   "tag": "La lettre aux Hébreux",
+   "ref": "Hébreux 10.19-22",
+   "pill": "Une route nouvelle et vivante",
+   "citation": "« Approchons-nous avec un cœur sincère. »",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    400,
+    520,
+    1.3
+   ]
+  },
+  {
+   "scene": "priere",
+   "voix": "narr",
+   "texte": "Aujourd'hui, plus besoin d'attendre une fois par an, ni d'envoyer un autre à notre place. Chacun peut s'approcher de Dieu, à tout moment, grâce à Jésus.",
+   "pill": "Pour nous aujourd'hui",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    600,
+    1.3
+   ],
+   "cam2": [
+    360,
+    540,
+    1.0
+   ]
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "texte": "Et vous ? Qu'est-ce qui vous retient encore de vous approcher de Dieu avec assurance ?",
+   "ambiance": "espoir"
+  }
+ ]
+}

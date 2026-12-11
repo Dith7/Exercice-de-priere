@@ -32,6 +32,10 @@ const CASTING = {
   apphia: { peau: PEAU.pale, robe: "#5a7fa8", robeOmbre: "#4a6a8e", voile: "#efe2c4", voileOmbre: "#d6c6a4", ceinture: "#c9a24a", bord: "#c9a24a", femme: true, boucles: true },
   tychique: { peau: PEAU.fonce, robe: "#9a6a3a", robeOmbre: "#80562c", manteau: "#4a6a5a", ceinture: "#3a2a1e", cheveux: "#1f150e", barbeCourte: true, crepus: true },
   soldat: { peau: PEAU.clair, robe: "#a3322a", robeOmbre: "#82261f", cheveux: "#3a2a1e", soldat: true },
+  grandPretre: { peau: PEAU.clair, robe: "#2c4c8e", robeOmbre: "#223c72", ceinture: "#c9a24a", turban: "#f4efe4", cheveux: "#3a2a1e", barbe: true, pectoral: true, clochettes: true, lame: true, bord: "#c9a24a" },
+  pretreBlanc: { peau: PEAU.clair, robe: "#f6f3ec", robeOmbre: "#e0dacb", ceinture: "#ece6d8", turban: "#f8f5ee", cheveux: "#3a2a1e", barbe: true },
+  pretre: { peau: PEAU.brun, robe: "#f3efe6", robeOmbre: "#dcd4c2", ceinture: "#3f5a9a", turban: "#f6f2ea", cheveux: "#24170f", barbeCourte: true },
+  pretre2: { peau: PEAU.fonce, robe: "#f3efe6", robeOmbre: "#dcd4c2", ceinture: "#8a2f3a", turban: "#f6f2ea", cheveux: "#1f150e", barbe: true },
   creancier: { peau: PEAU.clair, robe: "#8e2f2a", robeOmbre: "#73231f", manteau: "#d29b3c", turban: "#efe4cf", cheveux: "#3a2a1e", barbe: true },
 };
 
@@ -86,6 +90,8 @@ function bras(c, cote, angle, objet) {
   if (objet === "panier") contenu = `<g transform="translate(0 104) rotate(${angle * cote}) translate(-34 -10)"><path d="M6 14q28 -40 56 0" stroke="#8a6a3a" stroke-width="5" fill="none"/><ellipse cx="22" cy="12" rx="14" ry="9" fill="#d9a55a"/><ellipse cx="44" cy="10" rx="13" ry="9" fill="#c98f45"/><path d="M0 14h68l-8 30h-52z" fill="#b08544"/><path d="M4 24h60M8 34h52" stroke="#8a6a3a" stroke-width="3"/></g>`;
   if (objet === "lance") contenu = `<g transform="translate(0 104) rotate(${angle * cote})"><path d="M0 -330v420" stroke="#6b4a2e" stroke-width="6" stroke-linecap="round"/><path d="M-8 -326l8 -40l8 40z" fill="#c9cdd2"/><path d="M0 -366v40" stroke="#8e949a" stroke-width="2"/></g>`;
   if (objet === "baluchon") contenu = `<g transform="translate(0 104) rotate(${angle * cote}) translate(-20 -4)"><path d="M20 0q-22 4 -20 30q2 22 22 22q22 0 22 -22q0 -26 -24 -30z" fill="#a8875a"/><path d="M8 8q12 -10 24 0" stroke="#6b4a2e" stroke-width="4" fill="none"/><path d="M8 26q14 6 26 -2" stroke="#8a6a40" stroke-width="2" fill="none"/></g>`;
+  if (objet === "encensoir") contenu = `<g transform="translate(0 104) rotate(${angle * cote})"><path d="M0 0v34M-10 4l10 30l10 -30" stroke="#b8922e" stroke-width="2.4" fill="none"/><path d="M-20 34h40q-2 22 -20 24q-18 -2 -20 -24z" fill="#d9b24a" stroke="#a07a22" stroke-width="2"/><path d="M-14 38q14 6 28 0" stroke="#f2d27a" stroke-width="2" fill="none"/><ellipse cx="0" cy="34" rx="20" ry="5" fill="#8a3a1a"/><circle cx="-6" cy="33" r="3" fill="#ff8a2a"/><circle cx="6" cy="34" r="3" fill="#ffb04a"/></g>`;
+  if (objet === "coupe") contenu = `<g transform="translate(0 104) rotate(${angle * cote})"><path d="M-22 -4h44q-4 24 -22 26q-18 -2 -22 -26z" fill="#d9b24a" stroke="#a07a22" stroke-width="2"/><ellipse cx="0" cy="-4" rx="22" ry="6" fill="#8e1e22"/><ellipse cx="-6" cy="-5" rx="8" ry="2" fill="#c0392b"/><path d="M0 22v8M-10 30h20" stroke="#a07a22" stroke-width="4"/></g>`;
   if (objet === "plume") contenu = `<g transform="rotate(${angle * cote} 0 0) translate(-2 96)"><path d="M0 0l26 -46q4 8 -2 16z" fill="#f4efe2" stroke="#b9ad92" stroke-width="2"/></g>`;
   return `<g transform="rotate(${-angle * cote} ${px} ${py})">
     <path d="M${px - 13} ${py - 4}h26l4 96c0 8-34 8-34 0z" fill="${manche}"/>
@@ -185,6 +191,10 @@ function personnage(o) {
     <g transform="translate(0 ${dy})">${voileArriere}${cheveuxArriere}${bras(c, -1, o.brasArriere || 0, o.objetArriere)}</g>
     <g>${robe}</g>${assis ? "" : pieds}
     ${manteau}${ceinture}${armure}
+    ${c.pectoral && !assis ? `<path d="M92 172l14 92M148 172l-14 92" stroke="#c9a24a" stroke-width="9"/><path d="M86 250q34 10 68 0v18q-34 10 -68 0z" fill="#c9a24a"/>
+      <rect x="98" y="186" width="44" height="56" rx="4" fill="#d8b64e" stroke="#a8862e" stroke-width="2"/>
+      ${[0, 1, 2, 3].map((r) => [0, 1, 2].map((k) => `<rect x="${102 + k * 13.5}" y="${190 + r * 13}" width="10" height="10" rx="2" fill="${["#c0392b", "#2e8b57", "#2a5caa", "#8e44ad", "#e67e22", "#16a085", "#d4ac0d", "#7f8c8d", "#c0392b", "#1abc9c", "#2c3e8a", "#a0522d"][r * 3 + k]}"/>`).join("")).join("")}` : ""}
+    ${c.clochettes && !assis ? Array.from({ length: 9 }, (_, k) => k % 2 ? `<circle cx="${70 + k * 12.5}" cy="${434 + Math.sin(k) * 1.5}" r="5" fill="#e8c34a" stroke="#a8862e" stroke-width="1.5"/>` : `<ellipse cx="${70 + k * 12.5}" cy="${434}" rx="5" ry="6" fill="#b5392b"/>`).join("") : ""}
     <g transform="translate(0 ${dy}) rotate(${tete} 120 150)">
       ${visage}<path d="M138 86q18 22 12 54q-8 18 -26 24q22 -26 14 -78z" fill="#000" opacity=".07"/><path d="M112 150q8 6 16 0v10q-8 4-16 0z" fill="#000" opacity=".12"/>${c.vieux ? `<path d="M99 114q7 5 14 0M127 114q7 5 14 0M106 80q14 -4 28 0M104 87q16 -4 32 0" stroke="#000" stroke-opacity=".22" stroke-width="2" fill="none" stroke-linecap="round"/>` : ""}${barbe}${joues}${nez}
       ${o.larmes ? larmes(o.larmesT || 0) : ""}
@@ -192,6 +202,7 @@ function personnage(o) {
       ${sourcils(o.sourcils || o.yeux, c.barbeGrise ? "#7d7d7d" : "#2a1d15")}
       ${bouche(o.bouche || "sourire", 120, c.barbe ? 128 : c.barbeCourte ? 130 : 126)}
       ${cheveuxCourts}${cheveuxAvant}${crepusAvant}${turban}${voileAvant}${boucles}
+      ${c.lame ? `<rect x="104" y="80" width="32" height="10" rx="3" fill="#e8c34a" stroke="#a8862e" stroke-width="1.5"/>` : ""}
       ${c.soldat ? `<path d="M80 104q0 -50 40 -52q40 2 40 52h-12q-4 -32 -28 -34q-24 2 -28 34z" fill="#bfc3c8"/><path d="M76 104h22" stroke="#9aa0a6" stroke-width="6" stroke-linecap="round"/>
         <path d="M86 102v30q8 6 14 -2v-28z" fill="#a9adb3"/><path d="M92 52q28 -34 56 0" stroke="#b5392b" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M96 50q24 -26 48 0" stroke="#d95a46" stroke-width="5" fill="none"/>` : ""}
     </g>
