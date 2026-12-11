@@ -119,7 +119,7 @@ function renderAt(t) {
   const debutScene = d === 0 ? 0 : L[d].debut - AVANCE;
   const ligneVoix = L.find((l) => t >= l.debut && t <= l.fin) || null;
   const ctx = { t, lt: t - debutScene, ligne, ligneVoix, k,
-    fxDebut: (fx) => { const i = L.findIndex((l) => l.fx === fx && l.scene === ligne.scene); return i < 0 ? Infinity : L[i].debut; },
+    fxDebut(fx) { const i = L.findIndex((l) => l.fx === fx && l.scene === this.ligne.scene); return i < 0 ? Infinity : L[i].debut; },
     ligneDebut: (i) => L[i].debut };
   const plein = PLEIN.has(ligne.scene);
   const sc = document.getElementById("scene");
@@ -187,6 +187,6 @@ function renderAt(t) {
   document.getElementById("noir").style.opacity = entre(t, TL.duree - 0.9, 0.8);
 }
 </script>
-<script src="../jours/jour-34.js"></script>
+<script src="../jours/jour-35.js"></script>
 </body>
 </html>

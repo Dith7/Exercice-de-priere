@@ -215,6 +215,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "For whom could you be an example this week?",
     },
   },
+  35: {
+    titre: { fr: "Raviver le don", en: "Rekindle the gift" },
+    reference: "2 Timothée 1",
+    duree: "2 min 26",
+    question: {
+      fr: "Quel don de Dieu a besoin d'être ravivé en vous aujourd'hui ?",
+      en: "Which gift of God needs to be rekindled in you today?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;

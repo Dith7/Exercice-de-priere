@@ -1,0 +1,283 @@
+{
+ "jour": 35,
+ "titre": "Raviver le don",
+ "reference": "2 Timothée 1",
+ "passage": "2 Timothée 1 – Tite 2",
+ "question": "Quel don de Dieu a besoin d'être ravivé en vous aujourd'hui ?",
+ "lignes": [
+  {
+   "scene": "foyer",
+   "voix": "narr",
+   "texte": "Un matin, dans une maison antique. Le feu de la veille n'est plus qu'un petit tas de cendres grises.",
+   "pill": "Au petit matin",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    620,
+    1.1
+   ],
+   "cam2": [
+    400,
+    700,
+    1.3
+   ]
+  },
+  {
+   "scene": "foyer",
+   "voix": "narr",
+   "texte": "Une femme s'agenouille. Elle écarte la cendre… et dessous, quelques braises rougeoient encore. Elle souffle doucement.",
+   "pill": "Au petit matin",
+   "fx": "souffle",
+   "ambiance": "grave",
+   "cam": [
+    400,
+    700,
+    1.3
+   ],
+   "cam2": [
+    440,
+    740,
+    1.6
+   ]
+  },
+  {
+   "scene": "foyer",
+   "voix": "narr",
+   "texte": "Et la flamme repart, comme si elle n'avait jamais dormi.",
+   "pill": "Au petit matin",
+   "fx": "flamme",
+   "ambiance": "transition",
+   "cam": [
+    440,
+    740,
+    1.6
+   ],
+   "cam2": [
+    400,
+    640,
+    1.15
+   ]
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "texte": "C'est exactement l'image que Paul choisit pour encourager Timothée : raviver le don de Dieu.",
+   "ref": "2 Timothée 1.6",
+   "ambiance": "transition"
+  },
+  {
+   "scene": "grec",
+   "voix": "narr",
+   "texte": "Le mot employé par Paul est anazôpyréô. Il réunit trois idées : à nouveau, vivant, et le feu. Autrement dit : rallumer le feu.",
+   "dire": "Le mot employé par Paul est : ana-zo-pu-ré-o. Il réunit trois idées : à nouveau, vivant, et le feu. Autrement dit : rallumer le feu.",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "fx": "mots",
+   "ambiance": "transition"
+  },
+  {
+   "scene": "soir",
+   "voix": "narr",
+   "texte": "À l'époque, pas d'allumettes. Chaque soir, on couvrait les braises de cendre, pour les garder vivantes jusqu'au matin.",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "ambiance": "transition",
+   "cam": [
+    400,
+    640,
+    1.05
+   ],
+   "cam2": [
+    440,
+    740,
+    1.45
+   ]
+  },
+  {
+   "scene": "prison",
+   "voix": "narr",
+   "texte": "Quand Paul écrit ces mots, il est enchaîné dans une prison de Rome. C'est sa dernière lettre : il sait qu'il va bientôt mourir.",
+   "pill": "Rome, vers l'an 67",
+   "ref": "2 Timothée 4.6",
+   "ambiance": "grave",
+   "cam": [
+    480,
+    520,
+    1.0
+   ],
+   "cam2": [
+    360,
+    600,
+    1.2
+   ]
+  },
+  {
+   "scene": "prison",
+   "voix": "narr",
+   "texte": "Presque tous l'ont abandonné. Et l'empereur Néron persécute les chrétiens.",
+   "pill": "Rome, vers l'an 67",
+   "ref": "2 Timothée 1.15",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    600,
+    1.2
+   ],
+   "cam2": [
+    300,
+    640,
+    1.4
+   ]
+  },
+  {
+   "scene": "ephese",
+   "voix": "narr",
+   "texte": "À Éphèse, Timothée porte une lourde charge. Il est jeune, plutôt réservé, et il a peur. Paul se souvient de ses larmes.",
+   "pill": "Éphèse, au même moment",
+   "ref": "2 Timothée 1.4",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    520,
+    1.0
+   ],
+   "cam2": [
+    330,
+    640,
+    1.4
+   ]
+  },
+  {
+   "scene": "mains",
+   "voix": "narr",
+   "texte": "Pourtant, Timothée avait reçu quelque chose. Le jour où Paul et les anciens avaient posé les mains sur lui, Dieu lui avait confié un don pour le servir.",
+   "pill": "Quelques années plus tôt",
+   "ref": "1 Timothée 4.14",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    370,
+    600,
+    1.25
+   ]
+  },
+  {
+   "scene": "prison",
+   "voix": "paul",
+   "texte": "C'est pourquoi je te rappelle de ranimer le don de Dieu que tu as reçu par l'imposition de mes mains.",
+   "tag": "Paul, dans sa lettre",
+   "ref": "2 Timothée 1.6",
+   "pill": "Rome, vers l'an 67",
+   "ambiance": "transition",
+   "cam": [
+    300,
+    640,
+    1.4
+   ],
+   "cam2": [
+    330,
+    620,
+    1.2
+   ]
+  },
+  {
+   "scene": "prison",
+   "voix": "paul",
+   "texte": "Car ce n'est pas un esprit de timidité que Dieu nous a donné, mais un esprit de force, d'amour et de sagesse.",
+   "tag": "Paul, dans sa lettre",
+   "ref": "2 Timothée 1.7",
+   "pill": "Rome, vers l'an 67",
+   "citation": "« Un esprit de force, d'amour et de sagesse. »",
+   "ambiance": "espoir",
+   "cam": [
+    330,
+    620,
+    1.2
+   ],
+   "cam2": [
+    300,
+    640,
+    1.45
+   ]
+  },
+  {
+   "scene": "trois",
+   "voix": "narr",
+   "texte": "Remarquez : le don n'avait pas disparu. Il était simplement sous la cendre.",
+   "pill": "Sous la cendre",
+   "carte": "Le don n'avait pas disparu :\nil était sous la cendre.",
+   "ambiance": "espoir"
+  },
+  {
+   "scene": "trois",
+   "voix": "narr",
+   "texte": "Timothée n'a pas besoin d'un nouveau feu. Il doit souffler sur celui que Dieu lui a déjà donné : la force, l'amour et la sagesse.",
+   "pill": "Sous la cendre",
+   "fx": "trois",
+   "ambiance": "espoir"
+  },
+  {
+   "scene": "ravive",
+   "voix": "narr",
+   "texte": "Alors Timothée prie. Il rouvre les Écritures, qu'il connaît depuis son enfance.",
+   "pill": "Timothée ravive le feu",
+   "ref": "2 Timothée 3.15",
+   "ambiance": "espoir",
+   "cam": [
+    380,
+    620,
+    1.25
+   ],
+   "cam2": [
+    360,
+    560,
+    1.05
+   ]
+  },
+  {
+   "scene": "eglise",
+   "voix": "narr",
+   "texte": "Et il retourne vers l'église, avec une assurance nouvelle. Non parce qu'il est fort, mais parce que Dieu lui donne sa force.",
+   "pill": "Timothée ravive le feu",
+   "ambiance": "espoir",
+   "cam": [
+    300,
+    580,
+    1.2
+   ],
+   "cam2": [
+    380,
+    540,
+    1.0
+   ]
+  },
+  {
+   "scene": "foyer2",
+   "voix": "narr",
+   "texte": "Le feu que Dieu allume ne meurt pas. Mais il nous demande d'en prendre soin, et de souffler sur les braises.",
+   "pill": "Raviver le don",
+   "carte": "Ne cherchez pas un autre feu :\nsoufflez sur celui que Dieu\nvous a déjà donné.",
+   "ambiance": "espoir",
+   "cam": [
+    400,
+    680,
+    1.3
+   ],
+   "cam2": [
+    380,
+    600,
+    1.05
+   ]
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "texte": "Et vous ? Quel don de Dieu a besoin d'être ravivé en vous aujourd'hui ?",
+   "ambiance": "espoir"
+  }
+ ]
+}
