@@ -36,6 +36,17 @@ const CASTING = {
   pretreBlanc: { peau: PEAU.clair, robe: "#f6f3ec", robeOmbre: "#e0dacb", ceinture: "#ece6d8", turban: "#f8f5ee", cheveux: "#3a2a1e", barbe: true },
   pretre: { peau: PEAU.brun, robe: "#f3efe6", robeOmbre: "#dcd4c2", ceinture: "#3f5a9a", turban: "#f6f2ea", cheveux: "#24170f", barbeCourte: true },
   pretre2: { peau: PEAU.fonce, robe: "#f3efe6", robeOmbre: "#dcd4c2", ceinture: "#8a2f3a", turban: "#f6f2ea", cheveux: "#1f150e", barbe: true },
+  temoin: { peau: PEAU.clair, robe: "#7a6a52", robeOmbre: "#62553f", manteau: "#4a5a6e", ceinture: "#3a2a1e", cheveux: "#2e2018", barbe: true },
+  noe: { peau: PEAU.clair, robe: "#8a6a44", robeOmbre: "#705434", ceinture: "#4a3220", turban: "#d9ccb0", cheveux: "#d0d0d0", barbe: true, barbeGrise: true, vieux: true },
+  sem: { peau: PEAU.brun, robe: "#6a7f5a", robeOmbre: "#566848", ceinture: "#3a2a1e", cheveux: "#22160f", barbeCourte: true },
+  abraham: { peau: PEAU.brun, robe: "#e8dcc4", robeOmbre: "#cdbd9e", manteau: "#8a3a2a", turban: "#c9a46a", cheveux: "#cfcfcf", barbe: true, barbeGrise: true, vieux: true, bord: "#3a5a8a" },
+  sara: { peau: PEAU.clair, robe: "#3a6a8a", robeOmbre: "#2e5670", voile: "#e2d2b0", voileOmbre: "#c9b690", ceinture: "#a3243a", femme: true, vieux: true },
+  moise: { peau: PEAU.fonce, robe: "#d9c8a4", robeOmbre: "#bfae88", manteau: "#5a3a6a", turban: "#e8dcc4", cheveux: "#bdbdbd", barbe: true, barbeGrise: true, vieux: true },
+  rahab: { peau: PEAU.brun, robe: "#a8283a", robeOmbre: "#8a1f2e", voile: "#e8b84a", voileOmbre: "#c99a32", ceinture: "#5a2a1e", femme: true, boucles: true, bord: "#e8b84a" },
+  coureur: { peau: PEAU.clair, robe: "#ece3cf", robeOmbre: "#d2c4a4", ceinture: "#4a5a6e", cheveux: "#2e2018", barbe: true, tunique: true },
+  marchand: { peau: PEAU.clair, robe: "#4a6a8a", robeOmbre: "#3a5670", manteau: "#c9a46a", turban: "#a3243a", cheveux: "#2e2018", barbe: true },
+  simon: { peau: PEAU.brun, robe: "#9a7a4a", robeOmbre: "#80643a", ceinture: "#4a3220", cheveux: "#22160f", barbeCourte: true, crepus: true },
+  bavarde: { peau: PEAU.clair, robe: "#c46a3a", robeOmbre: "#a5562c", voile: "#2f6f7a", voileOmbre: "#245863", ceinture: "#5a2a1e", femme: true, boucles: true },
   creancier: { peau: PEAU.clair, robe: "#8e2f2a", robeOmbre: "#73231f", manteau: "#d29b3c", turban: "#efe4cf", cheveux: "#3a2a1e", barbe: true },
 };
 
@@ -92,6 +103,9 @@ function bras(c, cote, angle, objet) {
   if (objet === "baluchon") contenu = `<g transform="translate(0 104) rotate(${angle * cote}) translate(-20 -4)"><path d="M20 0q-22 4 -20 30q2 22 22 22q22 0 22 -22q0 -26 -24 -30z" fill="#a8875a"/><path d="M8 8q12 -10 24 0" stroke="#6b4a2e" stroke-width="4" fill="none"/><path d="M8 26q14 6 26 -2" stroke="#8a6a40" stroke-width="2" fill="none"/></g>`;
   if (objet === "encensoir") contenu = `<g transform="translate(0 104) rotate(${angle * cote})"><path d="M0 0v34M-10 4l10 30l10 -30" stroke="#b8922e" stroke-width="2.4" fill="none"/><path d="M-20 34h40q-2 22 -20 24q-18 -2 -20 -24z" fill="#d9b24a" stroke="#a07a22" stroke-width="2"/><path d="M-14 38q14 6 28 0" stroke="#f2d27a" stroke-width="2" fill="none"/><ellipse cx="0" cy="34" rx="20" ry="5" fill="#8a3a1a"/><circle cx="-6" cy="33" r="3" fill="#ff8a2a"/><circle cx="6" cy="34" r="3" fill="#ffb04a"/></g>`;
   if (objet === "coupe") contenu = `<g transform="translate(0 104) rotate(${angle * cote})"><path d="M-22 -4h44q-4 24 -22 26q-18 -2 -22 -26z" fill="#d9b24a" stroke="#a07a22" stroke-width="2"/><ellipse cx="0" cy="-4" rx="22" ry="6" fill="#8e1e22"/><ellipse cx="-6" cy="-5" rx="8" ry="2" fill="#c0392b"/><path d="M0 22v8M-10 30h20" stroke="#a07a22" stroke-width="4"/></g>`;
+  if (objet === "baton") contenu = `<g transform="translate(0 104) rotate(${angle * cote})"><path d="M0 -300v390" stroke="#7a5535" stroke-width="8" stroke-linecap="round"/><path d="M0 -300q0 -34 24 -30q18 6 6 22" stroke="#7a5535" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-2 -260v300" stroke="#9a7048" stroke-width="2"/></g>`;
+  if (objet === "marteau") contenu = `<g transform="translate(0 104) rotate(${angle * cote})"><path d="M0 -10v70" stroke="#7a5535" stroke-width="7" stroke-linecap="round"/><rect x="-16" y="52" width="32" height="18" rx="3" fill="#8a7a6a"/><rect x="-16" y="52" width="32" height="6" rx="3" fill="#a89a8a"/></g>`;
+  if (objet === "sac") contenu = `<g transform="translate(0 104) rotate(${angle * cote})"><path d="M-30 -10q-10 70 30 80q40 -10 30 -80q-30 -14 -60 0z" fill="#7a6a4a"/><path d="M-30 -10q30 12 60 0" stroke="#5a4a30" stroke-width="4" fill="none"/></g>`;
   if (objet === "plume") contenu = `<g transform="rotate(${angle * cote} 0 0) translate(-2 96)"><path d="M0 0l26 -46q4 8 -2 16z" fill="#f4efe2" stroke="#b9ad92" stroke-width="2"/></g>`;
   return `<g transform="rotate(${-angle * cote} ${px} ${py})">
     <path d="M${px - 13} ${py - 4}h26l4 96c0 8-34 8-34 0z" fill="${manche}"/>
@@ -133,6 +147,10 @@ function personnage(o) {
        <path d="M88 230q32 -10 64 0l8 88h38q16 0 18 22l8 100q-50 10-98 2l2 -88h-46q-8 -60 6 -124z" fill="${c.robe}"/>
        <path d="M176 352l8 92q-20 2-40 0l2 -92z" fill="${c.robeOmbre}" opacity=".5"/>
        <path d="M128 352q40 6 84 -6" stroke="${c.robeOmbre}" stroke-width="4" fill="none" opacity=".7"/>`
+    : c.tunique ? `${[[110, 102, 1], [132, 146, -1]].map(([hx, px, sg]) => { const d = pas === null ? 0 : Math.sin(pas) * 12 * sg, lv = pas === null ? 0 : Math.max(0, Math.sin(pas) * sg) * 7;
+         return `<path d="M${hx} 318L${(hx + px + d) / 2 + (lv ? 8 : 0)} 384L${px + d} ${440 - lv}" stroke="${c.peau}" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }).join("")}
+       <path d="M88 168q32 -10 64 0l16 160q-48 12 -96 0z" fill="${c.robe}" stroke="#00000022" stroke-width="2"/>
+       <path d="M120 200l2 128q-24 2 -46 -2z" fill="${c.robeOmbre}" opacity=".45"/><path d="M76 322q44 12 92 0" stroke="${c.robeOmbre}" stroke-width="5" fill="none"/>`
     : `<path d="M88 168q32 -10 64 0l24 272q-56 14-112 0z" fill="${c.robe}" stroke="#00000022" stroke-width="2"/>
        <path d="M120 200l4 240q-30 2-60 -2z" fill="${c.robeOmbre}" opacity=".45"/>
        <path d="M150 190l20 246q-10 3 -20 4z" fill="#000" opacity=".10"/>

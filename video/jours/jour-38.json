@@ -1,0 +1,238 @@
+{
+ "jour": 38,
+ "titre": "Par la foi",
+ "reference": "Hébreux 11 – 12",
+ "passage": "Hébreux 11 – 13 · Jacques 1 – 3",
+ "question": "Dans quelle situation Dieu vous appelle-t-il à avancer par la foi, sans tout voir ?",
+ "lignes": [
+  {
+   "scene": "maison",
+   "voix": "deb",
+   "tag": "Un chrétien hébreu raconte",
+   "pill": "Des chrétiens persécutés",
+   "ref": "Hébreux 10.32-34",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    600,
+    1.25
+   ],
+   "cam2": [
+    360,
+    560,
+    1.05
+   ],
+   "texte": "On nous a tout pris : nos biens, notre maison. Certains de nos frères sont en prison. Et beaucoup se demandent s'il faut encore suivre Jésus."
+  },
+  {
+   "scene": "assemblee",
+   "voix": "deb",
+   "tag": "Un chrétien hébreu raconte",
+   "pill": "La lettre arrive",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    360,
+    520,
+    1.2
+   ],
+   "texte": "Un soir, une lettre est arrivée. On s'est tous serrés dans une petite pièce pour l'écouter."
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "ambiance": "transition",
+   "texte": "Pour leur redonner courage, la lettre aux Hébreux leur raconte une longue histoire : l'histoire de la foi."
+  },
+  {
+   "scene": "brume",
+   "voix": "paul",
+   "tag": "La lettre aux Hébreux",
+   "ref": "Hébreux 11.1",
+   "citation": "« La foi est une ferme assurance des choses qu'on espère. »",
+   "ambiance": "transition",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    360,
+    500,
+    1.25
+   ],
+   "texte": "Or la foi est une ferme assurance des choses qu'on espère, une démonstration de celles qu'on ne voit pas."
+  },
+  {
+   "scene": "noe",
+   "voix": "narr",
+   "fx": "pluie",
+   "pill": "Noé",
+   "ref": "Hébreux 11.7",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    600,
+    1.15
+   ],
+   "cam2": [
+    360,
+    540,
+    1.0
+   ],
+   "texte": "Par la foi, Noé construisit une arche, averti par Dieu d'un déluge que personne ne voyait venir. Autour de lui, on se moquait… puis la pluie est tombée."
+  },
+  {
+   "scene": "abraham",
+   "voix": "paul",
+   "tag": "La lettre aux Hébreux",
+   "pill": "Abraham",
+   "ref": "Hébreux 11.8",
+   "ambiance": "transition",
+   "cam": [
+    300,
+    600,
+    1.2
+   ],
+   "cam2": [
+    420,
+    560,
+    1.0
+   ],
+   "texte": "Par la foi, Abraham, lorsqu'il fut appelé, obéit et partit pour un lieu qu'il devait recevoir en héritage ; et il partit sans savoir où il allait."
+  },
+  {
+   "scene": "etoiles",
+   "voix": "narr",
+   "fx": "etoiles",
+   "pill": "« Compte les étoiles »",
+   "ref": "Genèse 15.5",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    620,
+    1.2
+   ],
+   "cam2": [
+    360,
+    460,
+    1.0
+   ],
+   "texte": "Dieu lui avait promis une descendance aussi nombreuse que les étoiles du ciel. Abraham était vieux, Sara aussi… et pourtant, il a cru."
+  },
+  {
+   "scene": "etoiles",
+   "voix": "deb",
+   "tag": "Un chrétien hébreu raconte",
+   "ambiance": "espoir",
+   "texte": "Abraham non plus n'a pas tout vu de son vivant. Et pourtant, il a continué à marcher."
+  },
+  {
+   "scene": "loin",
+   "voix": "narr",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "ref": "Hébreux 11.13",
+   "ambiance": "transition",
+   "texte": "La lettre le dit clairement : tous ces croyants sont morts sans avoir reçu ce qui était promis. Mais ils l'ont vu et salué de loin."
+  },
+  {
+   "scene": "mer",
+   "voix": "narr",
+   "fx": "mer",
+   "pill": "Moïse",
+   "ref": "Hébreux 11.29",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    560,
+    1.2
+   ],
+   "cam2": [
+    360,
+    600,
+    1.0
+   ],
+   "texte": "Par la foi, Moïse fit traverser la mer Rouge au peuple, comme sur un sol sec."
+  },
+  {
+   "scene": "jericho",
+   "voix": "narr",
+   "fx": "murs",
+   "pill": "Rahab, à Jéricho",
+   "ref": "Hébreux 11.30-31",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    420,
+    600,
+    1.25
+   ],
+   "texte": "Par la foi, les murailles de Jéricho tombèrent. Et Rahab, une étrangère, fut sauvée avec toute sa famille, grâce au cordon écarlate à sa fenêtre."
+  },
+  {
+   "scene": "noms",
+   "voix": "paul",
+   "tag": "La lettre aux Hébreux",
+   "ref": "Hébreux 11.32",
+   "ambiance": "grave",
+   "texte": "Et que dirai-je encore ? Le temps me manquerait pour parler de Gédéon, de Barak, de Samson, de David, de Samuel et des prophètes…"
+  },
+  {
+   "scene": "noms",
+   "voix": "narr",
+   "fx": "souffrir",
+   "ref": "Hébreux 11.35-39",
+   "ambiance": "grave",
+   "texte": "Certains ont été délivrés. D'autres ont été moqués, emprisonnés, ou même tués. Mais tous ont tenu bon, jusqu'au bout."
+  },
+  {
+   "scene": "stade",
+   "voix": "paul",
+   "tag": "La lettre aux Hébreux",
+   "fx": "fardeau",
+   "ref": "Hébreux 12.1",
+   "ambiance": "transition",
+   "texte": "Nous donc aussi, puisque nous sommes environnés d'une si grande nuée de témoins, rejetons tout fardeau, et le péché qui nous enveloppe si facilement,"
+  },
+  {
+   "scene": "stade",
+   "voix": "paul",
+   "tag": "La lettre aux Hébreux",
+   "fx": "course",
+   "ref": "Hébreux 12.1-2",
+   "citation": "« Courons… les regards fixés sur Jésus. »",
+   "ambiance": "espoir",
+   "texte": "et courons avec persévérance dans la carrière qui nous est ouverte, ayant les regards sur Jésus, le chef et le consommateur de la foi."
+  },
+  {
+   "scene": "stade",
+   "voix": "deb",
+   "tag": "Un chrétien hébreu raconte",
+   "ambiance": "espoir",
+   "carte": "La foi, c'est avancer sans tout voir,\nles yeux fixés sur Jésus.",
+   "texte": "Ce soir-là, j'ai compris : je ne courais pas seul. Et au bout de la course, c'est Jésus qui m'attendait."
+  },
+  {
+   "scene": "aujourdhui",
+   "voix": "narr",
+   "pill": "Pour nous aujourd'hui",
+   "ambiance": "espoir",
+   "texte": "Nous non plus, nous ne voyons pas toujours où mène le chemin. Mais nous savons vers qui nous courons."
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Et vous ? Dans quelle situation Dieu vous appelle-t-il à avancer par la foi, sans tout voir ?"
+  }
+ ]
+}
