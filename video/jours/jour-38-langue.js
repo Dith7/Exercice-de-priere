@@ -275,7 +275,7 @@ SCENES.bouche = (ctx) => {
   return `<rect x="-160" y="-100" width="1040" height="1180" fill="${teinte("#e8c98a", "#5a1a14", m * (1 - split))}"/>
     ${murEnduit(-160, 100, 1040, 760, teinte("#d8c4a0", "#7a3a2a", m * (1 - split)), teinte("#c4ad84", "#6a2a20", m * (1 - split)), 17)}
     ${dallage(860, 1080, "#b8a27e", "#9a845e")}
-    ${split <= 0 ? (m < 1 ? `<g opacity="${1 - m}">${prie(0, 1)}</g>` : "") + (m > 0 ? `<g opacity="${m}">${crie(0, 1)}</g>` : "") : ""}
+    ${split < 1 ? `<g opacity="${1 - split}">${(m < 1 ? `<g opacity="${1 - m}">${prie(0, 1)}</g>` : "") + (m > 0 ? `<g opacity="${m}">${crie(0, 1)}</g>` : "")}</g>` : ""}
     ${split > 0 ? `<g opacity="${split}">
       <defs><clipPath id="bo-g"><rect x="-200" y="-200" width="560" height="1400"/></clipPath><clipPath id="bo-d"><rect x="360" y="-200" width="600" height="1400"/></clipPath></defs>
       <g clip-path="url(#bo-g)"><rect x="-200" y="-200" width="560" height="1400" fill="#f2dca0"/>${prie(-180, 0.8)}</g>
