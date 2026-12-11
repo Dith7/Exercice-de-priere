@@ -1,0 +1,275 @@
+{
+ "jour": 36,
+ "titre": "Comme un frère",
+ "reference": "Philémon",
+ "passage": "Tite 3 – Hébreux 4",
+ "question": "Qui Dieu vous invite-t-il à accueillir comme un frère ?",
+ "lignes": [
+  {
+   "scene": "fuite",
+   "voix": "narr",
+   "texte": "Colosses, en Asie Mineure. Une nuit, un jeune homme se glisse hors d'une grande maison et s'enfuit sur la route.",
+   "pill": "Colosses, vers l'an 60",
+   "ambiance": "grave",
+   "cam": [
+    520,
+    520,
+    1.2
+   ],
+   "cam2": [
+    420,
+    560,
+    1.05
+   ]
+  },
+  {
+   "scene": "fuite",
+   "voix": "narr",
+   "texte": "Il s'appelle Onésime. C'est un esclave. Et il vient de fuir son maître, Philémon, peut-être en emportant de l'argent.",
+   "pill": "Colosses, vers l'an 60",
+   "ref": "Philémon 18",
+   "fx": "course",
+   "ambiance": "grave",
+   "cam": [
+    420,
+    560,
+    1.05
+   ],
+   "cam2": [
+    220,
+    620,
+    1.3
+   ]
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "texte": "Des mois plus tard, Paul écrira une lettre à son sujet. La plus courte de ses lettres… et l'une des plus touchantes.",
+   "ambiance": "transition"
+  },
+  {
+   "scene": "fer",
+   "voix": "narr",
+   "texte": "Dans l'Empire romain, un esclave en fuite risquait gros. S'il était repris, on pouvait le marquer au fer rouge, sur le front.",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "fx": "fer",
+   "ambiance": "grave"
+  },
+  {
+   "scene": "fer",
+   "voix": "narr",
+   "texte": "Et son nom, Onésime, veut dire tout simplement : « utile ».",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "fx": "nom",
+   "ambiance": "transition"
+  },
+  {
+   "scene": "rome",
+   "voix": "narr",
+   "texte": "Onésime file jusqu'à Rome, la plus grande ville du monde. Là, on peut se perdre dans la foule… et personne ne pose de questions.",
+   "pill": "Rome",
+   "ambiance": "grave",
+   "cam": [
+    260,
+    560,
+    1.15
+   ],
+   "cam2": [
+    460,
+    560,
+    1.15
+   ]
+  },
+  {
+   "scene": "maison",
+   "voix": "narr",
+   "texte": "Mais à Rome, il croise la route de Paul, prisonnier dans une maison, enchaîné à un soldat. Et là, Onésime rencontre Jésus-Christ.",
+   "pill": "Rome, chez Paul",
+   "ref": "Actes 28.16",
+   "ambiance": "transition",
+   "cam": [
+    360,
+    540,
+    1.0
+   ],
+   "cam2": [
+    420,
+    580,
+    1.25
+   ]
+  },
+  {
+   "scene": "maison",
+   "voix": "paul",
+   "texte": "Je te prie pour mon enfant, Onésime, qui autrefois t'a été inutile, mais qui maintenant est utile, et à toi et à moi.",
+   "tag": "Paul, dans sa lettre",
+   "ref": "Philémon 10-11",
+   "pill": "Rome, chez Paul",
+   "ambiance": "espoir",
+   "cam": [
+    420,
+    580,
+    1.25
+   ],
+   "cam2": [
+    360,
+    560,
+    1.1
+   ]
+  },
+  {
+   "scene": "lettre",
+   "voix": "narr",
+   "texte": "Mais un chrétien ne peut pas vivre en fuite. Onésime doit retourner chez son maître. Alors Paul écrit à Philémon.",
+   "pill": "Un choix difficile",
+   "ambiance": "transition",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    470,
+    600,
+    1.3
+   ]
+  },
+  {
+   "scene": "lettre",
+   "voix": "deb",
+   "texte": "Et s'il refuse de me reprendre ? Et s'il me punit ?",
+   "tag": "Onésime",
+   "pill": "Un choix difficile",
+   "ambiance": "grave",
+   "cam": [
+    470,
+    600,
+    1.3
+   ],
+   "cam2": [
+    490,
+    600,
+    1.5
+   ]
+  },
+  {
+   "scene": "lettre",
+   "voix": "paul",
+   "texte": "Reçois-le non plus comme un esclave, mais comme un frère bien-aimé. Si donc tu me tiens pour ton ami, reçois-le comme moi-même.",
+   "tag": "Paul, dans sa lettre",
+   "ref": "Philémon 16-17",
+   "pill": "Un choix difficile",
+   "citation": "« Non plus comme un esclave, mais comme un frère bien-aimé. »",
+   "ambiance": "espoir",
+   "cam": [
+    490,
+    600,
+    1.5
+   ],
+   "cam2": [
+    300,
+    600,
+    1.3
+   ]
+  },
+  {
+   "scene": "compte",
+   "voix": "paul",
+   "texte": "Et s'il t'a fait quelque tort, ou s'il te doit quelque chose, mets-le sur mon compte. Moi Paul, je l'écris de ma propre main : je paierai.",
+   "tag": "Paul, dans sa lettre",
+   "ref": "Philémon 18-19",
+   "pill": "« Mets-le sur mon compte »",
+   "fx": "compte",
+   "ambiance": "espoir"
+  },
+  {
+   "scene": "compte",
+   "voix": "narr",
+   "texte": "Voyez ce que fait Paul : il se place entre le maître et l'esclave, et il prend la dette sur lui. C'est exactement ce que Jésus a fait pour nous.",
+   "pill": "« Mets-le sur mon compte »",
+   "carte": "Paul prend la dette sur lui,\ncomme le Christ a pris la nôtre.",
+   "ambiance": "espoir"
+  },
+  {
+   "scene": "route",
+   "voix": "narr",
+   "texte": "Alors Onésime reprend la route de Colosses, avec Tychique, qui porte les lettres de Paul. Plus de mille kilomètres… et le cœur qui bat.",
+   "pill": "Le retour",
+   "ref": "Colossiens 4.7-9",
+   "ambiance": "transition",
+   "cam": [
+    300,
+    600,
+    1.3
+   ],
+   "cam2": [
+    420,
+    540,
+    1.05
+   ]
+  },
+  {
+   "scene": "porte",
+   "voix": "narr",
+   "texte": "Un jour, il frappe à la porte de la maison qu'il avait fuie. Ce jour-là, l'église est réunie chez Philémon, et on lit la lettre de Paul à voix haute.",
+   "pill": "Colosses, chez Philémon",
+   "fx": "frappe",
+   "ambiance": "transition",
+   "cam": [
+    600,
+    560,
+    1.3
+   ],
+   "cam2": [
+    400,
+    560,
+    1.05
+   ]
+  },
+  {
+   "scene": "porte",
+   "voix": "narr",
+   "texte": "La Bible ne nous dit pas ce que Philémon a répondu. Mais on devine ce que Paul espérait : qu'il ouvre les bras à son frère.",
+   "pill": "Colosses, chez Philémon",
+   "fx": "accueil",
+   "ambiance": "espoir",
+   "cam": [
+    400,
+    560,
+    1.05
+   ],
+   "cam2": [
+    430,
+    580,
+    1.35
+   ]
+  },
+  {
+   "scene": "eveque",
+   "voix": "narr",
+   "texte": "Une cinquantaine d'années plus tard, l'évêque de l'église d'Éphèse s'appelle… Onésime. Est-ce le même homme ? Peut-être bien.",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "ref": "Ignace d'Antioche, vers 110",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    330,
+    600,
+    1.3
+   ]
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "texte": "Et vous ? Qui Dieu vous invite-t-il à accueillir comme un frère ?",
+   "ambiance": "espoir"
+  }
+ ]
+}

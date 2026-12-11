@@ -26,6 +26,12 @@ const CASTING = {
   aieule: { peau: PEAU.brun, robe: "#6b5a8a", robeOmbre: "#574971", voile: "#e2dbcd", voileOmbre: "#c9c0ae", femme: true, vieux: true },
   eunice: { peau: PEAU.clair, robe: "#8a4f6a", robeOmbre: "#713f56", voile: "#e8c98a", voileOmbre: "#cfae6c", ceinture: "#4a2a3a", femme: true, boucles: true },
   veuve: { peau: PEAU.fonce, robe: "#55525e", robeOmbre: "#44424c", voile: "#2f2e38", voileOmbre: "#24232b", femme: true, vieux: true },
+  onesime: { peau: PEAU.brun, robe: "#cdbb98", robeOmbre: "#b3a07c", ceinture: "#6b4a2e", cheveux: "#1f150e", crepus: true },
+  onesimeVieux: { peau: PEAU.brun, robe: "#efe6d4", robeOmbre: "#d6c8ad", manteau: "#6b4a8a", clavi: "#8a3b2a", cheveux: "#c9c9c9", barbe: true, barbeGrise: true, vieux: true },
+  philemon: { peau: PEAU.clair, robe: "#f1e9da", robeOmbre: "#d9ccb4", manteau: "#7a2f4a", clavi: "#7a2f4a", bord: "#c9a24a", cheveux: "#3a2a1e", barbe: true },
+  apphia: { peau: PEAU.pale, robe: "#5a7fa8", robeOmbre: "#4a6a8e", voile: "#efe2c4", voileOmbre: "#d6c6a4", ceinture: "#c9a24a", bord: "#c9a24a", femme: true, boucles: true },
+  tychique: { peau: PEAU.fonce, robe: "#9a6a3a", robeOmbre: "#80562c", manteau: "#4a6a5a", ceinture: "#3a2a1e", cheveux: "#1f150e", barbeCourte: true, crepus: true },
+  soldat: { peau: PEAU.clair, robe: "#a3322a", robeOmbre: "#82261f", cheveux: "#3a2a1e", soldat: true },
   creancier: { peau: PEAU.clair, robe: "#8e2f2a", robeOmbre: "#73231f", manteau: "#d29b3c", turban: "#efe4cf", cheveux: "#3a2a1e", barbe: true },
 };
 
@@ -53,7 +59,7 @@ function yeux(etat, femme, regard) {
   if (regard === "haut") return `<ellipse cx="107" cy="101" rx="4.8" ry="${r}" fill="#1f1a17"/><ellipse cx="135" cy="101" rx="4.8" ry="${r}" fill="#1f1a17"/>
     <circle cx="108.6" cy="98.6" r="1.6" fill="#fff"/><circle cx="136.6" cy="98.6" r="1.6" fill="#fff"/>${cils}`;
   if (regard === "bas") return `<path d="M100 106q6 4 12 0M128 106q6 4 12 0" stroke="#1f1a17" stroke-width="4" fill="none" stroke-linecap="round"/>${cils}`;
-  return `<ellipse cx="106" cy="104" rx="4.8" ry="${r}" fill="#1f1a17"/><ellipse cx="134" cy="104" rx="4.8" ry="${r}" fill="#1f1a17"/>
+  return `<path d="M99 99q7 -5 14 0M127 99q7 -5 14 0" stroke="#1f1a17" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="106" cy="104" rx="4.8" ry="${r}" fill="#1f1a17"/><ellipse cx="134" cy="104" rx="4.8" ry="${r}" fill="#1f1a17"/>
     <circle cx="107.6" cy="101.8" r="1.6" fill="#fff"/><circle cx="135.6" cy="101.8" r="1.6" fill="#fff"/>${cils}`;
 }
 
@@ -78,10 +84,16 @@ function bras(c, cote, angle, objet) {
   if (objet === "rouleau") contenu = `<g transform="translate(0 104) rotate(${angle * cote}) translate(-35 -26)"><rect x="8" y="4" width="54" height="40" fill="#efe0bb" stroke="#c4ab7c" stroke-width="2"/><path d="M16 14h38M16 22h34M16 30h38M16 38h24" stroke="#8b6f47" stroke-width="2.2"/><rect x="0" y="0" width="10" height="48" rx="5" fill="#a8874f"/><rect x="60" y="0" width="10" height="48" rx="5" fill="#a8874f"/></g>`;
   if (objet === "lampe") contenu = `<g transform="translate(0 104) rotate(${angle * cote}) translate(-24 -6)"><path d="M0 14q24 18 48 0q-4 -12 -24 -12q-20 0 -24 12z" fill="#b5653a"/><path d="M44 6q10 -2 14 4" stroke="#b5653a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 8q-6 -14 2 -24q2 12 6 16z" fill="#ffcf57"/></g>`;
   if (objet === "panier") contenu = `<g transform="translate(0 104) rotate(${angle * cote}) translate(-34 -10)"><path d="M6 14q28 -40 56 0" stroke="#8a6a3a" stroke-width="5" fill="none"/><ellipse cx="22" cy="12" rx="14" ry="9" fill="#d9a55a"/><ellipse cx="44" cy="10" rx="13" ry="9" fill="#c98f45"/><path d="M0 14h68l-8 30h-52z" fill="#b08544"/><path d="M4 24h60M8 34h52" stroke="#8a6a3a" stroke-width="3"/></g>`;
+  if (objet === "lance") contenu = `<g transform="translate(0 104) rotate(${angle * cote})"><path d="M0 -330v420" stroke="#6b4a2e" stroke-width="6" stroke-linecap="round"/><path d="M-8 -326l8 -40l8 40z" fill="#c9cdd2"/><path d="M0 -366v40" stroke="#8e949a" stroke-width="2"/></g>`;
+  if (objet === "baluchon") contenu = `<g transform="translate(0 104) rotate(${angle * cote}) translate(-20 -4)"><path d="M20 0q-22 4 -20 30q2 22 22 22q22 0 22 -22q0 -26 -24 -30z" fill="#a8875a"/><path d="M8 8q12 -10 24 0" stroke="#6b4a2e" stroke-width="4" fill="none"/><path d="M8 26q14 6 26 -2" stroke="#8a6a40" stroke-width="2" fill="none"/></g>`;
   if (objet === "plume") contenu = `<g transform="rotate(${angle * cote} 0 0) translate(-2 96)"><path d="M0 0l26 -46q4 8 -2 16z" fill="#f4efe2" stroke="#b9ad92" stroke-width="2"/></g>`;
   return `<g transform="rotate(${-angle * cote} ${px} ${py})">
     <path d="M${px - 13} ${py - 4}h26l4 96c0 8-34 8-34 0z" fill="${manche}"/>
-    <circle cx="${px}" cy="${py + 104}" r="12" fill="${c.peau}"/>
+    <path d="M${px + 4} ${py}h9l4 94q-6 4 -13 4z" fill="#000" opacity=".12"/>
+    ${c.soldat ? "" : `<path d="M${px - 16} ${py + 86}h33v9q-16 5 -33 0z" fill="${c.bord || c.robeOmbre}"/>`}
+    <ellipse cx="${px}" cy="${py + 105}" rx="11" ry="13" fill="${c.peau}"/>
+    <ellipse cx="${px + 9}" cy="${py + 100}" rx="4.5" ry="7" fill="${c.peau}" transform="rotate(-25 ${px + 9} ${py + 100})"/>
+    <path d="M${px - 6} ${py + 112}q6 4 12 0" stroke="#000" stroke-opacity=".18" stroke-width="1.6" fill="none"/>
     <g transform="translate(${px} ${py})">${contenu}</g>
   </g>`;
 }
@@ -90,15 +102,28 @@ function bras(c, cote, angle, objet) {
  * o : { qui, brasArriere, brasAvant (degrés), bouche, yeux, sourcils, assis, objet, objetArriere, tete (degrés d'inclinaison) }
  * Renvoie le contenu SVG d'un personnage tourné vers la droite, dans le repère 240 × 460.
  */
+/** Pied chaussé d'une sandale, vu de profil, pointe vers la droite. */
+function sandale(cx, cy, peau, lev = 0) {
+  return `<g transform="translate(0 ${-lev})"><path d="M${cx - 20} ${cy + 5}q0 -12 12 -13q18 -2 28 6q4 4 0 8z" fill="${peau}"/>
+    <path d="M${cx - 22} ${cy + 4}h44q2 5 -2 7h-40q-4 -2 -2 -7z" fill="#5b3e24"/>
+    <path d="M${cx - 6} ${cy - 7}l4 11M${cx + 6} ${cy - 5}l-2 10" stroke="#5b3e24" stroke-width="3" stroke-linecap="round"/></g>`;
+}
+
 function personnage(o) {
   const c = CASTING[o.qui];
   const assis = Boolean(o.assis);
   const dy = assis ? 60 : 0;
   const tete = o.tete || 0;
 
+  const pas = o.pas === undefined ? null : o.pas;
+  const pieds = pas === null
+    ? sandale(102, 443, c.peau) + sandale(146, 443, c.peau)
+    : sandale(102 + Math.sin(pas) * 12, 443, c.peau, Math.max(0, Math.sin(pas)) * 7) + sandale(146 - Math.sin(pas) * 12, 443, c.peau, Math.max(0, -Math.sin(pas)) * 7);
+  const trims = (c.clavi ? `<path d="M108 172l-8 262M132 172l8 262" stroke="${c.clavi}" stroke-width="7" opacity=".9"/>` : "") +
+    (c.bord ? `<path d="M66 428q54 14 108 0" stroke="${c.bord}" stroke-width="9" fill="none"/>` : "");
   // Assis : le buste descend de 60, la cuisse part vers l'avant, la jambe tombe jusqu'au sol.
   const robe = assis
-    ? `<ellipse cx="150" cy="446" rx="18" ry="7" fill="#6b4f2e"/><ellipse cx="204" cy="446" rx="20" ry="7" fill="#6b4f2e"/>
+    ? `${sandale(152, 440, c.peau)}${sandale(206, 440, c.peau)}
        <path d="M88 230q32 -10 64 0l8 88h38q16 0 18 22l8 100q-50 10-98 2l2 -88h-46q-8 -60 6 -124z" fill="${c.robe}"/>
        <path d="M176 352l8 92q-20 2-40 0l2 -92z" fill="${c.robeOmbre}" opacity=".5"/>
        <path d="M128 352q40 6 84 -6" stroke="${c.robeOmbre}" stroke-width="4" fill="none" opacity=".7"/>`
@@ -107,11 +132,17 @@ function personnage(o) {
        <path d="M150 190l20 246q-10 3 -20 4z" fill="#000" opacity=".10"/>
        <path d="M96 200q-6 110 -14 236" stroke="#fff" stroke-width="5" opacity=".12" fill="none" stroke-linecap="round"/>
        <path d="M132 300q4 70 8 136M108 330q-2 50 -6 104" stroke="${c.robeOmbre}" stroke-width="3" opacity=".55" fill="none" stroke-linecap="round"/>
-       <ellipse cx="100" cy="446" rx="20" ry="7" fill="#6b4f2e"/><ellipse cx="146" cy="446" rx="20" ry="7" fill="#6b4f2e"/>`;
+       ${trims}`;
   const manteau = c.manteau
     ? (assis
       ? `<path d="M150 230q-40 50 -66 100l-10 -6q24 -50 62 -98z" fill="${c.manteau}"/><rect x="80" y="318" width="70" height="16" rx="8" fill="${c.manteau}"/>`
       : `<path d="M150 170q-50 70 -86 262l-10 -6q30 -150 70 -258z" fill="${c.manteau}"/>`)
+    : "";
+  const armure = c.soldat && !assis
+    ? `${[0, 1, 2, 3].map((k) => `<path d="M${86 - k} ${182 + k * 22}q34 ${-8} ${68 + k * 2} 0v20q-34 -8 -${68 + k * 2} 0z" fill="${k % 2 ? "#a9adb3" : "#c3c7cc"}" stroke="#7d8288" stroke-width="2"/>`).join("")}
+       <path d="M84 178q36 -16 72 0l-4 10q-32 -12 -64 0z" fill="#d5d9de" stroke="#7d8288" stroke-width="2"/>
+       ${[0, 1, 2, 3, 4, 5].map((k) => `<rect x="${80 + k * 14}" y="270" width="11" height="42" rx="3" fill="#7a4a2a" stroke="#5a3418" stroke-width="1.5"/>`).join("")}
+       <path d="M80 268h80" stroke="#5a3418" stroke-width="6"/>`
     : "";
   const ceinture = c.ceinture && !assis ? `<path d="M80 262q40 10 80 0v14q-40 10-80 0z" fill="${c.ceinture}"/>` : "";
 
@@ -121,7 +152,7 @@ function personnage(o) {
   const voileArriere = c.voile ? `<path d="M74 118q-4 -66 46 -68q50 2 46 68l14 70q-60 16-120 0z" fill="${c.voileOmbre}"/>` : "";
   const visage = `<rect x="110" y="134" width="20" height="34" rx="8" fill="${c.peau}"/>
     <circle cx="120" cy="110" r="36" fill="${c.peau}"/>
-    <ellipse cx="86" cy="112" rx="6" ry="9" fill="${c.peau}"/>`;
+    <ellipse cx="86" cy="112" rx="6" ry="9" fill="${c.peau}"/><path d="M84 107q4 4 1 10" stroke="#000" stroke-opacity=".2" stroke-width="2" fill="none"/>`;
   const barbe = c.barbeCourte
     ? `<path d="M86 112q2 30 18 38q8 4 16 4q8 0 16 -4q16 -8 18 -38q-4 22-14 28q-10 6-20 6q-10 0-20 -6q-10 -6-14 -28z" fill="${c.cheveux}" opacity=".92"/>`
     : c.barbe
@@ -140,7 +171,7 @@ function personnage(o) {
     ? `<circle cx="120" cy="96" r="70" fill="#ffd27a" opacity=".28"/><circle cx="120" cy="96" r="62" fill="none" stroke="#f2b93a" stroke-width="5" opacity=".9"/>`
     : "";
   const cheveuxCourts = !c.crepus && !c.turban && !c.voile && c.cheveux
-    ? `<path d="M84 104q2 -40 36 -42q34 2 36 42q-6 -20 -16 -24q-20 8 -40 0q-12 6-16 24z" fill="${c.cheveux}"/>`
+    ? `<path d="M84 104q2 -40 36 -42q34 2 36 42q-6 -20 -16 -24q-20 8 -40 0q-12 6-16 24z" fill="${c.cheveux}"/><path d="M98 74q12 -8 26 -6M112 68q14 -2 26 6" stroke="#fff" stroke-opacity=".16" stroke-width="3" fill="none" stroke-linecap="round"/>`
     : "";
   const cheveuxAvant = c.cheveuxLongs ? `<path d="M85 104q6 -36 35 -36q29 0 35 36q-14 -20 -35 -20q-21 0-35 20z" fill="${c.cheveux}"/>` : "";
   const turban = c.turban ? `<path d="M82 98q4 -40 38 -42q34 2 38 42q-38 -14-76 0z" fill="${c.turban}"/><path d="M84 92q36 -12 72 0" stroke="#cdbf9f" stroke-width="5" fill="none"/>` : "";
@@ -152,8 +183,8 @@ function personnage(o) {
   return `<g>
     <g transform="translate(0 ${dy}) rotate(${tete} 120 150)">${aureole}${crepusArriere}</g>
     <g transform="translate(0 ${dy})">${voileArriere}${cheveuxArriere}${bras(c, -1, o.brasArriere || 0, o.objetArriere)}</g>
-    <g>${robe}</g>
-    ${manteau}${ceinture}
+    <g>${robe}</g>${assis ? "" : pieds}
+    ${manteau}${ceinture}${armure}
     <g transform="translate(0 ${dy}) rotate(${tete} 120 150)">
       ${visage}<path d="M138 86q18 22 12 54q-8 18 -26 24q22 -26 14 -78z" fill="#000" opacity=".07"/><path d="M112 150q8 6 16 0v10q-8 4-16 0z" fill="#000" opacity=".12"/>${c.vieux ? `<path d="M99 114q7 5 14 0M127 114q7 5 14 0M106 80q14 -4 28 0M104 87q16 -4 32 0" stroke="#000" stroke-opacity=".22" stroke-width="2" fill="none" stroke-linecap="round"/>` : ""}${barbe}${joues}${nez}
       ${o.larmes ? larmes(o.larmesT || 0) : ""}
@@ -161,6 +192,8 @@ function personnage(o) {
       ${sourcils(o.sourcils || o.yeux, c.barbeGrise ? "#7d7d7d" : "#2a1d15")}
       ${bouche(o.bouche || "sourire", 120, c.barbe ? 128 : c.barbeCourte ? 130 : 126)}
       ${cheveuxCourts}${cheveuxAvant}${crepusAvant}${turban}${voileAvant}${boucles}
+      ${c.soldat ? `<path d="M80 104q0 -50 40 -52q40 2 40 52h-12q-4 -32 -28 -34q-24 2 -28 34z" fill="#bfc3c8"/><path d="M76 104h22" stroke="#9aa0a6" stroke-width="6" stroke-linecap="round"/>
+        <path d="M86 102v30q8 6 14 -2v-28z" fill="#a9adb3"/><path d="M92 52q28 -34 56 0" stroke="#b5392b" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M96 50q24 -26 48 0" stroke="#d95a46" stroke-width="5" fill="none"/>` : ""}
     </g>
     <g transform="translate(0 ${dy})">${bras(c, 1, o.brasAvant || 0, o.objet)}</g>
   </g>`;

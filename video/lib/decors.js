@@ -287,3 +287,11 @@ function colonne(x, y, h, l = 34, couleur = "#ece2cf", ombre = "#cbbd9f") {
     <rect x="${x + l * 0.15}" y="${y - h + 18}" width="${l * 0.35}" height="${h - 26}" fill="${ombre}" opacity=".5"/>
     <rect x="${x - l / 2 - 6}" y="${y - 8}" width="${l + 12}" height="8" fill="${ombre}"/></g>`;
 }
+
+/** Filtre d'éclairage : teinte les personnages selon la lumière de la scène (nuit bleue, lampe chaude…).
+ *  rvb = multiplicateurs [r, v, b] ; force entre 0 et 1. À utiliser : <g filter="url(#id)">…</g> */
+function eclairage(id, rvb, force = 1) {
+  const [r, v, b] = rvb.map((k) => 1 + (k - 1) * force);
+  return `<defs><filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${r} 0 0 0 0  0 ${v} 0 0 0  0 0 ${b} 0 0  0 0 0 1 0"/></filter></defs>`;
+}
+const LUMIERES = { nuit: [0.52, 0.6, 0.95], lampe: [1.08, 0.88, 0.68], aube: [1.05, 0.9, 0.82], soir: [1.02, 0.82, 0.74], jour: [1, 1, 1] };

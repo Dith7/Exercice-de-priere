@@ -224,6 +224,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "Which gift of God needs to be rekindled in you today?",
     },
   },
+  36: {
+    titre: { fr: "Comme un frère", en: "As a brother" },
+    reference: "Philémon",
+    duree: "2 min 38",
+    question: {
+      fr: "Qui Dieu vous invite-t-il à accueillir comme un frère ?",
+      en: "Whom is God inviting you to welcome as a brother?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;
