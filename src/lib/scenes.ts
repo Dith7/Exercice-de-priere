@@ -233,6 +233,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "Whom is God inviting you to welcome as a brother?",
     },
   },
+  37: {
+    titre: { fr: "Le voile déchiré", en: "The torn veil" },
+    reference: "Hébreux 10",
+    duree: "2 min 19",
+    question: {
+      fr: "Qu'est-ce qui vous retient encore de vous approcher de Dieu avec assurance ?",
+      en: "What still keeps you from drawing near to God with confidence?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;
