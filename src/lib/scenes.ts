@@ -206,6 +206,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "Who could you comfort this week with the hope of the resurrection?",
     },
   },
+  34: {
+    titre: { fr: "Être un modèle", en: "Being an example" },
+    reference: "1 Timothée 4",
+    duree: "2 min 38",
+    question: {
+      fr: "Pour qui pourriez-vous être un exemple cette semaine ?",
+      en: "For whom could you be an example this week?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;

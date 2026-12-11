@@ -1,0 +1,292 @@
+{
+ "jour": 34,
+ "titre": "Être un modèle",
+ "reference": "1 Timothée 4",
+ "passage": "1 Timothée 2 – 6",
+ "question": "Pour qui pourriez-vous être un exemple cette semaine ?",
+ "lignes": [
+  {
+   "scene": "reunion",
+   "voix": "narr",
+   "texte": "Éphèse, un soir. Dans une grande maison, l'église est réunie. Un homme se lève pour enseigner : c'est Timothée.",
+   "pill": "Éphèse, vers l'an 63",
+   "ambiance": "grave",
+   "cam": [
+    300,
+    560,
+    1.2
+   ],
+   "cam2": [
+    360,
+    520,
+    1.0
+   ]
+  },
+  {
+   "scene": "reunion",
+   "voix": "deb",
+   "texte": "Il est bien jeune pour nous enseigner… À son âge, que sait-il de la vie ?",
+   "tag": "Un ancien murmure",
+   "pill": "Éphèse, vers l'an 63",
+   "fx": "murmure",
+   "ambiance": "grave",
+   "cam": [
+    360,
+    520,
+    1.0
+   ],
+   "cam2": [
+    560,
+    540,
+    1.4
+   ]
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "texte": "Ce regard-là, Timothée le connaissait bien. Et Paul lui écrit : « Que personne ne méprise ta jeunesse. »",
+   "ref": "1 Timothée 4.12",
+   "ambiance": "transition"
+  },
+  {
+   "scene": "rue",
+   "voix": "narr",
+   "texte": "Paul avait laissé Timothée à Éphèse pour veiller sur l'église. Une grande ville, avec son port, son théâtre et le temple d'Artémis.",
+   "ref": "1 Timothée 1.3",
+   "pill": "La rue de marbre d'Éphèse",
+   "ambiance": "transition",
+   "cam": [
+    460,
+    520,
+    1.2
+   ],
+   "cam2": [
+    330,
+    540,
+    1.1
+   ]
+  },
+  {
+   "scene": "rue",
+   "voix": "narr",
+   "texte": "Timothée accompagnait Paul depuis une quinzaine d'années. Mais il restait plus jeune que beaucoup de ceux qu'il devait guider.",
+   "pill": "La rue de marbre d'Éphèse",
+   "ambiance": "transition",
+   "cam": [
+    330,
+    540,
+    1.1
+   ],
+   "cam2": [
+    300,
+    600,
+    1.35
+   ]
+  },
+  {
+   "scene": "grec",
+   "voix": "narr",
+   "texte": "Le mot grec pour « ancien » est presbytéros. Il veut dire tout simplement : « plus âgé ».",
+   "dire": "Le mot grec pour « ancien » est presbutéross. Il veut dire tout simplement : « plus âgé ».",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "ambiance": "transition"
+  },
+  {
+   "scene": "grec",
+   "voix": "narr",
+   "texte": "Les responsables étaient d'habitude des hommes d'âge mûr. Et chez les Grecs, on pouvait encore être appelé « jeune » jusque vers quarante ans.",
+   "pill": "Le saviez-vous ?",
+   "pillStyle": "or",
+   "fx": "age",
+   "ambiance": "transition"
+  },
+  {
+   "scene": "lystre",
+   "voix": "narr",
+   "texte": "Pourtant, la foi de Timothée ne datait pas d'hier. Enfant, à Lystre, il écoutait sa grand-mère Loïs et sa mère Eunice lui lire les Écritures.",
+   "pill": "Lystre, des années plus tôt",
+   "ref": "2 Timothée 1.5",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    540,
+    1.0
+   ],
+   "cam2": [
+    420,
+    600,
+    1.3
+   ]
+  },
+  {
+   "scene": "lystre",
+   "voix": "femme",
+   "texte": "Écoute bien, mon fils. Ces paroles peuvent te rendre sage pour le salut.",
+   "tag": "Eunice, sa mère",
+   "ref": "2 Timothée 3.15",
+   "pill": "Lystre, des années plus tôt",
+   "ambiance": "espoir",
+   "cam": [
+    420,
+    600,
+    1.3
+   ],
+   "cam2": [
+    300,
+    580,
+    1.2
+   ]
+  },
+  {
+   "scene": "lettre",
+   "voix": "narr",
+   "texte": "Des années plus tard, à Éphèse, Timothée déroule la lettre que Paul lui a envoyée.",
+   "pill": "La lettre de Paul",
+   "ambiance": "transition",
+   "cam": [
+    360,
+    600,
+    1.0
+   ],
+   "cam2": [
+    380,
+    620,
+    1.2
+   ]
+  },
+  {
+   "scene": "lettre",
+   "voix": "paul",
+   "texte": "Que personne ne méprise ta jeunesse ; mais sois un modèle pour les fidèles, en parole, en conduite, en amour, en foi, en pureté.",
+   "tag": "Paul, dans sa lettre",
+   "ref": "1 Timothée 4.12",
+   "pill": "La lettre de Paul",
+   "citation": "« Sois un modèle pour les fidèles. »",
+   "ambiance": "espoir",
+   "cam": [
+    380,
+    620,
+    1.2
+   ],
+   "cam2": [
+    360,
+    640,
+    1.4
+   ]
+  },
+  {
+   "scene": "cinq",
+   "voix": "narr",
+   "texte": "Remarquez : Paul ne lui dit pas « défends-toi », ni « impose ton autorité ». Il lui dit : montre l'exemple.",
+   "pill": "Cinq domaines",
+   "ambiance": "espoir",
+   "carte": "Paul ne dit pas : « impose-toi ».\nIl dit : « montre l'exemple »."
+  },
+  {
+   "scene": "cinq",
+   "voix": "narr",
+   "texte": "En parole. En conduite. En amour. En foi. En pureté. Quand les autres le regardent, et aussi quand personne ne le voit.",
+   "pill": "Cinq domaines",
+   "fx": "cinq",
+   "ambiance": "espoir"
+  },
+  {
+   "scene": "veuve",
+   "voix": "narr",
+   "texte": "Alors Timothée vit ce que Paul lui a écrit. Il va voir une veuve qui n'a plus personne, et lui apporte de quoi manger.",
+   "pill": "Le lendemain",
+   "ref": "1 Timothée 5.3",
+   "ambiance": "espoir",
+   "cam": [
+    300,
+    540,
+    1.15
+   ],
+   "cam2": [
+    420,
+    580,
+    1.25
+   ]
+  },
+  {
+   "scene": "veuve",
+   "voix": "femme",
+   "texte": "Merci, mon fils. Tu es le seul qui ait pensé à moi cette semaine.",
+   "tag": "La veuve",
+   "pill": "Le lendemain",
+   "ambiance": "espoir",
+   "cam": [
+    420,
+    580,
+    1.25
+   ],
+   "cam2": [
+    480,
+    560,
+    1.4
+   ]
+  },
+  {
+   "scene": "ancien",
+   "voix": "narr",
+   "texte": "Puis il va trouver le vieil homme qui doutait de lui. Paul l'avait écrit : ne le reprends pas durement, parle-lui comme à un père.",
+   "ref": "1 Timothée 5.1",
+   "pill": "Comme à un père",
+   "ambiance": "espoir",
+   "cam": [
+    460,
+    560,
+    1.0
+   ],
+   "cam2": [
+    380,
+    580,
+    1.2
+   ]
+  },
+  {
+   "scene": "ancien",
+   "voix": "deb",
+   "texte": "Je t'ai jugé trop vite, Timothée. Ce n'est plus ton âge que je regarde, c'est ta vie.",
+   "tag": "Le vieil homme",
+   "pill": "Comme à un père",
+   "fx": "epaule",
+   "ambiance": "espoir",
+   "cam": [
+    380,
+    580,
+    1.2
+   ],
+   "cam2": [
+    380,
+    560,
+    1.45
+   ]
+  },
+  {
+   "scene": "ancien",
+   "voix": "narr",
+   "texte": "Le respect ne se réclame pas. Il se gagne par l'exemple : une parole vraie, et une vie qui va avec.",
+   "pill": "Comme à un père",
+   "ambiance": "espoir",
+   "carte": "Le respect ne se réclame pas :\nil se gagne par l'exemple.",
+   "cam": [
+    380,
+    560,
+    1.45
+   ],
+   "cam2": [
+    380,
+    540,
+    1.1
+   ]
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "texte": "Et vous ? Pour qui pourriez-vous être un exemple cette semaine ?",
+   "ambiance": "espoir"
+  }
+ ]
+}
