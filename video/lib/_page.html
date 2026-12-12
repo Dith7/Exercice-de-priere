@@ -133,7 +133,10 @@ function renderAt(t) {
       let dp = d - 1; while (dp > 0 && L[dp - 1].scene === p.scene) dp--;
       const ctxP = { ...ctx, ligne: p, lt: t - (dp === 0 ? 0 : L[dp].debut - AVANCE) };
       const pleinP = PLEIN.has(p.scene);
-      html = `<div style="position:absolute;inset:0;opacity:1">${sceneSvg(p.scene, ctxP, pleinP)}</div><div style="position:absolute;inset:0;opacity:${fondu}">${html}</div>`;
+      const ancien = sceneSvg(p.scene, ctxP, pleinP);
+      // Passage d'une scène normale à une scène plein écran : l'ancienne garde sa hauteur de 1000 px (sans bandes noires).
+      const ancienHtml = plein && !pleinP ? `<div style="position:absolute;inset:0;background:var(--fond-bas)"><div style="position:absolute;left:0;top:0;width:720px;height:1000px;overflow:hidden">${ancien.replace("<svg ", '<svg style="height:1000px" ')}</div></div>` : ancien;
+      html = `<div style="position:absolute;inset:0;opacity:1">${ancienHtml}</div><div style="position:absolute;inset:0;opacity:${fondu}">${html}</div>`;
     }
   }
   sc.innerHTML = html;

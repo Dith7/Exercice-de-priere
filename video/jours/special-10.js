@@ -20,6 +20,7 @@ function frise(x0, x1, y, n, t, o = {}) {
     ${Array.from({ length: 45 }, (_, i) => { const x = x0 + (x1 - x0) * i / 44, yy = w(i / 44);
       if (i < n) return `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r}" fill="${o.plein || VERT}"/>`;
       const g = o.brille ? 0.5 + 0.5 * Math.sin(t * 5 - i * 0.6) : 0;
+      if (o.vide) return `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r - 1}" fill="#0b1614" stroke="#c9b88a" stroke-width="2" opacity=".8"/>`;
       return `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r - 0.5 + g * 1.5}" fill="#fff6e0" stroke="${OR}" stroke-width="3"/>`; }).join("")}
     <circle cx="${x1 + 44}" cy="${w((x1 + 44 - x0) / (x1 - x0)).toFixed(1)}" r="${r * 3.4}" fill="${OR}" opacity=".25"/>
     <g transform="translate(${x1 + 44} ${w((x1 + 44 - x0) / (x1 - x0)).toFixed(1)}) scale(${r / 6})"><path d="M0 12q-14 -8 -6 -26q4 8 8 8q0 -10 -4 -18q20 12 12 30q-4 8 -10 6z" fill="${OR}"/></g>`;
@@ -43,7 +44,7 @@ function bethleem(t, ctx) {
     ${collines(760, 22, "#3a3a52", 6)}
     <rect x="-160" y="800" width="1040" height="280" fill="#45405a"/>
     ${cypres(80, 800, 170, "#1f2a32", "#2c3a42", t, 1)}${cypres(660, 790, 150, "#1f2a32", "#2c3a42", t, 3)}
-    ${mages.map(([q, i]) => place({ qui: q, brasAvant: i === 0 ? 120 : 20, brasArriere: 10, pas: t * 2.4 + i, bouche: "sourire", yeux: yeuxDe(ctx, i + 4), regard: "haut", tete: -6 }, 180 + i * 110 + t * 6, 960 - i * 14, 0.62, 1)).join("")}
+    ${mages.map(([q, i]) => place({ qui: q, brasAvant: i === 0 ? 120 : 20, brasArriere: 10, pas: t * 2.4 + i, bouche: "sourire", yeux: yeuxDe(ctx, i + 4), regard: "haut", tete: -6 }, 190 + i * 110 + t * 6, 880 - i * 12, 0.6, 1)).join("")}
     ${herbes(1000, 26, t, "#2f3a3a", null, 2)}`;
 }
 function tempete(t, ctx) {
@@ -78,29 +79,29 @@ function prodigue(t, ctx) {
     ${olivier(700, 720, 0.9, t)}
     <rect x="-160" y="700" width="1040" height="380" fill="#d8b47c"/>
     <path d="M-160 1080L60 1080Q300 860 590 672L555 670Q240 820 -160 940z" fill="#ead2a0"/>
-    ${place({ qui: "frere", brasAvant: 70, brasArriere: 20, pas: undefined, bouche: "triste", sourcils: "triste", yeux: yeuxDe(ctx, 9), regard: "bas", tete: 14 }, 190, 990, 0.82, 1)}
-    ${place({ qui: "vieillard", brasAvant: 110 + course * 10, brasArriere: 100 - course * 10, pas: t * 9, bouche: "sourire", yeux: yeuxDe(ctx, 8), tete: -6 }, 400 - (t % 3) * 4, 930 - Math.abs(course) * 8, 0.78, -1)}
+    ${place({ qui: "frere", brasAvant: 70, brasArriere: 20, pas: undefined, bouche: "triste", sourcils: "triste", yeux: yeuxDe(ctx, 9), regard: "bas", tete: 14 }, 200, 905, 0.78, 1)}
+    ${place({ qui: "vieillard", brasAvant: 110 + course * 10, brasArriere: 100 - course * 10, pas: t * 9, bouche: "sourire", yeux: yeuxDe(ctx, 8), tete: -6 }, 410 - (t % 3) * 4, 860 - Math.abs(course) * 8, 0.74, -1)}
     ${herbes(1060, 26, t, "#9a8a4a", "#f6e2a0", 4)}`;
 }
 
 const PLAN = [
   [bethleem, -9, "Matthieu"], [tempete, 2.85, "Marc"], [prodigue, 3.45, "Luc"],
-  ["g4", 4.05, "Jean"], ["g5", 4.55, "Jean"], ["g6", 5.05, "Jean"], ["m1", 5.75, "Jean"], ["g7", 6.85, "Jean"],
-  ["a1", 9.0, "Actes"], ["a2", 10.0, "Actes"], ["a3", 10.75, "Actes"], ["m5", 11.6, "Actes"],
+  ["g4", 4.05, "Jean", 70], ["g5", 4.55, "Jean"], ["g6", 5.05, "Jean"], ["g8", 5.75, "Jean"], ["g7", 6.85, "Jean"],
+  ["a1", 9.0, "Actes", 40], ["a2", 10.0, "Actes"], ["a3", 10.75, "Actes"], ["a4", 11.6, "Actes"],
   ["l1", 13.6, "Romains"], ["l2", 14.4, "Corinthiens"], ["m2", 15.2, "Hébreux"], ["m8", 15.95, "Jacques"],
 ];
 function planCourant(l) { let i = 0; while (i < PLAN.length - 1 && l >= PLAN[i + 1][1]) i++; return i; }
 SCENES.montage = (ctx) => {
   const t = ctx.t, l = t - ctx.ligneDebut(0);
   return `<rect x="-160" y="-100" width="1040" height="1180" fill="#0b1614"/>
-    ${PLAN.map(([k, d], i) => {
+    ${PLAN.map(([k, d, , cadre = 0], i) => {
       const fin = i < PLAN.length - 1 ? PLAN[i + 1][1] : 99;
       if (l < d - 0.1 || l > fin + 0.35) return "";
       const a = i === 0 ? 1 : entre(l, d - 0.1, 0.3);
       const u = clamp((l - d) / Math.max(1.0, fin - d + 0.35));
       const z = 1.0 + u * 0.07, dx = (i % 2 ? -1 : 1) * u * 18;
       const contenu = typeof k === "function" ? k(t, ctx)
-        : `<image href="../build/s10/${k}.jpg" x="-90" y="-10" width="900" height="1012" preserveAspectRatio="xMidYMid slice"/>`;
+        : `<image href="../build/s10/${k}.jpg" x="${-90 + cadre}" y="-10" width="900" height="1012" preserveAspectRatio="xMidYMid slice"/>`;
       return `<g opacity="${a.toFixed(3)}" transform="translate(${360 + dx} 500) scale(${z}) translate(-360 -500)">${contenu}</g>`;
     }).join("")}`;
 };
@@ -111,10 +112,12 @@ HUD.montage = (ctx) => {
   const nouveau = i === 0 || PLAN[i - 1][2] !== PLAN[i][2];
   const a = nouveau ? entre(l, d - 0.05, 0.25) : 1;
   return `${vignette("mo", 0.5)}
+    <g opacity="${entre(ctx.t, 0.2, 0.8).toFixed(3)}"><rect x="250" y="14" width="220" height="110" rx="22" fill="#0b1614" opacity=".18" transform="translate(0 4)"/>
+    <rect x="250" y="14" width="220" height="110" rx="22" fill="#fffaf0" opacity=".94"/></g>
     <defs><linearGradient id="mo-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1614" stop-opacity="0"/><stop offset=".45" stop-color="#0b1614" stop-opacity=".7"/><stop offset="1" stop-color="#0b1614" stop-opacity=".8"/></linearGradient></defs>
     <rect x="0" y="820" width="720" height="180" fill="url(#mo-b)"/>
     <text x="360" y="${912 + (1 - a) * 10}" text-anchor="middle" ${SERIF} font-size="44" fill="#fffaf0" opacity="${a.toFixed(3)}">${PLAN[i][2]}</text>
-    ${frise(70, 610, 962, n, ctx.t, { r: 5.5, amp: 8, fil: "#7a6a4a" })}`;
+    ${frise(70, 610, 962, n, ctx.t, { r: 5.5, amp: 8, fil: "#8a7a5a", plein: "#34c0ad" })}`;
 };
 
 // ---------------------------------------------------------------- 2. La piste : jour 35
@@ -144,53 +147,122 @@ SCENES.piste = (ctx) => {
 };
 HUD.piste = (ctx) => {
   const l = ctx.t - ctx.ligneDebut(2);
-  const n = Math.min(35, Math.floor(clamp((l + 0.3) / 1.6) * 35));
+  const n = 35;
   const dix = entre(l, 4.8, 0.5);
   const a = entre(l, 0.3, 0.5);
   return `${vignette("pi", 0.3)}
     <g opacity="${a}"><rect x="40" y="200" width="640" height="${180 + dix * 0}" rx="28" fill="#fffaf0" opacity=".94"/>
       <text x="80" y="252" ${SANS} font-weight="700" font-size="18" letter-spacing="3" fill="#c88c1a">LE NOUVEAU TESTAMENT EN 45 JOURS</text>
       <text x="80" y="306" ${SERIF} font-size="46" fill="${VERT_F}">Jour ${Math.max(1, n)}</text>
-      <text x="640" y="306" text-anchor="end" ${SERIF} font-style="italic" font-size="38" fill="${OR}" opacity="${dix}">plus que 10 !</text>
+      <text x="640" y="306" text-anchor="end" ${SERIF} font-style="italic" font-size="40" fill="#c97a0a" opacity="${dix}" transform="translate(${(1 - dix) * 20} 0)">plus que 10 !</text>
       ${frise(80, 590, 344, n, ctx.t, { r: 6, amp: 8, brille: dix > 0 })}</g>`;
 };
 
 // ---------------------------------------------------------------- 3. La route vers la Jérusalem nouvelle
+// La route part de nous (en bas) et monte vers la cité. Les panneaux suivent l'ordre de lecture :
+// Pierre le plus proche, puis Jean, Jude, et l'Apocalypse tout près de la porte de la cité.
+const ROUTE = { p0: [400, 1090], p1: [180, 860], p2: [520, 700], p3: [362, 532] };
+function routePoint(u) {
+  const { p0, p1, p2, p3 } = ROUTE, v = 1 - u;
+  const f = (k) => v * v * v * p0[k] + 3 * v * v * u * p1[k] + 3 * v * u * u * p2[k] + u * u * u * p3[k];
+  return [f(0), f(1)];
+}
+const routeLarg = (u) => mix(470, 34, Math.pow(u, 0.8));
+function plaque(nom, jours, a, o) {
+  if (a <= 0) return "";
+  const fs = o.fs || 36, lt = Math.max(nom.length * fs * 0.5, jours.length * 17 * 0.64) + 44;
+  const h = 78, pointe = 26, sens = o.sens;
+  const x0 = sens > 0 ? -lt / 2 - pointe / 2 : -lt / 2 + pointe / 2;
+  const contour = sens > 0
+    ? `M${x0} ${-h / 2 + 6}q0 -6 6 -6h${lt - 6}l${pointe} ${h / 2}l${-pointe} ${h / 2}h${-(lt - 6)}q-6 0 -6 -6z`
+    : `M${x0 + lt} ${-h / 2 + 6}q0 -6 -6 -6h${-(lt - 6)}l${-pointe} ${h / 2}l${pointe} ${h / 2}h${lt - 6}q6 0 6 -6z`;
+  const cx = x0 + lt / 2;
+  const bois = o.or ? ["#ffe6a0", "#f2b93a", "#c98a14"] : ["#d9ae72", "#c08a4c", "#8a5a2c"];
+  const encre = o.or ? "#5a3a00" : "#4a2a10";
+  const tombe = 1 - a, osc = Math.sin(clamp(a) * Math.PI * 3) * (1 - a) * 6;
+  const id = "pl-" + nom.slice(0, 4);
+  return `<g transform="translate(${o.x} ${o.y}) scale(${o.s})" opacity="${clamp(a * 2).toFixed(3)}">
+    <ellipse cx="6" cy="2" rx="${30 + lt * 0.12}" ry="8" fill="#5a3a20" opacity=".28"/>
+    <path d="M-16 4q16 -14 32 0" fill="#7a8a4a"/><path d="M-22 4l6 -16M-10 4l2 -18M10 4l-2 -16M20 4l4 -14" stroke="#6a7a3e" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(0 ${(-tombe * 60).toFixed(1)}) rotate(${osc.toFixed(2)})">
+      <rect x="-7" y="-196" width="14" height="198" rx="3" fill="#7a5232"/><rect x="2" y="-196" width="5" height="198" fill="#5e3e24"/>
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bois[0]}"/><stop offset=".55" stop-color="${bois[1]}"/><stop offset="1" stop-color="${bois[2]}"/></linearGradient></defs>
+      <g transform="translate(0 -150)">
+        ${o.or ? `<ellipse cx="${cx}" cy="0" rx="${lt * 0.75}" ry="62" fill="#fff0b0" opacity=".35"/><ellipse cx="${cx}" cy="0" rx="${lt * 0.6}" ry="48" fill="#fff0b0" opacity=".35"/>` : ""}
+        <path d="${contour}" fill="url(#${id})" stroke="${o.or ? "#a8700c" : "#6e4422"}" stroke-width="3.5"/>
+        <path d="M${x0 + 10} -14q${lt * 0.3} -5 ${lt * 0.6} 0M${x0 + 18} 20q${lt * 0.3} 4 ${lt * 0.55} -1" stroke="${o.or ? "#d99a1e" : "#a8743e"}" stroke-width="2" fill="none" opacity=".6"/>
+        <circle cx="${x0 + 9}" cy="${-h / 2 + 9}" r="2.8" fill="#4a3220"/><circle cx="${x0 + 9}" cy="${h / 2 - 9}" r="2.8" fill="#4a3220"/><circle cx="${x0 + lt - 9}" cy="${-h / 2 + 9}" r="2.8" fill="#4a3220"/><circle cx="${x0 + lt - 9}" cy="${h / 2 - 9}" r="2.8" fill="#4a3220"/>
+        <text x="${cx}" y="4" text-anchor="middle" ${SERIF} font-size="${fs}" fill="${encre}">${nom}</text>
+        <text x="${cx}" y="27" text-anchor="middle" ${SANS} font-weight="700" font-size="17" letter-spacing="1.5" fill="${encre}" opacity=".85">${jours}</text>
+      </g>
+    </g></g>`;
+}
+function cite(t, eclat) {
+  const tours = [-150, -78, 0, 78, 150];
+  const gemmes = ["#c94a4a", "#3a6ab0", "#3a9a6a", "#d9a020", "#8a4ab0", "#2a9ab0", "#e07a3a", "#5a8a3a"];
+  return `<g>
+    ${halo("ci-h", 0, -90, 300, "#fff6d8", 0.55 + 0.4 * eclat)}
+    <rect x="-170" y="-2" width="340" height="14" fill="#fff0c0"/>
+    ${gemmes.map((c, i) => `<rect x="${-170 + i * 42.5}" y="0" width="42.5" height="12" fill="${c}" opacity=".85"/>`).join("")}
+    <rect x="-170" y="-96" width="340" height="96" fill="#fff6dc"/>
+    <rect x="-170" y="-96" width="340" height="10" fill="#ffe7a8"/>
+    ${Array.from({ length: 17 }, (_, i) => `<rect x="${-170 + i * 21}" y="-108" width="12" height="12" fill="#fff6dc"/>`).join("")}
+    ${tours.map((x) => { const h = x === 0 ? 190 : Math.abs(x) > 100 ? 130 : 155, lg = x === 0 ? 64 : 50;
+      return `<rect x="${x - lg / 2}" y="${-h}" width="${lg}" height="${h}" fill="#fffaea"/><rect x="${x + lg / 2 - 16}" y="${-h}" width="16" height="${h}" fill="#f6e2b0" opacity=".75"/>
+        ${Array.from({ length: 4 }, (_, k) => `<rect x="${x - lg / 2 + k * (lg / 4) + 2}" y="${-h - 10}" width="${lg / 4 - 6}" height="10" fill="#fffaea"/>`).join("")}
+        <path d="M${x - lg * 0.3} ${-h - 10}q${lg * 0.3} ${-lg * 0.55} ${lg * 0.6} 0z" fill="#f6c24a"/><path d="M${x} ${-h - 10 - lg * 0.27}v-14" stroke="#f6c24a" stroke-width="3"/>
+        <rect x="${x - 7}" y="${-h + 30}" width="14" height="24" rx="7" fill="#f2b93a" opacity=".85"/><rect x="${x - 7}" y="${-h + 76}" width="14" height="24" rx="7" fill="#f2b93a" opacity=".6"/>`; }).join("")}
+    ${[-110, 0, 110].map((x) => `<path d="M${x - 20} 0v-44q20 -22 40 0v44z" fill="#fff3c4"/><path d="M${x - 14} 0v-40q14 -16 28 0v40z" fill="#ffe08a" opacity="${0.6 + 0.4 * eclat}"/><circle cx="${x}" cy="-50" r="5" fill="#ffffff"/>`).join("")}
+  </g>`;
+}
 SCENES.route = (ctx) => {
   const t = ctx.t, l = t - ctx.ligneDebut(3);
-  const cite = entre(l, 1.9, 2.0);
-  const panneau = (x, y, s, nom, a, sens) => a <= 0 ? "" : `<g opacity="${a.toFixed(3)}" transform="translate(${x} ${y + (1 - a) * 30}) scale(${s})">
-    <rect x="-6" y="-170" width="12" height="170" fill="#7a5535"/>
-    <path d="M${sens < 0 ? -150 : -20} -170h170l${sens < 0 ? -20 : 20} 30l${sens < 0 ? 20 : -20} 30h-170z" transform="${sens < 0 ? "translate(0 0)" : ""}" fill="#fffaf0" stroke="#c9a46a" stroke-width="4"/>
-    <text x="${sens < 0 ? -65 : 65}" y="-124" text-anchor="middle" ${SERIF} font-size="34" fill="${VERT_F}">${nom}</text></g>`;
-  const tours = [[-90, 70], [-50, 120], [-12, 170], [26, 130], [64, 150], [100, 80]];
-  return `${ciel("ro", [[0, "#3a4a7a"], [0.35, "#e8a07a"], [0.65, "#f8d8a0"], [1, "#fff0c8"]])}
-    ${halo("ro-h", 360, 470, 380, "#fff6d8", 0.5 + 0.4 * cite)}${rayons(360, 470, t, "#fff3c4", 16, 0.08 + 0.14 * cite)}
-    <g transform="translate(360 500) scale(${0.9 + 0.1 * cite})" opacity="${0.55 + 0.45 * cite}">
-      ${tours.map(([x, h]) => `<rect x="${x - 18}" y="${-h}" width="36" height="${h}" fill="#fff4d0"/><path d="M${x - 22} ${-h}l22 -26l22 26z" fill="#ffe08a"/><rect x="${x - 6}" y="${-h + 20}" width="12" height="18" rx="6" fill="#f6c75a"/>`).join("")}
-      <rect x="-130" y="-46" width="260" height="46" fill="#fff8e0"/><path d="M-26 0v-34q26 -22 52 0v34z" fill="#ffe8a0"/>
-    </g>
-    ${collines(560, 26, "#c49a7a", 3)}
-    ${collines(640, 30, "#a87a62", 7)}
-    <path d="M340 520Q300 640 360 760T260 1080H620Q480 900 520 760T380 520z" fill="#e8d0a0"/>
-    <path d="M360 524Q320 640 380 760T300 1080" stroke="#fff4d8" stroke-width="5" fill="none" stroke-dasharray="18 22" opacity=".7"/>
-    ${olivier(-60, 900, 1.0, t)}${olivier(780, 880, 1.1, t)}${cypres(120, 760, 150, "#5a6a4a", "#6a7a5a", t, 2)}${cypres(640, 740, 140, "#5a6a4a", "#6a7a5a", t, 4)}
-    ${panneau(420, 640, 0.55, "Jude", entre(l, 1.2, 0.4), 1)}
-    ${panneau(300, 720, 0.7, "Jean", entre(l, 0.6, 0.4), -1)}
-    ${panneau(470, 830, 0.85, "Pierre", entre(l, 0.0, 0.4), 1)}
-    ${panneau(330, 990, 0.95, "Apocalypse", entre(l, 1.9, 0.4), -1)}
-    ${herbes(1070, 30, t, "#7a8a4a", "#f6e2a0", 3)}`;
+  const eclat = entre(l, 3.7, 1.2);
+  const N = 40, gauche = [], droite = [];
+  for (let i = 0; i <= N; i++) { const u = i / N, [x, y] = routePoint(u), w = routeLarg(u) / 2; gauche.push(`${(x - w).toFixed(1)} ${y.toFixed(1)}`); droite.unshift(`${(x + w).toFixed(1)} ${y.toFixed(1)}`); }
+  const milieu = Array.from({ length: N + 1 }, (_, i) => routePoint(i / N).map((v) => v.toFixed(1)).join(" ")).join(" L");
+  const panneaux = [
+    ["Pierre", "JOURS 39-40", 0.12, 1, 0.15, {}],
+    ["Jean", "JOURS 40-41", 0.34, -1, 0.85, {}],
+    ["Jude", "JOUR 42", 0.54, 1, 1.4, {}],
+    ["Apocalypse", "JOURS 42-45", 0.72, -1, 2.1, { or: true, fs: 40 }],
+  ];
+  const fleurs = Array.from({ length: 30 }, (_, i) => { const u = hasard(i + 70) * 0.7, [x, y] = routePoint(u), w = routeLarg(u) / 2, cote = i % 2 ? 1 : -1;
+    const fx = x + cote * (w + 14 + hasard(i + 90) * 50), sc = mix(1, 0.4, u);
+    return `<circle cx="${fx.toFixed(1)}" cy="${y.toFixed(1)}" r="${(4 * sc).toFixed(1)}" fill="${["#fff3c4", "#f6a0a0", "#ffffff", "#f2c94a"][i % 4]}"/>`; }).join("");
+  return `${ciel("ro", [[0, "#34406e"], [0.3, "#c98a7a"], [0.55, "#f2c290"], [0.75, "#fde3b0"], [1, "#fff2cc"]])}
+    ${etoiles(t, 30, 200, 0.5)}
+    ${rayons(362, 440, t * 0.4, "#fff3c4", 18, 0.07 + 0.12 * eclat, 1400)}
+    ${nuages(t, [[90, 330, 0.55, 3, 0.55], [640, 290, 0.6, 6, 0.5]], "#fff2dc", "#f2d2b0")}
+    <g transform="translate(362 532) scale(${(0.86 + 0.06 * eclat).toFixed(3)})">${cite(t, eclat)}</g>
+    ${collines(540, 18, "#c9a07e", 3)}
+    ${collines(600, 26, "#b48a68", 7)}
+    ${collines(700, 30, "#9a7a52", 11)}
+    <rect x="-160" y="760" width="1040" height="320" fill="#8e7a48"/>
+    ${collines(770, 20, "#86743f", 13)}
+    ${cypres(70, 650, 110, "#4a5a3a", "#5e6e48", t, 2)}${cypres(600, 650, 120, "#4a5a3a", "#5e6e48", t, 4)}
+    ${olivier(-30, 880, 0.9, t)}${olivier(760, 900, 1.0, t)}
+    <path d="M${gauche.join(" L")} L${droite.join(" L")}z" fill="#e6cc96"/>
+    <path d="M${gauche.join(" L")}" stroke="#c4a26a" stroke-width="5" fill="none"/>
+    <path d="M${droite.join(" L")}" stroke="#c4a26a" stroke-width="5" fill="none"/>
+    <path d="M${milieu}" stroke="#fff4d8" stroke-width="4" fill="none" stroke-dasharray="16 22" opacity=".55"/>
+    ${fleurs}
+    ${panneaux.map(([nom, jours, u, cote, d, o]) => { const [x, y] = routePoint(u), w = routeLarg(u) / 2, s = mix(1.0, 0.68, u / 0.72);
+      const fs = o.fs || 36, demi = (Math.max(nom.length * fs * 0.5, jours.length * 17 * 0.64) + 44 + 26) / 2 * s;
+      const px = clamp(x + cote * (w + demi * 0.55 + 18), 44 + demi, 676 - demi);
+      return plaque(nom, jours, entre(l, d, 0.45), { ...o, x: px, y, s, sens: -cote }); }).join("")}
+    ${herbes(1075, 34, t, "#6a7a3e", "#f6e2a0", 3)}`;
 };
 HUD.route = (ctx) => {
   const l = ctx.t - ctx.ligneDebut(3);
-  return `${vignette("ro", 0.4)}${etiquette(360, 290, "La Jérusalem nouvelle", entre(l, 2.2, 0.5), { couleur: "#5a3a00", fond: OR_C })}`;
+  return `${vignette("ro", 0.35)}${etiquette(360, 222, "La Jérusalem nouvelle", entre(l, 3.8, 0.5), { couleur: "#5a3a00", fond: OR_C })}`;
 };
 
 // ---------------------------------------------------------------- 4. Pris du retard ? On rattrape
 SCENES.retard = (ctx) => {
   const t = ctx.t, l = t - ctx.ligneDebut(4);
   const salue = entre(l, 0.5, 0.4), debout = entre(l, 0.9, 0.35), court = entre(l, 1.4, 0.3);
-  const avance = court > 0 ? (l - 1.4) * 120 : 0;
+  const avance = court > 0 ? Math.min(200, (l - 1.4) * 120) : 0, arrivee = avance >= 200;
   const groupe = [["frere", 0], ["soeur2", 1], ["vieillard", 2], ["enfant", 3], ["voisine", 4]];
   return `${ciel("re", [[0, "#7fb0dc"], [0.6, "#d6e8ee"], [1, "#f4e4c0"]])}
     ${astre("re-s", 600, 170, 34, "#fff6d8", "#ffe3a0", 0.5)}
@@ -201,8 +273,8 @@ SCENES.retard = (ctx) => {
     ${herbes(1070, 30, t, "#6a8a4a", "#f2e8a0", 6)}
     ${groupe.map(([q, i]) => { const x = 470 + i * 70 + Math.sin(t * 0.7) * 4, y = 900 - i * 22;
       return place({ qui: q, brasAvant: salue > 0 && i < 3 ? 150 + Math.sin(t * 7 + i) * 15 : 16, brasArriere: 10, pas: salue > 0.5 ? undefined : t * 3 + i, bouche: salue > 0 ? "sourire" : "grave", yeux: yeuxDe(ctx, i + 2), tete: salue > 0 ? 0 : 0 }, x, y, 0.62 - i * 0.03, salue > 0.3 ? -1 : 1); }).join("")}
-    ${debout < 1 ? `<g opacity="${1 - debout}"><rect x="78" y="${986 - 96 * 0.95}" width="150" height="20" rx="8" fill="#8a7a6a"/>${place({ qui: "soeur", assis: true, brasAvant: 20, bouche: "triste", sourcils: "triste", yeux: yeuxDe(ctx, 1), regard: "bas", tete: 8 }, 130, 986, 0.95, 1)}</g>` : ""}
-    ${debout > 0 ? `<g opacity="${debout}"><rect x="78" y="${986 - 96 * 0.95}" width="150" height="20" rx="8" fill="#8a7a6a"/>${place({ qui: "soeur", brasAvant: court > 0 ? 40 + Math.sin(t * 9) * 45 : 30, brasArriere: court > 0 ? 40 - Math.sin(t * 9) * 45 : 10, pas: court > 0 ? t * 9 : undefined, bouche: "sourire", yeux: yeuxDe(ctx, 1), regard: undefined }, 150 + avance, 986 - avance * 0.25 - (court > 0 ? Math.abs(Math.sin(t * 9)) * 8 : 0), 0.95 - avance * 0.0006, 1)}</g>` : ""}`;
+    ${debout < 1 ? `<g opacity="${1 - debout}"><path d="M70 ${986 - 96 * 0.95 + 22}q-6 -30 30 -36q50 -8 96 2q36 8 30 34z" fill="#9a8a76"/><path d="M80 ${986 - 96 * 0.95 - 6}q50 -10 110 0" stroke="#b4a48e" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="148" cy="${986 - 96 * 0.95 + 24}" rx="86" ry="8" fill="#5a6a3a" opacity=".35"/>${place({ qui: "soeur", assis: true, brasAvant: 20, bouche: "triste", sourcils: "triste", yeux: yeuxDe(ctx, 1), regard: "bas", tete: 8 }, 130, 986, 0.95, 1)}</g>` : ""}
+    ${debout > 0 ? `<g opacity="${debout}"><path d="M70 ${986 - 96 * 0.95 + 22}q-6 -30 30 -36q50 -8 96 2q36 8 30 34z" fill="#9a8a76"/><path d="M80 ${986 - 96 * 0.95 - 6}q50 -10 110 0" stroke="#b4a48e" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="148" cy="${986 - 96 * 0.95 + 24}" rx="86" ry="8" fill="#5a6a3a" opacity=".35"/>${place({ qui: "soeur", brasAvant: arrivee ? 150 + Math.sin(t * 7) * 15 : court > 0 ? 40 + Math.sin(t * 9) * 45 : 30, brasArriere: arrivee ? 10 : court > 0 ? 40 - Math.sin(t * 9) * 45 : 10, pas: court > 0 && !arrivee ? t * 9 : undefined, bouche: "sourire", yeux: yeuxDe(ctx, 1), regard: undefined }, 150 + avance, 986 - avance * 0.25 - (court > 0 && !arrivee ? Math.abs(Math.sin(t * 9)) * 8 : 0), 0.95 - avance * 0.0006, 1)}</g>` : ""}`;
 };
 HUD.retard = (ctx) => {
   const l = ctx.t - ctx.ligneDebut(4);

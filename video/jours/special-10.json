@@ -34,13 +34,13 @@
    "ambiance": "espoir",
    "cam": [
     360,
-    620,
+    560,
     1.0
    ],
    "cam2": [
     360,
-    540,
-    1.12
+    510,
+    1.06
    ],
    "texte": "Pierre, Jean, Jude… et l'Apocalypse. Le plus beau est à la fin !"
   },
