@@ -1,0 +1,54 @@
+{
+ "jour": 35,
+ "titre": "Plus que 10 jours",
+ "reference": "Hébreux 12.1-2",
+ "passage": "Le Nouveau Testament en 45 jours",
+ "question": "",
+ "lignes": [
+  {
+   "scene": "montage",
+   "voix": "narr",
+   "pill": "35 jours ensemble",
+   "ambiance": "transition",
+   "texte": "Depuis le 8 novembre, jour après jour, nous avons lu la Parole ensemble. Nous avons vu la croix et le voile déchiré, suivi les apôtres de ville en ville… et reçu leurs lettres."
+  },
+  {
+   "scene": "piste",
+   "voix": "narr",
+   "fx": "frise",
+   "pill": "Jour 35",
+   "ambiance": "transition",
+   "texte": "Aujourd'hui, nous sommes au jour 35. Comme un coureur qui aperçoit la ligne d'arrivée… il ne reste plus que dix jours."
+  },
+  {
+   "scene": "route",
+   "voix": "narr",
+   "pill": "Encore au programme",
+   "ambiance": "espoir",
+   "cam": [
+    360,
+    620,
+    1.0
+   ],
+   "cam2": [
+    360,
+    540,
+    1.12
+   ],
+   "texte": "Les lettres de Pierre, de Jean, de Jude… et l'Apocalypse, jusqu'à la Jérusalem nouvelle. Le plus beau est à la fin !"
+  },
+  {
+   "scene": "retard",
+   "voix": "narr",
+   "pill": "Pris du retard ?",
+   "ambiance": "espoir",
+   "texte": "Vous avez pris du retard ? Ce n'est pas grave. Rattrapez les jours manqués : il n'est pas trop tard."
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Courons avec persévérance, les regards fixés sur Jésus. Rendez-vous le 22 décembre, tous ensemble !"
+  }
+ ]
+}
