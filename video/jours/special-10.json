@@ -8,9 +8,16 @@
   {
    "scene": "montage",
    "voix": "narr",
-   "pill": "35 jours ensemble",
+   "pill": "Les Évangiles",
    "ambiance": "transition",
-   "texte": "Depuis le 8 novembre, jour après jour, nous avons lu la Parole ensemble. Nous avons vu la croix et le voile déchiré, suivi les apôtres de ville en ville… et reçu leurs lettres."
+   "texte": "Le 8 novembre, nous avons ouvert Matthieu. Avec Marc, Luc et Jean, nous avons suivi Jésus… jusqu'à la croix, et au-delà."
+  },
+  {
+   "scene": "montage",
+   "voix": "narr",
+   "pill": "Actes et lettres",
+   "ambiance": "transition",
+   "texte": "Avec les Actes, l'Évangile est allé jusqu'à Rome. Puis les lettres : Romains, Corinthiens… jusqu'à Hébreux et Jacques."
   },
   {
    "scene": "piste",
@@ -18,7 +25,7 @@
    "fx": "frise",
    "pill": "Jour 35",
    "ambiance": "transition",
-   "texte": "Aujourd'hui, nous sommes au jour 35. Comme un coureur qui aperçoit la ligne d'arrivée… il ne reste plus que dix jours."
+   "texte": "Aujourd'hui, jour 35. Comme un coureur qui voit la ligne d'arrivée : plus que dix jours !"
   },
   {
    "scene": "route",
@@ -35,20 +42,20 @@
     540,
     1.12
    ],
-   "texte": "Les lettres de Pierre, de Jean, de Jude… et l'Apocalypse, jusqu'à la Jérusalem nouvelle. Le plus beau est à la fin !"
+   "texte": "Pierre, Jean, Jude… et l'Apocalypse. Le plus beau est à la fin !"
   },
   {
    "scene": "retard",
    "voix": "narr",
    "pill": "Pris du retard ?",
    "ambiance": "espoir",
-   "texte": "Vous avez pris du retard ? Ce n'est pas grave. Rattrapez les jours manqués : il n'est pas trop tard."
+   "texte": "En retard ? Il n'est pas trop tard pour rattraper !"
   },
   {
    "scene": "fin",
    "voix": "narr",
    "ambiance": "espoir",
-   "texte": "Courons avec persévérance, les regards fixés sur Jésus. Rendez-vous le 22 décembre, tous ensemble !"
+   "texte": "Courons, les regards fixés sur Jésus. Rendez-vous le 22 décembre !"
   }
  ]
 }
