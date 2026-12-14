@@ -1,0 +1,141 @@
+{
+ "jour": 41,
+ "titre": "Dieu est amour",
+ "reference": "1 Jean 4",
+ "passage": "1 Jean 2 – 5 · 2 Jean · 3 Jean",
+ "question": "Qui Dieu vous appelle-t-il à aimer cette semaine, comme il vous a aimé le premier ?",
+ "lignes": [
+  {
+   "scene": "ephese",
+   "voix": "narr",
+   "pill": "Éphèse, vers l'an 95",
+   "ambiance": "transition",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    420,
+    620,
+    1.25
+   ],
+   "texte": "Éphèse, à la fin du premier siècle. Ici vit le dernier des douze apôtres encore en vie : Jean. Il est très vieux."
+  },
+  {
+   "scene": "rue",
+   "voix": "jeune",
+   "tag": "Un disciple raconte",
+   "ambiance": "grave",
+   "texte": "Jean ne pouvait plus marcher. Chaque dimanche, nous le portions jusqu'à l'assemblée, sur une chaise."
+  },
+  {
+   "scene": "assemblee",
+   "voix": "jean",
+   "tag": "L'apôtre Jean",
+   "pill": "Selon une tradition rapportée par saint Jérôme",
+   "ambiance": "grave",
+   "texte": "Petits enfants, aimez-vous les uns les autres."
+  },
+  {
+   "scene": "assemblee",
+   "voix": "jeune",
+   "fx": "question",
+   "tag": "Un disciple raconte",
+   "ambiance": "grave",
+   "texte": "Toujours la même phrase. Chaque dimanche. Un jour, je lui ai demandé : « Maître, pourquoi répètes-tu toujours cela ? »"
+  },
+  {
+   "scene": "assemblee",
+   "voix": "jean",
+   "fx": "reponse",
+   "tag": "L'apôtre Jean",
+   "ambiance": "espoir",
+   "texte": "Parce que c'est le commandement du Seigneur. Et si on le fait, cela suffit."
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "ambiance": "transition",
+   "texte": "Ce commandement, Jean l'avait aussi écrit dans une lettre."
+  },
+  {
+   "scene": "lettre",
+   "voix": "jean",
+   "tag": "Jean, dans sa lettre",
+   "ref": "1 Jean 4.7-8",
+   "citation": "« Dieu est amour »",
+   "ambiance": "grave",
+   "texte": "Bien-aimés, aimons-nous les uns les autres ; car l'amour est de Dieu, et quiconque aime est né de Dieu et connaît Dieu. Celui qui n'aime pas n'a pas connu Dieu, car Dieu est amour."
+  },
+  {
+   "scene": "creche",
+   "voix": "jean",
+   "tag": "Jean, dans sa lettre",
+   "ref": "1 Jean 4.9",
+   "pill": "1. Il a envoyé son Fils",
+   "ambiance": "espoir",
+   "texte": "L'amour de Dieu a été manifesté envers nous en ce que Dieu a envoyé son Fils unique dans le monde, afin que nous vivions par lui."
+  },
+  {
+   "scene": "croix",
+   "voix": "jeune",
+   "tag": "Un disciple raconte",
+   "pill": "2. Il nous a aimés le premier",
+   "ambiance": "grave",
+   "texte": "Jean, lui, était là, au pied de la croix. Il avait vu jusqu'où va cet amour. Il écrivait : « Nous l'aimons, parce qu'il nous a aimés le premier. »"
+  },
+  {
+   "scene": "peur",
+   "voix": "narr",
+   "fx": "peur",
+   "pill": "3. L'amour bannit la crainte",
+   "ambiance": "espoir",
+   "texte": "Il se souvenait aussi des disciples enfermés par peur… jusqu'à ce que le Seigneur ressuscité se tienne au milieu d'eux. « L'amour parfait bannit la crainte. »"
+  },
+  {
+   "scene": "freres",
+   "voix": "jeune",
+   "fx": "freres",
+   "tag": "Un disciple raconte",
+   "pill": "4. Le frère qu'on voit",
+   "ambiance": "grave",
+   "texte": "Et dans notre assemblée, deux frères ne se parlaient plus. Jean leur a dit : « Celui qui n'aime pas son frère qu'il voit, comment peut-il aimer Dieu qu'il ne voit pas ? »"
+  },
+  {
+   "scene": "freres",
+   "voix": "jeune",
+   "fx": "reconcilie",
+   "tag": "Un disciple raconte",
+   "ambiance": "espoir",
+   "texte": "Ce jour-là, ils se sont relevés… et ils se sont embrassés."
+  },
+  {
+   "scene": "retenir",
+   "voix": "narr",
+   "carte": "Dieu nous a aimés le premier.\nIl a envoyé son Fils pour que nous vivions.\nAimons-nous les uns les autres.",
+   "ambiance": "espoir",
+   "texte": "Retenons-le : Dieu nous a aimés le premier. Il a envoyé son Fils pour que nous vivions. Alors, aimons-nous les uns les autres."
+  },
+  {
+   "scene": "soir",
+   "voix": "jeune",
+   "tag": "Un disciple raconte",
+   "ambiance": "espoir",
+   "texte": "Ce soir-là, nous l'avons ramené chez lui. J'ai compris plus tard : il n'avait pas besoin d'en dire plus. Tout était dans cette phrase."
+  },
+  {
+   "scene": "aujourdhui",
+   "voix": "narr",
+   "pill": "Pour nous aujourd'hui",
+   "ambiance": "espoir",
+   "texte": "Noël approche. Dieu nous a aimés le premier, en nous donnant son Fils. À qui pouvez-vous montrer cet amour cette semaine ? Pas en paroles… mais en actes."
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Et vous ? Qui Dieu vous appelle-t-il à aimer cette semaine, comme il vous a aimé le premier ?"
+  }
+ ]
+}

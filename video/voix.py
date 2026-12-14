@@ -12,6 +12,8 @@ VOIX = {
     "jesus": "fr-FR-HenriNeural",
     "femme": "fr-FR-VivienneMultilingualNeural",
     "deb": "fr-BE-GerardNeural",
+    "jeune": "fr-CH-FabriceNeural",
+    "jean": ("fr-FR-HenriNeural", "-14%", "-6Hz"),   # l'apôtre Jean, très âgé
 }
 DEBUT = 1.4          # logo seul au début
 PAUSE = 0.45         # entre deux répliques
@@ -50,7 +52,8 @@ def morceaux(texte, maxi=105, mini=38):
 
 async def dire(texte, voix, fichier):
     proxy = os.environ.get("HTTPS_PROXY")
-    await edge_tts.Communicate(texte, voix, proxy=proxy).save(fichier)
+    nom, debit, hauteur = (voix, "+0%", "+0Hz") if isinstance(voix, str) else voix
+    await edge_tts.Communicate(texte, nom, rate=debit, pitch=hauteur, proxy=proxy).save(fichier)
 
 
 async def main(src, dest):

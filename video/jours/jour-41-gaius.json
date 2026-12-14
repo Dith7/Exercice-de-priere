@@ -1,0 +1,137 @@
+{
+ "jour": 41,
+ "titre": "N'imite pas le mal, mais le bien",
+ "reference": "3 Jean",
+ "passage": "1 Jean 2 – 5 · 2 Jean · 3 Jean",
+ "question": "Qui pouvez-vous accueillir cette semaine, et où aimez-vous trop la première place ?",
+ "lignes": [
+  {
+   "scene": "route",
+   "voix": "narr",
+   "pill": "Asie, vers l'an 95",
+   "ambiance": "transition",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    380,
+    640,
+    1.2
+   ],
+   "texte": "Sur les routes d'Asie, des frères allaient de ville en ville pour annoncer Jésus-Christ. Ils partaient sans rien recevoir des païens."
+  },
+  {
+   "scene": "route",
+   "voix": "jeune",
+   "fx": "trois",
+   "tag": "Un missionnaire raconte",
+   "ambiance": "grave",
+   "texte": "Nous étions trois. Pas d'argent, pas d'auberge : nous comptions sur l'accueil des frères. Et nous avions une lettre de l'apôtre Jean."
+  },
+  {
+   "scene": "diotrephe",
+   "voix": "jeune",
+   "fx": "porte",
+   "tag": "Un missionnaire raconte",
+   "pill": "Chez Diotrèphe",
+   "ambiance": "grave",
+   "texte": "Dans la première ville, l'assemblée était dirigée par Diotrèphe. Il aimait être le premier. Il a lu la lettre… et il nous a fermé la porte."
+  },
+  {
+   "scene": "dehors",
+   "voix": "jeune",
+   "fx": "dehors",
+   "tag": "Un missionnaire raconte",
+   "ambiance": "grave",
+   "texte": "Une famille voulait nous recevoir. Mais Diotrèphe les a menacés de les chasser de l'Église. Cette nuit-là, nous avons dormi dehors."
+  },
+  {
+   "scene": "gaius",
+   "voix": "jeune",
+   "fx": "ouvre",
+   "tag": "Un missionnaire raconte",
+   "pill": "Chez Gaïus",
+   "ambiance": "espoir",
+   "texte": "Dans la ville suivante, il y avait Gaïus. Il ne nous connaissait pas. Il nous a ouvert sa maison comme à des frères."
+  },
+  {
+   "scene": "gaius",
+   "voix": "jeune",
+   "fx": "table",
+   "tag": "Un missionnaire raconte",
+   "ambiance": "espoir",
+   "texte": "L'eau pour nos pieds, le pain, un lit. Et au matin, des provisions pour la route."
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "ambiance": "transition",
+   "texte": "De retour à Éphèse, ils racontèrent tout à l'apôtre Jean. Il prit sa plume."
+  },
+  {
+   "scene": "lettre",
+   "voix": "jean",
+   "tag": "Jean, dans sa lettre",
+   "ref": "3 Jean 5-8",
+   "citation": "« Ouvriers avec eux pour la vérité »",
+   "ambiance": "grave",
+   "texte": "Bien-aimé, tu agis fidèlement dans ce que tu fais pour les frères, et même pour des frères étrangers… Tu feras bien de pourvoir à leur voyage d'une manière digne de Dieu. Nous devons donc accueillir de tels hommes, afin d'être ouvriers avec eux pour la vérité."
+  },
+  {
+   "scene": "lettre",
+   "voix": "jean",
+   "fx": "diotrephe",
+   "tag": "Jean, dans sa lettre",
+   "ref": "3 Jean 9-11",
+   "citation": "« N'imite pas le mal, mais le bien »",
+   "ambiance": "grave",
+   "texte": "Diotrèphe, qui aime à être le premier parmi eux, ne nous reçoit point… Il ne reçoit pas les frères, et ceux qui voudraient le faire, il les en empêche et les chasse de l'Église. Bien-aimé, n'imite pas le mal, mais le bien. Celui qui fait le bien est de Dieu."
+  },
+  {
+   "scene": "portes",
+   "voix": "narr",
+   "fx": "premier",
+   "pill": "1. Celui qui aime la première place",
+   "ambiance": "grave",
+   "texte": "Diotrèphe aimait la première place. Et pour la garder, il fermait les portes."
+  },
+  {
+   "scene": "portes",
+   "voix": "narr",
+   "fx": "freres",
+   "pill": "2. Celui qui aime les frères",
+   "ambiance": "espoir",
+   "texte": "Gaïus, lui, aimait les frères. Sa porte était ouverte, sa table aussi."
+  },
+  {
+   "scene": "carte",
+   "voix": "narr",
+   "fx": "carte",
+   "pill": "3. Ouvriers avec eux",
+   "ambiance": "espoir",
+   "texte": "Grâce à ses provisions, les missionnaires sont allés plus loin, de village en village. Gaïus n'y a jamais prêché… mais sa table y est arrivée avant eux."
+  },
+  {
+   "scene": "retenir",
+   "voix": "narr",
+   "carte": "Accueillir, c'est travailler avec Dieu.\nAimer la première place ferme les portes.\nN'imite pas le mal, mais le bien.",
+   "ambiance": "espoir",
+   "texte": "Retenons-le : accueillir, c'est travailler avec Dieu. Aimer la première place ferme les portes. N'imite pas le mal, mais le bien."
+  },
+  {
+   "scene": "aujourdhui",
+   "voix": "narr",
+   "pill": "Pour nous aujourd'hui",
+   "ambiance": "espoir",
+   "texte": "Noël approche. Autour de vous, il y a peut-être un nouveau venu à l'église, un étudiant loin de chez lui, un voisin seul. Une porte ouverte, un repas partagé… et vous devenez ouvrier avec Dieu."
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Et vous ? Qui pouvez-vous accueillir cette semaine, et où aimez-vous trop la première place ?"
+  }
+ ]
+}
