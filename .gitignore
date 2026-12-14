@@ -12,3 +12,4 @@ next-env.d.ts
 
 # Vidéos « Parole en Scène » (hors Git ; sur le serveur, VIDEO_DIR hors du dossier de l app)
 /videos/
+video/lib/_page.html
