@@ -1,0 +1,167 @@
+{
+ "jour": 39,
+ "titre": "L'or éprouvé par le feu",
+ "reference": "1 Pierre 1",
+ "passage": "Jacques 4 – 5 · 1 Pierre 1 – 3",
+ "question": "Quelle épreuve traversez-vous en ce moment, et que Dieu veut-il y purifier ?",
+ "lignes": [
+  {
+   "scene": "rue",
+   "voix": "narr",
+   "pill": "Asie Mineure, vers l'an 64",
+   "ambiance": "transition",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    470,
+    640,
+    1.35
+   ],
+   "texte": "Une ville d'Asie Mineure, avant l'aube. Toutes les maisons dorment… sauf un petit atelier, où le feu est déjà allumé."
+  },
+  {
+   "scene": "atelier",
+   "voix": "deb",
+   "tag": "Un orfèvre raconte",
+   "ambiance": "grave",
+   "texte": "Je travaille l'or depuis l'enfance. Et dans mon métier, on ne jette jamais l'or au feu par hasard."
+  },
+  {
+   "scene": "rejet",
+   "voix": "deb",
+   "tag": "Un orfèvre raconte",
+   "pill": "Mis à l'écart",
+   "ambiance": "grave",
+   "texte": "Depuis que je suis chrétien, mes clients ne viennent plus. On chuchote sur mon passage. On dit que je méprise les dieux de la ville."
+  },
+  {
+   "scene": "carte",
+   "voix": "narr",
+   "fx": "carte",
+   "pill": "Des chrétiens dispersés",
+   "ambiance": "transition",
+   "texte": "Il n'était pas le seul. Dans le Pont, la Galatie, la Cappadoce, l'Asie et la Bithynie, des chrétiens étaient moqués, rejetés, parfois maltraités."
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "ambiance": "transition",
+   "texte": "Un jour, Silvain arriva avec une lettre de l'apôtre Pierre."
+  },
+  {
+   "scene": "assemblee",
+   "voix": "paul",
+   "tag": "Pierre, dans sa lettre",
+   "ref": "1 Pierre 1.6-7",
+   "citation": "« Plus précieuse que l'or… éprouvé par le feu »",
+   "ambiance": "grave",
+   "texte": "C'est là ce qui fait votre joie, quoique maintenant vous soyez attristés pour un peu de temps par diverses épreuves, afin que l'épreuve de votre foi, plus précieuse que l'or périssable, qui cependant est éprouvé par le feu, ait pour résultat la louange, la gloire et l'honneur, lorsque Jésus-Christ apparaîtra."
+  },
+  {
+   "scene": "assemblee",
+   "voix": "deb",
+   "tag": "Un orfèvre raconte",
+   "ambiance": "espoir",
+   "texte": "Quand on a lu ces mots, j'ai souri. Le feu, l'or… ça, je connais. Le lendemain matin, j'ai rallumé mon four."
+  },
+  {
+   "scene": "creuset",
+   "voix": "deb",
+   "fx": "brut",
+   "tag": "Un orfèvre raconte",
+   "pill": "1. L'or brut",
+   "ambiance": "transition",
+   "texte": "Regardez cet or. Il est terne, mêlé de terre et d'autres métaux. Il a de la valeur… mais on ne la voit pas encore."
+  },
+  {
+   "scene": "creuset",
+   "voix": "deb",
+   "fx": "feu",
+   "tag": "Un orfèvre raconte",
+   "pill": "2. Dans le feu",
+   "ambiance": "grave",
+   "texte": "Je le mets dans le creuset, au cœur des braises. Le soufflet ronfle, la chaleur monte… et l'or fond. Mais le feu ne détruit pas l'or."
+  },
+  {
+   "scene": "creuset",
+   "voix": "deb",
+   "fx": "scories",
+   "tag": "Un orfèvre raconte",
+   "pill": "3. Les impuretés remontent",
+   "ambiance": "grave",
+   "texte": "Alors les impuretés remontent à la surface. Je les retire, encore et encore. Ce que le feu enlève, ce n'est pas l'or : c'est tout ce qui n'en est pas."
+  },
+  {
+   "scene": "creuset",
+   "voix": "deb",
+   "fx": "veille",
+   "tag": "Un orfèvre raconte",
+   "pill": "4. Il ne s'éloigne pas",
+   "ambiance": "grave",
+   "texte": "Et pendant tout ce temps, je ne quitte pas le creuset des yeux. Trop peu de feu, l'or reste impur. Trop longtemps, il s'abîme. Je sais exactement combien de temps il faut."
+  },
+  {
+   "scene": "creuset",
+   "voix": "narr",
+   "fx": "mesure",
+   "ambiance": "espoir",
+   "texte": "« Pour un peu de temps », écrit Pierre. Celui qui éprouve notre foi ne s'éloigne pas… et il connaît la mesure."
+  },
+  {
+   "scene": "reflet",
+   "voix": "deb",
+   "fx": "reflet",
+   "tag": "Un orfèvre raconte",
+   "pill": "Le reflet",
+   "ambiance": "espoir",
+   "texte": "Et comment je sais que c'est fini ? Je me penche sur le creuset… Quand je vois mon visage dans l'or, alors l'or est pur."
+  },
+  {
+   "scene": "reflet",
+   "voix": "narr",
+   "fx": "fils",
+   "ambiance": "espoir",
+   "texte": "Ainsi Dieu poursuit son œuvre en nous, jusqu'à voir en nous le visage de son Fils."
+  },
+  {
+   "scene": "retenir",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "carte": "C'est pour un peu de temps.\nLe feu purifie, il ne détruit pas.\nL'orfèvre ne quitte pas l'or des yeux.",
+   "texte": "Retenons-le : l'épreuve dure un peu de temps. Le feu purifie, il ne détruit pas. Et celui qui affine ne quitte jamais l'or des yeux."
+  },
+  {
+   "scene": "aube",
+   "voix": "paul",
+   "tag": "Pierre, dans sa lettre",
+   "ref": "1 Pierre 1.8",
+   "citation": "« Une joie ineffable et glorieuse »",
+   "ambiance": "espoir",
+   "texte": "Lui que vous aimez sans l'avoir vu, en qui vous croyez sans le voir encore, vous réjouissant d'une joie ineffable et glorieuse."
+  },
+  {
+   "scene": "aube",
+   "voix": "deb",
+   "fx": "ouvre",
+   "tag": "Un orfèvre raconte",
+   "ambiance": "espoir",
+   "texte": "L'or que je façonne finira par s'user. Mais la foi traverse le feu… et elle demeure. Ce matin-là, j'ai rouvert ma boutique avec le sourire."
+  },
+  {
+   "scene": "aujourdhui",
+   "voix": "narr",
+   "pill": "Pour nous aujourd'hui",
+   "ambiance": "espoir",
+   "texte": "Peut-être traversez-vous un feu en ce moment : une maladie, un deuil, une injustice. Ce feu ne vous détruira pas. Le Seigneur est là, tout près… et il sait combien de temps."
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Et vous ? Quelle épreuve traversez-vous en ce moment, et que Dieu veut-il y purifier ?"
+  }
+ ]
+}
