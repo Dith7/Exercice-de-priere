@@ -47,6 +47,10 @@ const CASTING = {
   marchand: { peau: PEAU.clair, robe: "#4a6a8a", robeOmbre: "#3a5670", manteau: "#c9a46a", turban: "#a3243a", cheveux: "#2e2018", barbe: true },
   simon: { peau: PEAU.brun, robe: "#9a7a4a", robeOmbre: "#80643a", ceinture: "#4a3220", cheveux: "#22160f", barbeCourte: true, crepus: true },
   bavarde: { peau: PEAU.clair, robe: "#c46a3a", robeOmbre: "#a5562c", voile: "#2f6f7a", voileOmbre: "#245863", ceinture: "#5a2a1e", femme: true, boucles: true },
+  pierre: { peau: PEAU.clair, robe: "#4a5f86", robeOmbre: "#3b4c6c", manteau: "#a87a44", cheveux: "#6a6058", barbe: true, crepus: true },
+  mere: { peau: PEAU.brun, robe: "#3f6a78", robeOmbre: "#325662", voile: "#d9c7a2", voileOmbre: "#bfab84", ceinture: "#8a3a2a", femme: true },
+  fils: { peau: PEAU.brun, robe: "#a8613a", robeOmbre: "#8a4e2e", ceinture: "#3a2a1e", cheveux: "#22160f", crepus: true },
+  berger: { peau: PEAU.fonce, robe: "#8a7550", robeOmbre: "#6e5c3e", manteau: "#5e4a36", turban: "#d9ccb0", ceinture: "#3a2a1e", cheveux: "#1f150e", barbe: true },
   orfevre: { peau: PEAU.fonce, robe: "#b9a27a", robeOmbre: "#9c8660", ceinture: "#4a3220", cheveux: "#1f150e", barbe: true, bandeau: "#a3243a", tablier: true },
   creancier: { peau: PEAU.clair, robe: "#8e2f2a", robeOmbre: "#73231f", manteau: "#d29b3c", turban: "#efe4cf", cheveux: "#3a2a1e", barbe: true },
 };

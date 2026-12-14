@@ -1,0 +1,152 @@
+{
+ "jour": 40,
+ "titre": "Déchargez-vous sur lui",
+ "reference": "1 Pierre 5",
+ "passage": "1 Pierre 4 – 5 · 2 Pierre 1 – 3 · 1 Jean 1",
+ "question": "Quel souci devez-vous déposer aujourd'hui devant Dieu, et de qui devez-vous vous rapprocher ?",
+ "lignes": [
+  {
+   "scene": "collines",
+   "voix": "narr",
+   "pill": "Asie Mineure, vers l'an 64",
+   "ambiance": "transition",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    400,
+    640,
+    1.3
+   ],
+   "texte": "Sur les collines d'Asie Mineure, la nuit est tombée. Les brebis sont dans l'enclos… et un berger veille près du feu."
+  },
+  {
+   "scene": "enclos",
+   "voix": "deb",
+   "tag": "Un berger raconte",
+   "ambiance": "grave",
+   "texte": "Je garde des brebis depuis l'enfance. La nuit, je ne dors que d'un œil."
+  },
+  {
+   "scene": "enclos",
+   "voix": "deb",
+   "fx": "rugit",
+   "tag": "Un berger raconte",
+   "pill": "Dans la nuit",
+   "ambiance": "grave",
+   "texte": "Écoutez… Vous entendez ? Je connais ce bruit. Le lion rôde."
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "ambiance": "transition",
+   "texte": "Ce berger était chrétien. Le soir même, à l'assemblée, on avait lu une lettre de l'apôtre Pierre."
+  },
+  {
+   "scene": "assemblee",
+   "voix": "paul",
+   "tag": "Pierre, dans sa lettre",
+   "ref": "1 Pierre 5.6-9",
+   "citation": "« Lui-même prend soin de vous »",
+   "ambiance": "grave",
+   "texte": "Humiliez-vous donc sous la puissante main de Dieu, afin qu'il vous élève au temps convenable ; et déchargez-vous sur lui de tous vos soucis, car lui-même prend soin de vous. Soyez sobres, veillez. Votre adversaire, le diable, rôde comme un lion rugissant, cherchant qui il dévorera. Résistez-lui avec une foi ferme."
+  },
+  {
+   "scene": "assemblee",
+   "voix": "narr",
+   "fx": "pais",
+   "ambiance": "espoir",
+   "texte": "Pierre savait de quoi il parlait. Un jour, au bord du lac, Jésus lui avait dit : « Pais mes brebis. »"
+  },
+  {
+   "scene": "assemblee",
+   "voix": "deb",
+   "fx": "berger",
+   "tag": "Un berger raconte",
+   "ambiance": "espoir",
+   "texte": "Ces mots, je les ai compris cette nuit-là… au milieu de mes brebis."
+  },
+  {
+   "scene": "lecon",
+   "voix": "deb",
+   "fx": "dorment",
+   "tag": "Un berger raconte",
+   "pill": "1. Les brebis dorment",
+   "ambiance": "grave",
+   "texte": "Mes brebis ne peuvent rien contre le lion. Pourtant, elles dorment… parce que moi, je veille. Celle qui s'inquiète, je la garde tout près de moi."
+  },
+  {
+   "scene": "lecon",
+   "voix": "deb",
+   "fx": "peur",
+   "tag": "Un berger raconte",
+   "pill": "2. Le lion rugit pour faire peur",
+   "ambiance": "grave",
+   "texte": "Mais le lion rugit pour faire peur. Une brebis s'affole, elle s'enfuit… et sort de l'enclos."
+  },
+  {
+   "scene": "lecon",
+   "voix": "deb",
+   "fx": "isolee",
+   "tag": "Un berger raconte",
+   "pill": "3. Il cherche la brebis isolée",
+   "ambiance": "grave",
+   "texte": "C'est elle qu'il attendait. Le lion n'attaque pas le troupeau : il cherche celle qui est seule."
+  },
+  {
+   "scene": "lecon",
+   "voix": "deb",
+   "fx": "ensemble",
+   "tag": "Un berger raconte",
+   "pill": "4. Ensemble, près du berger",
+   "ambiance": "espoir",
+   "texte": "Alors je cours, je la ramène. Le troupeau se serre autour de moi… et le lion recule dans la nuit."
+  },
+  {
+   "scene": "lecon",
+   "voix": "narr",
+   "fx": "ferme",
+   "ambiance": "espoir",
+   "texte": "« Résistez-lui avec une foi ferme », écrit Pierre, « sachant que les mêmes souffrances sont imposées à vos frères dans le monde. » Vous n'êtes pas seuls."
+  },
+  {
+   "scene": "retenir",
+   "voix": "narr",
+   "carte": "Donnez vos soucis à Dieu : il prend soin de vous.\nVeillez : l'ennemi cherche les isolés.\nRestez près du Berger et du troupeau.",
+   "ambiance": "espoir",
+   "texte": "Retenons-le : donnez vos soucis à Dieu, il prend soin de vous. Veillez, car l'ennemi cherche ceux qui sont seuls. Et restez près du Berger… et du troupeau."
+  },
+  {
+   "scene": "aube",
+   "voix": "paul",
+   "tag": "Pierre, dans sa lettre",
+   "ref": "1 Pierre 5.10",
+   "citation": "« Il vous rendra inébranlables »",
+   "ambiance": "espoir",
+   "texte": "Le Dieu de toute grâce, qui vous a appelés en Jésus-Christ à sa gloire éternelle, après que vous aurez souffert un peu de temps, vous perfectionnera lui-même, vous affermira, vous fortifiera, vous rendra inébranlables."
+  },
+  {
+   "scene": "aube",
+   "voix": "deb",
+   "fx": "compte",
+   "tag": "Un berger raconte",
+   "ambiance": "espoir",
+   "texte": "Au matin, j'ai ouvert l'enclos et j'ai compté mes brebis, une à une. Pas une ne manquait."
+  },
+  {
+   "scene": "aujourdhui",
+   "voix": "narr",
+   "pill": "Pour nous aujourd'hui",
+   "ambiance": "espoir",
+   "texte": "Peut-être portez-vous ce soir des soucis trop lourds : l'argent, la santé, l'avenir. Déposez-les devant Dieu : il prend soin de vous. Et ne restez pas seul : rejoignez vos frères."
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Et vous ? Quel souci devez-vous déposer aujourd'hui devant Dieu, et de qui devez-vous vous rapprocher ?"
+  }
+ ]
+}

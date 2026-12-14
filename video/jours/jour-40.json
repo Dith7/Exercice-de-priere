@@ -1,0 +1,163 @@
+{
+ "jour": 40,
+ "titre": "Il use de patience",
+ "reference": "2 Pierre 3",
+ "passage": "1 Pierre 4 – 5 · 2 Pierre 1 – 3 · 1 Jean 1",
+ "question": "Pour qui gardez-vous la lampe allumée, et quel retour Dieu attend-il de vous ?",
+ "lignes": [
+  {
+   "scene": "nuit",
+   "voix": "narr",
+   "pill": "Asie Mineure, vers l'an 65",
+   "ambiance": "transition",
+   "cam": [
+    360,
+    560,
+    1.0
+   ],
+   "cam2": [
+    430,
+    600,
+    1.3
+   ],
+   "texte": "Un village d'Asie Mineure, la nuit. Toutes les fenêtres sont noires… sauf une, où brille une petite lampe."
+  },
+  {
+   "scene": "fenetre",
+   "voix": "femme",
+   "tag": "Une mère raconte",
+   "ambiance": "grave",
+   "texte": "Cette lampe, je l'allume chaque soir. Depuis deux ans. Depuis le matin où mon fils est parti."
+  },
+  {
+   "scene": "depart",
+   "voix": "femme",
+   "tag": "Une mère raconte",
+   "pill": "Le départ",
+   "ambiance": "grave",
+   "texte": "Il voulait vivre loin de nous… loin de Dieu. Il a pris la route sans se retourner. Je l'ai regardé jusqu'à ce qu'il disparaisse."
+  },
+  {
+   "scene": "moqueries",
+   "voix": "femme",
+   "tag": "Une mère raconte",
+   "ambiance": "grave",
+   "texte": "Les voisins riaient : « Encore ta lampe ? Il ne reviendra jamais ! » Mais chaque soir, je l'allumais."
+  },
+  {
+   "scene": "place",
+   "voix": "narr",
+   "pill": "Des moqueurs",
+   "ambiance": "transition",
+   "texte": "Les chrétiens aussi entendaient des moqueries : « Jésus a promis de revenir… Où est la promesse de son avènement ? Tout continue comme avant ! »"
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "ambiance": "transition",
+   "texte": "Alors l'apôtre Pierre écrivit une seconde lettre."
+  },
+  {
+   "scene": "assemblee",
+   "voix": "paul",
+   "tag": "Pierre, dans sa lettre",
+   "ref": "2 Pierre 3.8-9",
+   "citation": "« Il use de patience envers vous »",
+   "ambiance": "grave",
+   "texte": "Mais il est une chose, bien-aimés, que vous ne devez pas ignorer, c'est que, devant le Seigneur, un jour est comme mille ans, et mille ans sont comme un jour. Le Seigneur ne tarde pas dans l'accomplissement de la promesse, comme quelques-uns le croient ; mais il use de patience envers vous, ne voulant pas qu'aucun périsse, mais voulant que tous arrivent à la repentance."
+  },
+  {
+   "scene": "assemblee",
+   "voix": "femme",
+   "tag": "Une mère raconte",
+   "ambiance": "espoir",
+   "texte": "Ne voulant pas qu'aucun périsse… Quand j'ai entendu ces mots, j'ai pensé à mon fils. C'est exactement ce que je ressens."
+  },
+  {
+   "scene": "attente",
+   "voix": "femme",
+   "fx": "oubli",
+   "tag": "Une mère raconte",
+   "pill": "1. Il n'oublie pas",
+   "ambiance": "grave",
+   "texte": "Je n'ai jamais oublié mon fils. Pas un soir sans que la lampe brille."
+  },
+  {
+   "scene": "attente",
+   "voix": "femme",
+   "fx": "temps",
+   "tag": "Une mère raconte",
+   "pill": "2. Il laisse du temps",
+   "ambiance": "grave",
+   "texte": "Je ne suis pas allée le chercher de force. J'attendais qu'il ait le temps de revenir… de lui-même."
+  },
+  {
+   "scene": "attente",
+   "voix": "femme",
+   "fx": "chance",
+   "tag": "Une mère raconte",
+   "pill": "3. Chaque soir, une chance",
+   "ambiance": "espoir",
+   "texte": "Et chaque soir de plus, c'était une chance de plus pour lui."
+  },
+  {
+   "scene": "attente",
+   "voix": "narr",
+   "fx": "sens",
+   "ambiance": "espoir",
+   "texte": "Dieu ne tarde pas. S'il attend, c'est parce qu'il veut que tous reviennent. Sa patience, c'est notre chance."
+  },
+  {
+   "scene": "retour",
+   "voix": "narr",
+   "fx": "retour",
+   "ambiance": "espoir",
+   "texte": "Et puis, un soir, sur la route, une silhouette s'est arrêtée… devant la lumière."
+  },
+  {
+   "scene": "retour",
+   "voix": "femme",
+   "fx": "porte",
+   "tag": "Une mère raconte",
+   "ambiance": "espoir",
+   "texte": "Il a frappé à la porte. Il m'a dit : « J'ai vu la lampe… et j'ai su que je pouvais rentrer. »"
+  },
+  {
+   "scene": "retenir",
+   "voix": "narr",
+   "carte": "Dieu ne tarde pas : il est patient.\nIl veut que tous reviennent.\nSa patience, c'est notre chance.",
+   "ambiance": "espoir",
+   "texte": "Retenons-le : le Seigneur ne tarde pas, il use de patience. Il veut que tous reviennent. Et sa patience, c'est notre chance."
+  },
+  {
+   "scene": "aube",
+   "voix": "paul",
+   "tag": "Pierre, dans sa lettre",
+   "ref": "2 Pierre 3.13, 15",
+   "citation": "« La patience de notre Seigneur est votre salut »",
+   "ambiance": "espoir",
+   "texte": "Mais nous attendons, selon sa promesse, de nouveaux cieux et une nouvelle terre, où la justice habitera. Croyez que la patience de notre Seigneur est votre salut."
+  },
+  {
+   "scene": "aube",
+   "voix": "femme",
+   "fx": "ensemble",
+   "tag": "Une mère raconte",
+   "ambiance": "espoir",
+   "texte": "Maintenant, mon fils et moi, nous attendons ensemble. Nous attendons celui qui a promis de revenir… et la lampe reste allumée."
+  },
+  {
+   "scene": "aujourdhui",
+   "voix": "narr",
+   "pill": "Pour nous aujourd'hui",
+   "ambiance": "espoir",
+   "texte": "Peut-être attendez-vous le retour d'un proche, loin de Dieu. Ou peut-être est-ce vous, sur la route. La patience de Dieu, c'est aujourd'hui. La lampe est encore allumée."
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Et vous ? Pour qui gardez-vous la lampe allumée, et quel retour Dieu attend-il de vous ?"
+  }
+ ]
+}
