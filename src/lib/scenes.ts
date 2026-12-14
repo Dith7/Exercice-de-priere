@@ -251,6 +251,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "What word can you speak today to build up rather than to hurt?",
     },
   },
+  39: {
+    titre: { fr: "L'or éprouvé par le feu", en: "Gold tested by fire" },
+    reference: "1 Pierre 1",
+    duree: "3 min 08",
+    question: {
+      fr: "Quelle épreuve traversez-vous en ce moment, et que Dieu veut-il y purifier ?",
+      en: "What trial are you going through right now, and what does God want to purify in it?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;
