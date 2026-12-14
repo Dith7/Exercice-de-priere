@@ -260,6 +260,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "What trial are you going through right now, and what does God want to purify in it?",
     },
   },
+  40: {
+    titre: { fr: "Il use de patience", en: "He is patient" },
+    reference: "2 Pierre 3",
+    duree: "2 min 54",
+    question: {
+      fr: "Pour qui gardez-vous la lampe allumée, et quel retour Dieu attend-il de vous ?",
+      en: "For whom are you keeping the lamp lit, and what return is God waiting for from you?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;
