@@ -1,0 +1,122 @@
+{
+ "jour": 43,
+ "titre": "Les prières des saints",
+ "reference": "Apocalypse 8",
+ "passage": "Apocalypse 6 – 10",
+ "question": "Pour qui priez-vous depuis longtemps, et comment pouvez-vous continuer à prier avec confiance ?",
+ "lignes": [
+  {
+   "scene": "smyrne",
+   "voix": "narr",
+   "pill": "Smyrne, vers l'an 96",
+   "ambiance": "transition",
+   "texte": "À Smyrne, les chrétiens sont pauvres et calomniés. Mais ils prient."
+  },
+  {
+   "scene": "chambre",
+   "voix": "femme",
+   "fx": "priere",
+   "tag": "Une mère raconte",
+   "ambiance": "grave",
+   "texte": "Chaque soir, j'allumais ma lampe et je priais pour mon fils. Il avait quitté la foi… et la maison."
+  },
+  {
+   "scene": "chambre",
+   "voix": "femme",
+   "fx": "plafond",
+   "tag": "Une mère raconte",
+   "ambiance": "grave",
+   "texte": "Dix ans. Pas de réponse. Je me disais : mes prières montent jusqu'au plafond… et puis elles retombent."
+  },
+  {
+   "scene": "assemblee",
+   "voix": "narr",
+   "ambiance": "transition",
+   "texte": "Un dimanche, on lut à l'assemblée la vision que l'apôtre Jean avait reçue à Patmos."
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "ambiance": "transition",
+   "texte": "Il avait vu le ciel ouvert."
+  },
+  {
+   "scene": "ciel",
+   "voix": "jean",
+   "fx": "coupes",
+   "tag": "Jean, dans sa vision",
+   "ref": "Apocalypse 5.8",
+   "citation": "« Les prières des saints »",
+   "ambiance": "espoir",
+   "texte": "Les vingt-quatre vieillards se prosternèrent devant l'Agneau, tenant chacun une harpe et des coupes d'or remplies de parfums, qui sont les prières des saints."
+  },
+  {
+   "scene": "ciel",
+   "voix": "jean",
+   "fx": "silence",
+   "tag": "Jean, dans sa vision",
+   "ref": "Apocalypse 8.1-4",
+   "citation": "« La fumée des parfums monta »",
+   "ambiance": "espoir",
+   "texte": "Il y eut dans le ciel un silence d'environ une demi-heure… Et la fumée des parfums monta, avec les prières des saints, de la main de l'ange devant Dieu."
+  },
+  {
+   "scene": "assemblee",
+   "voix": "femme",
+   "fx": "larmes",
+   "tag": "Une mère raconte",
+   "ambiance": "espoir",
+   "texte": "J'ai pleuré. Mes prières n'étaient pas retombées. Dieu les gardait, comme un parfum précieux, dans des coupes d'or."
+  },
+  {
+   "scene": "garde",
+   "voix": "narr",
+   "pill": "1. Dieu garde nos prières",
+   "ambiance": "espoir",
+   "texte": "Aucune prière ne se perd. Pas une larme, pas un soupir. Chacune est recueillie devant Dieu."
+  },
+  {
+   "scene": "ecoute",
+   "voix": "narr",
+   "pill": "2. Le ciel fait silence pour écouter",
+   "ambiance": "espoir",
+   "texte": "Les anges, les trompettes, les chants… tout le ciel se tait, pendant que montent les prières des saints."
+  },
+  {
+   "scene": "feu",
+   "voix": "narr",
+   "pill": "3. Dieu répond",
+   "ref": "Apocalypse 8.5",
+   "ambiance": "espoir",
+   "texte": "Puis l'ange remplit l'encensoir du feu de l'autel, et le jeta sur la terre. La prière reçue au ciel devient l'action de Dieu sur la terre."
+  },
+  {
+   "scene": "porte",
+   "voix": "femme",
+   "fx": "porte",
+   "tag": "Une mère raconte",
+   "ambiance": "espoir",
+   "texte": "Je n'ai pas cessé de prier. Et un soir d'hiver, on a frappé à ma porte."
+  },
+  {
+   "scene": "retenir",
+   "voix": "narr",
+   "carte": "Aucune prière n'est perdue.\nDieu la garde, l'écoute,\net répond en son temps.",
+   "ambiance": "espoir",
+   "texte": "Retenons-le : aucune prière n'est perdue. Dieu la garde, l'écoute, et répond, pas toujours comme nous l'imaginons, mais toujours en son temps."
+  },
+  {
+   "scene": "aujourdhui",
+   "voix": "narr",
+   "pill": "Pour nous aujourd'hui",
+   "ambiance": "espoir",
+   "texte": "Pour qui priez-vous depuis longtemps ? Un enfant, un conjoint, un ami, une guérison… À Noël, l'absence se sent davantage. Ne vous lassez pas : votre prière monte devant Dieu."
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Et vous ? Pour qui priez-vous depuis longtemps, et comment pouvez-vous continuer à prier avec confiance ?"
+  }
+ ]
+}
