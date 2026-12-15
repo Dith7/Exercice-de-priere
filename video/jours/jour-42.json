@@ -1,0 +1,118 @@
+{
+ "jour": 42,
+ "titre": "Ton premier amour",
+ "reference": "Apocalypse 2",
+ "passage": "Jude · Apocalypse 1 – 5",
+ "question": "Qu'est-ce qui nourrissait votre premier amour pour Jésus, et quelle première œuvre pouvez-vous reprendre cette semaine ?",
+ "lignes": [
+  {
+   "scene": "ephese",
+   "voix": "narr",
+   "pill": "Éphèse, vers l'an 96",
+   "ambiance": "transition",
+   "texte": "Quelques années plus tard. L'apôtre Jean est exilé sur l'île de Patmos. À Éphèse, l'Église tient bon : on travaille, on sert, on démasque les faux apôtres."
+  },
+  {
+   "scene": "affaires",
+   "voix": "jeune",
+   "fx": "affaires",
+   "tag": "Un disciple raconte",
+   "ambiance": "grave",
+   "texte": "Autrefois, je portais la chaise de Jean. Maintenant, j'étais responsable. Les réunions, les pauvres, la saine doctrine… nous ne nous arrêtions jamais."
+  },
+  {
+   "scene": "veuve",
+   "voix": "jeune",
+   "fx": "veuve",
+   "tag": "Un disciple raconte",
+   "ambiance": "grave",
+   "texte": "Mais on ne riait plus ensemble. Un soir, j'ai renvoyé une veuve arrivée en retard. Le vieux « aimez-vous » était devenu une phrase qu'on récite."
+  },
+  {
+   "scene": "port",
+   "voix": "narr",
+   "fx": "port",
+   "ambiance": "transition",
+   "texte": "Un jour arriva de Patmos une lettre pour sept Églises. La première était pour Éphèse."
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "ambiance": "transition",
+   "texte": "On la lut devant toute l'assemblée."
+  },
+  {
+   "scene": "lecture",
+   "voix": "jesus",
+   "fx": "oeuvres",
+   "tag": "Jésus, dans la lettre",
+   "ref": "Apocalypse 2.2-3",
+   "citation": "« Je connais tes œuvres »",
+   "ambiance": "grave",
+   "texte": "Je connais tes œuvres, ton travail, et ta persévérance. Tu as souffert à cause de mon nom, et tu ne t'es point lassé."
+  },
+  {
+   "scene": "lecture",
+   "voix": "jesus",
+   "fx": "mais",
+   "tag": "Jésus, dans la lettre",
+   "ref": "Apocalypse 2.4-5",
+   "citation": "« Ton premier amour »",
+   "ambiance": "grave",
+   "texte": "Mais ce que j'ai contre toi, c'est que tu as abandonné ton premier amour. Souviens-toi donc d'où tu es tombé, repens-toi, et pratique tes premières œuvres."
+  },
+  {
+   "scene": "lecture",
+   "voix": "jeune",
+   "fx": "silence",
+   "tag": "Un disciple raconte",
+   "ambiance": "grave",
+   "texte": "Personne n'a parlé. Il ne nous reprochait pas de mal travailler. Il nous reprochait de ne plus aimer."
+  },
+  {
+   "scene": "souvenir",
+   "voix": "narr",
+   "fx": "souvenir",
+   "pill": "1. Souviens-toi",
+   "ambiance": "espoir",
+   "texte": "Souviens-toi. Au début, à Éphèse, on brûlait ses livres de magie dans la joie. Et quand Paul est parti, tous pleuraient en l'embrassant. Voilà d'où ils étaient tombés."
+  },
+  {
+   "scene": "porteVeuve",
+   "voix": "jeune",
+   "fx": "repens",
+   "tag": "Un disciple raconte",
+   "pill": "2. Repens-toi",
+   "ambiance": "grave",
+   "texte": "Ce soir-là, j'ai traversé la ville. J'ai frappé chez la veuve. Je lui ai seulement dit : « Pardonne-moi. »"
+  },
+  {
+   "scene": "rallume",
+   "voix": "narr",
+   "fx": "rallume",
+   "pill": "3. Pratique tes premières œuvres",
+   "ambiance": "espoir",
+   "texte": "Le premier amour ne revient pas d'abord comme une émotion. Il revient par des gestes : visiter, partager un repas, prier ensemble."
+  },
+  {
+   "scene": "retenir",
+   "voix": "narr",
+   "carte": "Jésus voit nos œuvres,\nmais il cherche notre amour.\nSouviens-toi. Repens-toi. Recommence.",
+   "ambiance": "espoir",
+   "texte": "Retenons-le : Jésus voit nos œuvres, mais il cherche notre amour. Souviens-toi. Repens-toi. Recommence."
+  },
+  {
+   "scene": "aujourdhui",
+   "voix": "narr",
+   "pill": "Pour nous aujourd'hui",
+   "ambiance": "espoir",
+   "texte": "À Noël, les églises débordent d'activité : chorales, décorations, repas. Le service peut prendre la place de l'amour. Revenez à la première prière, au premier geste."
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Et vous ? Qu'est-ce qui nourrissait votre premier amour pour Jésus, et quelle première œuvre pouvez-vous reprendre cette semaine ?"
+  }
+ ]
+}
