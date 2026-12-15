@@ -287,6 +287,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "What fed your first love for Jesus, and which first work can you take up again this week?",
     },
   },
+  43: {
+    titre: { fr: "Les prières des saints", en: "The prayers of the saints" },
+    reference: "Apocalypse 8",
+    duree: "2 min 10",
+    question: {
+      fr: "Pour qui priez-vous depuis longtemps, et comment pouvez-vous continuer à prier avec confiance ?",
+      en: "Who have you been praying for a long time, and how can you keep praying with confidence?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;
