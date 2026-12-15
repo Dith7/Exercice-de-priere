@@ -278,6 +278,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "Whom can you welcome this week, and where do you love the first place too much?",
     },
   },
+  42: {
+    titre: { fr: "Ton premier amour", en: "Your first love" },
+    reference: "Apocalypse 2",
+    duree: "2 min 21",
+    question: {
+      fr: "Qu'est-ce qui nourrissait votre premier amour pour Jésus, et quelle première œuvre pouvez-vous reprendre cette semaine ?",
+      en: "What fed your first love for Jesus, and which first work can you take up again this week?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;
