@@ -269,6 +269,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "For whom are you keeping the lamp lit, and what return is God waiting for from you?",
     },
   },
+  41: {
+    titre: { fr: "N'imite pas le mal, mais le bien", en: "Do not imitate evil, but good" },
+    reference: "3 Jean",
+    duree: "2 min 40",
+    question: {
+      fr: "Qui pouvez-vous accueillir cette semaine, et où aimez-vous trop la première place ?",
+      en: "Whom can you welcome this week, and where do you love the first place too much?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;
