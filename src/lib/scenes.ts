@@ -304,6 +304,14 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       fr: "Que représente Noël pour vous, et à qui pouvez-vous raconter cette année pourquoi Jésus est venu ?",
       en: "What does Christmas mean to you, and who can you tell this year why Jesus came?",
     },
+  },  45: {
+    titre: { fr: "Viens", en: "Come" },
+    reference: "Apocalypse 22",
+    duree: "4 min 17",
+    question: {
+      fr: "Jésus vous dit : Viens. Que lui répondez-vous ?",
+      en: "Jesus says to you: Come. What is your answer to him?",
+    },
   },
 };
 
