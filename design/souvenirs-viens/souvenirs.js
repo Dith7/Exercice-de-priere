@@ -189,6 +189,84 @@ function calendrier() {
   </div></body></html>`;
 }
 
+// ------------------------------------------------------------------ 3 bis. Calendrier 2027 en marque-page (62 × 210 mm, 3 par A4, recto-verso)
+function moisMini(i) {
+  const premier = (new Date(Date.UTC(2027, i, 1)).getUTCDay() + 6) % 7; // lundi = 0
+  const n = new Date(Date.UTC(2027, i + 1, 0)).getUTCDate();
+  let cases = '<b>L</b><b>M</b><b>M</b><b>J</b><b>V</b><b>S</b><b>D</b>';
+  for (let k = 0; k < premier; k++) cases += '<span></span>';
+  for (let d = 1; d <= n; d++) {
+    const mk = MARQUES[`${i + 1}-${d}`]; const dim = (premier + d - 1) % 7 === 6;
+    cases += `<span class="${mk || ''}${dim ? ' dim' : ''}">${d}</span>`;
+  }
+  return `<div class="m"><h3>${MOIS[i]}</h3><div class="g">${cases}</div></div>`;
+}
+const ABR = ['Janv.', 'Févr.', 'Mars', 'Avr.', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'];
+const versetsMini = (de) => VERSETS.slice(de, de + 6).map(([v, r], k) =>
+  `<li><b>${ABR[de + k]}</b><span>«${NB}${v.replace(/ ([!?:;])/g, NB + '$1')}${NB}» <em>${r}</em></span></li>`).join('');
+function calendrierMarquePage() {
+  const W = 62, H = 210, G = 4, n = 3, X0 = (210 - (n * W + (n - 1) * G)) / 2, Y0 = (297 - H) / 2;
+  const reperes = () => {
+    let o = ''; const xs = []; for (let i = 0; i < n; i++) xs.push(X0 + i * (W + G), X0 + i * (W + G) + W);
+    for (const x of xs) o += `<div class="t" style="left:${x}mm;top:${Y0 - 8}mm;height:5mm;border-left:.2mm solid #888"></div><div class="t" style="left:${x}mm;top:${Y0 + H + 3}mm;height:5mm;border-left:.2mm solid #888"></div>`;
+    for (const y of [Y0, Y0 + H]) o += `<div class="t" style="left:${X0 - 8}mm;top:${y}mm;width:5mm;border-top:.2mm solid #888"></div><div class="t" style="left:${X0 + n * W + (n - 1) * G + 3}mm;top:${y}mm;width:5mm;border-top:.2mm solid #888"></div>`;
+    return o;
+  };
+  const trou = '<div class="trou" title="trou pour le ruban"></div>';
+  const recto = (i) => `<div class="cm" style="left:${X0 + i * (W + G)}mm;top:${Y0}mm">
+    <div class="tete vert">${rayonsSvg(62, 46, 31, 34, 60)}${confettis(40 + i, 16, 62, 46, 2, (x, y) => y > 8)}${trou}
+      ${logoSvg({ variante: 'sombre', style: 'width:27mm;display:block;margin:0 auto;position:relative;filter:drop-shadow(0 .4mm .8mm rgba(0,0,0,.35))' })}
+      <div class="titre"><span class="viens">VIENS${NB}!</span><b>2027</b></div>
+      <div class="sous script">Une année avec la Parole</div></div>
+    <div class="corps"><div class="mois">${[0, 1, 2, 3, 4, 5].map(moisMini).join('')}</div>
+      <ul class="vv">${versetsMini(0)}</ul>
+      <div class="moi"><b>Mon verset pour 2027</b><i></i><i></i></div>
+      <div class="leg"><span><i class="f"></i>Férié</span><span><i class="c"></i>Fête chrétienne</span><span><i class="v"></i>1 an de «${NB}Viens${NB}!${NB}»</span></div></div></div>`;
+  const verso = (i) => `<div class="cm" style="left:${X0 + (n - 1 - i) * (W + G)}mm;top:${Y0}mm">
+    <div class="bande vert">${trou}<span>EXERCICE DE PRIÈRE</span><b>2027</b></div>
+    <div class="corps"><div class="mois">${[6, 7, 8, 9, 10, 11].map(moisMini).join('')}</div>
+      <ul class="vv">${versetsMini(6)}</ul>
+      <div class="noms"><span class="et">ILS ÉTAIENT LÀ · 22.12.2026</span>
+        <div class="proprio">Appartient à<i></i></div>
+        <div class="lignes">${'<i></i>'.repeat(12)}</div></div>
+      <div class="url">exercice-de-priere.online</div></div></div>`;
+  const css = `${BASE}@page{size:A4;margin:0}body{width:210mm}
+  .page{position:relative;width:210mm;height:297mm;break-after:page;overflow:hidden}.t{position:absolute;width:0;height:0}
+  .cm{position:absolute;width:${W}mm;height:${H}mm;border-radius:2.5mm;overflow:hidden;background:#fff;border:.3mm solid #024542;display:flex;flex-direction:column}
+  .trou{position:absolute;left:50%;top:4mm;width:4mm;height:4mm;margin-left:-2mm;border-radius:50%;border:.3mm dashed currentColor;opacity:.8}
+  .tete{height:46mm;flex:none;padding:10mm 3mm 0;color:#fff}.tete .trou{color:#fff}
+  .titre{position:relative;display:flex;justify-content:center;align-items:baseline;gap:2.5mm;margin-top:2.5mm}
+  .titre .viens{font-size:9mm;${viensShadow(0.35)};transform:rotate(-3deg)}
+  .titre b{font:normal 10mm/1 Anton;color:#ffd27a;letter-spacing:.4mm}
+  .sous{position:relative;text-align:center;font-size:4.6mm;margin-top:.5mm}
+  .bande{height:15mm;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 4mm 2.2mm;color:#fff}.bande .trou{color:#fff}
+  .bande span{position:relative;font:800 2.5mm/1 Montserrat;letter-spacing:.3mm}.bande b{position:relative;font:normal 6mm/1 Anton;color:#ffd27a;letter-spacing:.3mm}
+  .corps{flex:1;padding:3mm 3.5mm 0;display:flex;flex-direction:column}
+  .mois{display:grid;grid-template-columns:1fr 1fr;gap:3.2mm 3mm}
+  .m h3{font:900 2.9mm/1 Montserrat;color:#024542;border-bottom:.4mm solid #e8601c;padding-bottom:.7mm;margin-bottom:.6mm;text-transform:uppercase;letter-spacing:.2mm}
+  .g{display:grid;grid-template-columns:repeat(7,1fr);font:600 2.3mm/1 Montserrat;text-align:center;row-gap:.3mm;letter-spacing:-.05mm}
+  .g b{font:800 1.7mm/1.7 Montserrat;color:#566a68}.g span{height:3.45mm;line-height:3.45mm;width:3.45mm;margin:0 auto;border-radius:50%}
+  .g .dim{color:#e8601c;font-weight:800}
+  .g .f{background:#e2f0ed;color:#024542;font-weight:800}.g .c{background:#024542;color:#fff;font-weight:800}
+  .g .v{background:#e8601c;color:#fff;font-weight:900;box-shadow:0 0 0 .35mm #ffd27a}
+  .vv{list-style:none;margin-top:3.2mm;border-top:.3mm solid #cfdad6;padding-top:2mm}
+  .vv li{display:flex;gap:1.5mm;font:italic 500 2.25mm/1.3 Montserrat;color:#17302d;margin-bottom:1.1mm}
+  .vv li b{flex:none;width:7mm;font:normal 800 2mm/1.45 Montserrat;color:#e8601c;text-transform:uppercase}
+  .vv em{font-style:normal;font-weight:800;color:#077a72;white-space:nowrap}
+  .moi{margin-top:auto}.moi b{display:block;font:800 2.4mm/1 Montserrat;color:#024542}.moi i{display:block;border-bottom:.25mm dashed #9fbfba;height:5.4mm}
+  .leg{margin-top:2.6mm;margin-bottom:3mm;display:flex;justify-content:space-between;font:600 1.75mm/1 Montserrat;color:#566a68}
+  .leg span{display:flex;align-items:center;gap:.8mm;white-space:nowrap}.leg i{width:2.2mm;height:2.2mm;border-radius:50%}
+  .leg .f{background:#e2f0ed;border:.2mm solid #077a72}.leg .c{background:#024542}.leg .v{background:#e8601c}
+  .noms{margin-top:auto;border:.45mm solid #024542;border-radius:2.5mm;padding:3.4mm 2.5mm 2mm;position:relative}
+  .noms .et{position:absolute;top:-2.3mm;left:2.5mm;background:#e8601c;color:#fff;font:800 2.1mm/1 Montserrat;letter-spacing:.2mm;padding:.8mm 2mm;border-radius:2mm}
+  .proprio{display:flex;align-items:flex-end;gap:1.5mm;font:800 2.4mm/1 Montserrat;color:#024542}.proprio i{flex:1;border-bottom:.3mm solid #024542;height:5mm}
+  .lignes{display:grid;grid-template-columns:1fr 1fr;gap:0 3mm;margin-top:1mm}.lignes i{border-bottom:.25mm dashed #9fbfba;height:5.6mm}
+  .url{text-align:center;font:700 2mm/1 Montserrat;color:#077a72;padding:2.2mm 0 2.6mm}`;
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
+  <div class="page">${[0, 1, 2].map(recto).join('')}${reperes()}</div>
+  <div class="page">${[0, 1, 2].map(verso).join('')}${reperes()}</div></body></html>`;
+}
+
 // ------------------------------------------------------------------ 4. Cadre photo 70 × 100 cm, avec une ouverture au centre
 // ouverture : 48 × 53 cm, à 11 cm des bords latéraux et 25 cm du haut
 const CADRE = { w: 700, h: 1000, x: 110, y: 250, ow: 480, oh: 530, r: 40 };
@@ -248,7 +326,7 @@ function cadre({ mode }) { // mode : 'impression' (trait de coupe), 'apercu' (ph
     'marque-pages': () => job('marque-pages', marquePages(), { pdf: true }),
     'mur-affiche': () => job('mur-des-versets-affiche-A3', murAffiche(), { pdf: true }),
     'mur-cartes': () => job('mur-des-versets-cartes-A4', murCartes(), { pdf: true }),
-    'calendrier': () => job('calendrier-2027', calendrier(), { pdf: true }),
+    'calendrier': () => job('calendrier-2027-marque-page', calendrierMarquePage(), { pdf: true }),
     'cadre': () => job('cadre-photo-70x100-impression', cadre({ mode: 'impression' }), { pdf: true }),
     'cadre-apercu': () => job('cadre-photo-apercu', cadre({ mode: 'apercu' }), { png: true, viewport: { width: 700, height: 1000 }, scale: 2 }),
     'cadre-numerique': () => job('cadre-photo-numerique', cadre({ mode: 'transparent' }), { png: true, transparent: true, viewport: { width: 1400, height: 2000 } }),
