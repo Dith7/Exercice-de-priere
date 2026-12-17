@@ -20,6 +20,8 @@ export type MeetingSettings = {
   placeDetails: string | null;
   invitationFr: string;
   invitationEn: string;
+  /** Le flyer n'est montré aux lecteurs que si l'organisateur l'a permis. */
+  flyerShared: boolean;
 };
 
 export const DEFAULT_MEETING: MeetingSettings = {
@@ -32,7 +34,17 @@ export const DEFAULT_MEETING: MeetingSettings = {
     "Quarante-cinq jours dans la Parole : ça se fête ! Venez célébrer avec les autres lecteurs la fin du programme, partager ce que Dieu vous a montré et rendre grâce ensemble.",
   invitationEn:
     "Forty-five days in the Word: let's celebrate! Come and mark the end of the programme with the other readers, share what God has shown you and give thanks together.",
+  flyerShared: false,
 };
+
+/** Le flyer (fichiers dans private/flyers, servis par /api/rencontre/flyer). */
+export const FLYER_WIDTH = 2160;
+export const FLYER_HEIGHT = 2700;
+export const FLYER_ALT = {
+  fr: "Flyer « Viens ! » : rencontre de clôture, mardi 22 décembre 2026 dès 15h30, Bois de Sainte Anastasie, Yaoundé. Louange, témoignages, prière, casse-croûte.",
+  en: "“Viens !” flyer: closing gathering, Tuesday 22 December 2026 from 3:30 PM, Bois de Sainte Anastasie, Yaoundé. Worship, testimonies, prayer, snacks.",
+};
+export const flyerUrl = (file: string) => `/api/rencontre/flyer/${file}`;
 
 export const HELP_OPTIONS = [
   { id: "accueil", fr: "Accueil", en: "Welcome" },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MeetingFlyer } from "@/components/MeetingFlyer";
 import { MeetingForm, MeetingRegistered } from "@/components/MeetingForm";
 import { getLocale, getT } from "@/lib/locale";
 import { meetingWhen } from "@/lib/rencontre";
@@ -16,6 +17,15 @@ export default async function MeetingPage() {
   const t = (fr: string, en: string) => (locale === "en" ? en : fr);
   const [meeting, registration] = await Promise.all([getMeetingSettings(), getRegistration(member.id)]);
   const when = meetingWhen(meeting, locale);
+  // Le flyer n'apparaît que si l'organisateur l'a permis depuis son interface.
+  const flyer = meeting.flyerShared ? (
+    <MeetingFlyer
+      shareText={t(
+        `Rencontre de clôture « Viens ! » : ${when}, ${meeting.place}. Inscrivez-vous dans l'appli : https://exercice-de-priere.online/rencontre`,
+        `“Viens !” closing gathering: ${when}, ${meeting.place}. Register in the app: https://exercice-de-priere.online/rencontre`,
+      )}
+    />
+  ) : null;
 
   if (registration?.status === "inscrit" && meeting.status !== "attente") {
     return (
@@ -35,6 +45,7 @@ export default async function MeetingPage() {
           placeDetails={meeting.placeDetails}
           open={meeting.status === "ouvert"}
         />
+        {flyer}
       </main>
     );
   }
@@ -55,6 +66,7 @@ export default async function MeetingPage() {
             {t("Retour à l'accueil", "Back to home")}
           </a>
         </section>
+        {flyer}
       </main>
     );
   }
@@ -80,6 +92,7 @@ export default async function MeetingPage() {
       </section>
       <p className="discret">{t("Pour vous inscrire, répondez à ces quelques questions. Deux minutes suffisent.", "To register, answer these few questions. It takes two minutes.")}</p>
       <MeetingForm />
+      {flyer}
     </main>
   );
 }

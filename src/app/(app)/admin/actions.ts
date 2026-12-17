@@ -147,6 +147,15 @@ export async function updateMeetingSettings(input: unknown): Promise<Result> {
   return { ok: true };
 }
 
+/** Montre le flyer aux lecteurs (page de la rencontre) ou le leur cache. */
+export async function setFlyerShared(shared: unknown): Promise<Result> {
+  if (!(await isAdmin())) return DENIED;
+  if (typeof shared !== "boolean") return { ok: false, error: "Choix invalide." };
+  await saveMeetingSettings({ flyerShared: shared });
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
 /** Pointage à l'arrivée, le jour J. */
 export async function markMeetingPresence(memberId: number, present: unknown): Promise<Result> {
   if (!(await isAdmin())) return DENIED;

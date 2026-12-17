@@ -1,8 +1,8 @@
 "use client";
 
 import { type FormEvent, useState, useTransition } from "react";
-import { markMeetingPresence, setMeetingStatus, updateMeetingSettings } from "@/app/(app)/admin/actions";
-import { DEFAULT_MEETING, HELP_OPTIONS, type MeetingSettings, type MeetingStatus, type RegistrationStatus } from "@/lib/rencontre";
+import { markMeetingPresence, setFlyerShared, setMeetingStatus, updateMeetingSettings } from "@/app/(app)/admin/actions";
+import { DEFAULT_MEETING, FLYER_ALT, FLYER_HEIGHT, FLYER_WIDTH, flyerUrl, HELP_OPTIONS, type MeetingSettings, type MeetingStatus, type RegistrationStatus } from "@/lib/rencontre";
 import { CheckIcon, CopyIcon, SearchIcon, ShareIcon } from "./icons";
 import { type ShareRequest, ShareSheet } from "./ShareSheet";
 
@@ -314,8 +314,27 @@ function SettingsForm({ settings }: { settings: MeetingSettings }) {
   );
 }
 
-const FLYER_WIDTH = 1750;
-const FLYER_HEIGHT = 2485;
+/** Montrer le flyer aux lecteurs, ou le leur cacher. */
+function FlyerVisibility({ shared }: { shared: boolean }) {
+  const action = useAction();
+  return (
+    <div className="pile">
+      <p className="discret" aria-live="polite">
+        {shared
+          ? "Les lecteurs voient le flyer sur la page de la rencontre et peuvent le partager."
+          : "Les lecteurs ne voient pas le flyer : vous seul y avez accès."}
+      </p>
+      <button type="button" className={`bouton${shared ? " bouton-secondaire" : ""}`} disabled={action.pending} onClick={() => action.run(() => setFlyerShared(!shared))}>
+        {action.pending ? "Enregistrement…" : shared ? "Ne plus montrer le flyer aux lecteurs" : "Montrer le flyer aux lecteurs"}
+      </button>
+      {action.error && (
+        <p className="alerte" role="alert">
+          {action.error}
+        </p>
+      )}
+    </div>
+  );
+}
 
 /** Le flyer est une œuvre imprimée, figée : il faut le refaire si les informations changent. */
 function flyerOutdated(settings: MeetingSettings): boolean {
@@ -341,7 +360,7 @@ function Communication({ settings, messages }: { settings: MeetingSettings; mess
       text: messages[0]?.text ?? "",
       width: FLYER_WIDTH,
       height: FLYER_HEIGHT,
-      draw: async () => (await fetch(`/flyers/flyer-viens-${locale}.jpg`)).blob(),
+      draw: async () => (await fetch(flyerUrl(`flyer-viens-${locale}.jpg`))).blob(),
     });
   return (
     <>
@@ -350,8 +369,9 @@ function Communication({ settings, messages }: { settings: MeetingSettings; mess
           Le flyer
         </h2>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="rencontre-flyer" src="/flyers/flyer-viens-fr.jpg" alt="Flyer « Viens ! » : mardi 22 décembre 2026 à partir de 15h30, Bois de Sainte Anastasie, Yaoundé" width={FLYER_WIDTH} height={FLYER_HEIGHT} loading="lazy" />
-        <p className="discret">Format A5. L&apos;image se partage sur WhatsApp ; le PDF est prêt pour l&apos;imprimeur.</p>
+        <img className="rencontre-flyer" src={flyerUrl("flyer-viens-fr.jpg")} alt={FLYER_ALT.fr} width={FLYER_WIDTH} height={FLYER_HEIGHT} loading="lazy" />
+        <p className="discret">Format 16 × 20 cm. L&apos;image se partage sur WhatsApp ; le PDF est prêt pour l&apos;imprimeur.</p>
+        <FlyerVisibility shared={settings.flyerShared} />
         {flyerOutdated(settings) && (
           <p className="alerte">La date, l&apos;heure ou le lieu ont changé depuis la création du flyer : demandez une nouvelle version avant de le diffuser.</p>
         )}
@@ -364,10 +384,10 @@ function Communication({ settings, messages }: { settings: MeetingSettings; mess
           Flyer en anglais
         </button>
         <div className="rencontre-deux">
-          <a className="bouton-texte" href="/flyers/flyer-viens-fr.pdf" download>
+          <a className="bouton-texte" href={flyerUrl("flyer-viens-fr.pdf")} download>
             PDF à imprimer (français)
           </a>
-          <a className="bouton-texte" href="/flyers/flyer-viens-en.pdf" download>
+          <a className="bouton-texte" href={flyerUrl("flyer-viens-en.pdf")} download>
             PDF à imprimer (anglais)
           </a>
         </div>

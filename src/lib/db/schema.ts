@@ -156,6 +156,7 @@ export const surveyResponses = pgTable("survey_responses", {
  * La rencontre de clôture « Viens ! » : une seule ligne (id 1). L'organisateur y lance ou arrête les inscriptions
  * et y règle la date, l'heure, le lieu et le texte de l'invitation.
  * statut : « attente » (rien n'est montré aux lecteurs), « ouvert », « ferme ».
+ * flyerShared : le flyer n'est visible des lecteurs que si l'organisateur l'a permis.
  */
 export const meetingSettings = pgTable("meeting_settings", {
   id: smallint("id").primaryKey(),
@@ -166,6 +167,7 @@ export const meetingSettings = pgTable("meeting_settings", {
   placeDetails: text("place_details"),
   invitationFr: text("invitation_fr").notNull(),
   invitationEn: text("invitation_en").notNull(),
+  flyerShared: boolean("flyer_shared").notNull().default(false),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

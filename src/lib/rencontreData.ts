@@ -14,6 +14,7 @@ export async function getMeetingSettings(): Promise<MeetingSettings> {
     placeDetails: row.placeDetails,
     invitationFr: row.invitationFr,
     invitationEn: row.invitationEn,
+    flyerShared: row.flyerShared,
   };
 }
 

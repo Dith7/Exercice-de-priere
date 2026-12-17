@@ -1,0 +1,1 @@
+ALTER TABLE "meeting_settings" ADD COLUMN "flyer_shared" boolean DEFAULT false NOT NULL;
