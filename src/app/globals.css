@@ -5064,3 +5064,271 @@ button.bouton-ecouter {
 .segments-trois {
   grid-template-columns: repeat(3, 1fr);
 }
+
+/* ---------------------------------------------------------------- Rencontre de clôture « Viens ! » */
+.rencontre-surtitre {
+  margin: 0;
+  color: #b07a12;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.rencontre-titre {
+  margin: 0;
+  color: var(--vert-fonce);
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.rencontre-infos {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--rayon-moyen);
+  background: var(--or-pale);
+  list-style: none;
+  font-weight: 600;
+}
+.rencontre-infos li {
+  display: flex;
+  gap: 0.55rem;
+  align-items: baseline;
+}
+.rencontre-infos li::first-letter {
+  text-transform: uppercase;
+}
+.rencontre-infos .discret {
+  font-weight: 400;
+}
+
+/* La fenêtre d'invitation */
+.rencontre-invitation {
+  overflow-x: hidden;
+}
+.rencontre-banniere {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 400;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(#000 60%, transparent 96%);
+  mask-image: linear-gradient(#000 60%, transparent 96%);
+}
+.rencontre-invitation .feuille-corps {
+  margin-top: -0.4rem;
+  padding-top: 0;
+}
+.rencontre-invitation .bouton-texte {
+  align-self: center;
+}
+
+/* Sur l'accueil */
+.rencontre-lien {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--rayon);
+  background: linear-gradient(135deg, #0f3632, #16423c);
+  color: #fbf6ea;
+  text-decoration: none;
+  box-shadow: var(--ombre);
+}
+.rencontre-lien img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.rencontre-lien > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.85rem 1rem;
+}
+.rencontre-lien .rencontre-surtitre {
+  color: #f6d77a;
+}
+.rencontre-lien strong {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.rencontre-lien span::first-letter {
+  text-transform: uppercase;
+}
+.rencontre-lien-action {
+  margin-top: 0.35rem;
+  color: #f6d77a;
+  font-weight: 700;
+}
+
+/* La carte d'invitation et l'en-tête de la page */
+.rencontre-carte {
+  overflow: hidden;
+  border: 3px solid #e0b84e;
+  border-radius: 28px;
+  background: #fbf6ea;
+  box-shadow: var(--ombre-haute);
+}
+.rencontre-carte-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 400;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(#000 60%, transparent 96%);
+  mask-image: linear-gradient(#000 60%, transparent 96%);
+}
+.rencontre-carte-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: -0.3rem;
+  padding: 0 1.1rem 1.2rem;
+  text-align: center;
+}
+.rencontre-carte-corps .rencontre-infos {
+  text-align: left;
+}
+.rencontre-attendu {
+  margin: 0;
+}
+.rencontre-attendu strong {
+  display: block;
+  color: var(--vert-fonce);
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 400;
+}
+.rencontre-verset {
+  margin: 0;
+  color: var(--encre-douce);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+.rencontre-confirmer {
+  padding: 0.9rem;
+  border-radius: var(--rayon-moyen);
+  background: var(--danger-pale);
+}
+.rencontre-confirmer p {
+  margin: 0;
+}
+.rencontre-confirmer .bouton-texte {
+  align-self: center;
+}
+
+/* Espace organisateur */
+.rencontre-admin-etat[data-etat="ouvert"] {
+  box-shadow: inset 0 0 0 2px var(--vert-pale), var(--ombre);
+}
+.rencontre-pastille {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--bord-champ);
+  vertical-align: 0.1em;
+}
+.rencontre-pastille[data-etat="ouvert"] {
+  background: #1f9d55;
+  box-shadow: 0 0 0 4px rgba(31, 157, 85, 0.18);
+}
+.rencontre-pastille[data-etat="ferme"] {
+  background: var(--danger);
+}
+.rencontre-deux {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.rencontre-reglages {
+  padding: 1rem 1.1rem;
+}
+.rencontre-reglages summary {
+  cursor: pointer;
+}
+.rencontre-reglages[open] summary {
+  margin-bottom: 0.9rem;
+}
+.rencontre-inscrits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rencontre-inscrit {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.85rem 0.2rem;
+  border-bottom: 1px solid var(--ligne);
+}
+.rencontre-inscrit:last-child {
+  border-bottom: 0;
+}
+.rencontre-inscrit-haut {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.rencontre-inscrit-haut > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.rencontre-inscrit-haut .discret {
+  font-size: 0.85rem;
+}
+.rencontre-inscrit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.rencontre-inscrit-tags:empty {
+  display: none;
+}
+.rencontre-inscrit-tags .pastille-etat:not([data-etat]) {
+  background: var(--or-pale);
+  color: var(--or-texte);
+}
+.rencontre-inscrit-details summary {
+  color: var(--vert);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rencontre-inscrit-details p {
+  margin: 0.4rem 0 0;
+  font-size: 0.92rem;
+}
+.rencontre-inscrit-date {
+  font-size: 0.78rem;
+}
+.rencontre-pointer {
+  display: inline-flex;
+  flex: none;
+  gap: 0.3rem;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 2px solid var(--vert);
+  border-radius: 999px;
+  background: var(--papier);
+  color: var(--vert);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rencontre-pointer[aria-pressed="true"] {
+  border-color: #1f9d55;
+  background: #1f9d55;
+  color: #fff;
+}
+.rencontre-inscrit[data-present="true"] strong {
+  color: #1f7a45;
+}

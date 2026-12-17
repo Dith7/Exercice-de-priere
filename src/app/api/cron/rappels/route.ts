@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
-import { sendBirthdayGreetings, sendCatchUpReminder, sendDailyReminder, sendFormationReminder, sendRoundReminder } from "@/lib/reminders";
+import { sendBirthdayGreetings, sendCatchUpReminder, sendDailyReminder, sendFormationReminder, sendMeetingReminder, sendRoundReminder } from "@/lib/reminders";
 
 function sha256(value: string): Buffer {
   return createHash("sha256").update(value).digest();
@@ -11,6 +11,7 @@ function sha256(value: string): Buffer {
 // ou ?moment=rattrapage (le dimanche, pour ceux qui ont des jours en retard)
 // ou ?moment=manche (le premier jour d'une manche, le résultat de la précédente)
 // ou ?moment=anniversaire (le matin, à ceux qui fêtent leur anniversaire)
+// Le rappel du soir envoie aussi, la veille de la rencontre « Viens ! », un rappel aux inscrits.
 export async function POST(request: Request) {
   const secret = process.env.CRON_SECRET;
   const provided = request.headers.get("authorization")?.replace(/^Bearer /, "") ?? "";
@@ -27,5 +28,6 @@ export async function POST(request: Request) {
   if (moment !== "matin" && moment !== "soir") {
     return NextResponse.json({ error: "Moment inconnu" }, { status: 400 });
   }
+  if (moment === "soir") return NextResponse.json({ ...(await sendDailyReminder("soir")), rencontre: await sendMeetingReminder() });
   return NextResponse.json(await sendDailyReminder(moment));
 }

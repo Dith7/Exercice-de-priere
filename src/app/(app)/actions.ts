@@ -13,6 +13,8 @@ import { clearAttempts, reserveAttempt } from "@/lib/login-attempts";
 import { canCheckDay, getProgramState, programNow, programToday } from "@/lib/program";
 import { deleteSubscription } from "@/lib/reminders";
 import { endSession, getCurrentMember } from "@/lib/session";
+import { registrationSchema } from "@/lib/rencontre";
+import { getMeetingSettings, saveRegistration, setRegistrationStatus } from "@/lib/rencontreData";
 import { getSurvey, validateAnswers } from "@/lib/survey";
 import { saveSurveyResponse } from "@/lib/surveyData";
 import { birthdaySchema, changePinSchema, dayCheckSchema, formationCheckSchema, pushSubscriptionSchema, verseMarksSchema } from "@/lib/validation";
@@ -157,6 +159,36 @@ export async function answerSurvey(input: { survey: string; answers: unknown }):
   const checked = validateAnswers(survey, input.answers);
   if (!checked.ok) return checked;
   if (!(await saveSurveyResponse(member.id, survey.key, checked.answers))) return { ok: false, error: "Vous avez déjà répondu à ce sondage. Merci !" };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------- Rencontre de clôture « Viens ! »
+
+const INSCRIPTIONS_FERMEES: ActionResult = { ok: false, error: "Les inscriptions sont closes." };
+
+/** Inscription, ou modification d'une inscription, tant que l'organisateur n'a pas arrêté les inscriptions. */
+export async function registerForMeeting(input: unknown): Promise<ActionResult> {
+  const member = await getCurrentMember();
+  if (!member) return SESSION_EXPIRED;
+  if ((await getMeetingSettings()).status !== "ouvert") return INSCRIPTIONS_FERMEES;
+
+  const parsed = registrationSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
+
+  await saveRegistration(member.id, parsed.data);
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** « Je ne pourrai pas venir » (depuis la fenêtre) ou annulation d'une inscription (depuis la carte). */
+export async function declineMeeting(kind: unknown): Promise<ActionResult> {
+  const member = await getCurrentMember();
+  if (!member) return SESSION_EXPIRED;
+  if (kind !== "absent" && kind !== "annule") return { ok: false, error: "Choix invalide." };
+  if ((await getMeetingSettings()).status !== "ouvert") return INSCRIPTIONS_FERMEES;
+
+  await setRegistrationStatus(member.id, kind);
   revalidatePath("/", "layout");
   return { ok: true };
 }

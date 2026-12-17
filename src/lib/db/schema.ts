@@ -151,3 +151,41 @@ export const surveyResponses = pgTable("survey_responses", {
   survey: text("survey").notNull(),
   answers: jsonb("answers").notNull(),
 });
+
+/**
+ * La rencontre de clôture « Viens ! » : une seule ligne (id 1). L'organisateur y lance ou arrête les inscriptions
+ * et y règle la date, l'heure, le lieu et le texte de l'invitation.
+ * statut : « attente » (rien n'est montré aux lecteurs), « ouvert », « ferme ».
+ */
+export const meetingSettings = pgTable("meeting_settings", {
+  id: smallint("id").primaryKey(),
+  status: text("status").notNull().default("attente"),
+  date: date("date", { mode: "string" }).notNull(),
+  time: text("time").notNull(),
+  place: text("place").notNull(),
+  placeDetails: text("place_details"),
+  invitationFr: text("invitation_fr").notNull(),
+  invitationEn: text("invitation_en").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * La réponse d'un lecteur à l'invitation. statut : « inscrit », « absent » (« Je ne pourrai pas venir »), « annule ».
+ * aide : rôles choisis (accueil, louange, repas, installation). presentAt : pointage à l'arrivée, le jour J.
+ */
+export const meetingRegistrations = pgTable("meeting_registrations", {
+  memberId: integer("member_id")
+    .primaryKey()
+    .references(() => members.id, { onDelete: "cascade" }),
+  status: text("status").notNull(),
+  fullName: text("full_name"),
+  phone: text("phone"),
+  highlight: text("highlight"),
+  testimony: boolean("testimony"),
+  testimonyText: text("testimony_text"),
+  prayer: text("prayer"),
+  help: jsonb("help").$type<string[]>(),
+  presentAt: timestamp("present_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

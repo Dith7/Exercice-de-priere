@@ -10,6 +10,8 @@ import { type Locale, isLocale, passageLabel } from "./i18n";
 import { getProgramState, programToday } from "./program";
 import { sceneOfDay } from "./scenes";
 import { missedDays } from "./progress";
+import { meetingWhen } from "./rencontre";
+import { getMeetingSettings, registeredMemberIds } from "./rencontreData";
 
 const TTL_SECONDS = 12 * 60 * 60;
 const CONCURRENCY = 20;
@@ -329,4 +331,35 @@ export async function sendBirthdayGreetings(): Promise<BirthdayResult> {
     total.failed += result.failed;
   }
   return { status: "sent", day: state.day, members: celebrated.length, ...total };
+}
+
+export type MeetingReminderResult = { status: "skipped"; reason: string } | ({ status: "sent"; members: number } & Delivery);
+
+/** La veille de la rencontre « Viens ! », le soir : un rappel aux inscrits, dans leur langue. Une seule fois. */
+export async function sendMeetingReminder(): Promise<MeetingReminderResult> {
+  const settings = await getMeetingSettings();
+  if (settings.status === "attente") return { status: "skipped", reason: "inscriptions-non-lancees" };
+  const tomorrow = new Date(`${programToday()}T12:00:00Z`);
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  if (tomorrow.toISOString().slice(0, 10) !== settings.date) return { status: "skipped", reason: "pas-la-veille" };
+
+  const ids = await registeredMemberIds();
+  if (ids.length === 0) return { status: "skipped", reason: "aucun-inscrit" };
+  // La clé d'envoi unique réutilise le dernier jour du plan, qui existe toujours dans readings.
+  const claimed = await db
+    .insert(reminderRuns)
+    .values({ day: 45, moment: `rencontre-${settings.date}` })
+    .onConflictDoNothing()
+    .returning({ day: reminderRuns.day });
+  if (claimed.length === 0) return { status: "skipped", reason: "deja-envoye" };
+
+  setVapid();
+  const subscriptions = await db.select().from(pushSubscriptions).where(inArray(pushSubscriptions.memberId, ids));
+  const payloadFor = (locale: Locale) =>
+    JSON.stringify(
+      locale === "en"
+        ? { title: "“Viens !” is tomorrow", body: `See you ${meetingWhen(settings, "en")}, ${settings.place}. Your invitation card is in the app.`, url: "/rencontre" }
+        : { title: "« Viens ! », c'est demain", body: `On vous attend ${meetingWhen(settings, "fr")}, ${settings.place}. Votre carte d'invitation est dans l'appli.`, url: "/rencontre" },
+    );
+  return { status: "sent", members: ids.length, ...(await deliverByLocale(subscriptions, payloadFor, "Rencontre")) };
 }

@@ -7,6 +7,8 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { encouragements, members } from "@/lib/db/schema";
 import { clearAttempts, reserveAttempt } from "@/lib/login-attempts";
+import { meetingSettingsSchema } from "@/lib/rencontre";
+import { saveMeetingSettings, setPresent } from "@/lib/rencontreData";
 import { getCurrentMember, hasAdminAccess, isAdminPseudo, startAdminSession } from "@/lib/session";
 import { encouragementSchema, normalizePseudo, pseudoSchema, whatsappNameSchema } from "@/lib/validation";
 
@@ -122,5 +124,34 @@ export async function deleteMember(memberId: number, confirmation: unknown): Pro
   await db.delete(members).where(eq(members.id, memberId));
   await clearAttempts(current.pseudo);
   revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------- Rencontre de clôture « Viens ! »
+
+/** Lance (« ouvert ») ou arrête (« ferme ») les inscriptions ; « attente » masque tout aux lecteurs. */
+export async function setMeetingStatus(status: unknown): Promise<Result> {
+  if (!(await isAdmin())) return DENIED;
+  if (status !== "attente" && status !== "ouvert" && status !== "ferme") return { ok: false, error: "État invalide." };
+  await saveMeetingSettings({ status });
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function updateMeetingSettings(input: unknown): Promise<Result> {
+  if (!(await isAdmin())) return DENIED;
+  const parsed = meetingSettingsSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
+  await saveMeetingSettings(parsed.data);
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** Pointage à l'arrivée, le jour J. */
+export async function markMeetingPresence(memberId: number, present: unknown): Promise<Result> {
+  if (!(await isAdmin())) return DENIED;
+  if (!Number.isInteger(memberId) || typeof present !== "boolean") return { ok: false, error: "Pointage invalide." };
+  if (!(await setPresent(memberId, present))) return { ok: false, error: "Cette personne n'est pas inscrite." };
+  revalidatePath("/admin", "layout");
   return { ok: true };
 }

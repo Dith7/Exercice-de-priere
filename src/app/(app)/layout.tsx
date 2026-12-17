@@ -9,6 +9,9 @@ import { type Tip, TimedTips } from "@/components/TimedTips";
 import { BirthdayGreeting } from "@/components/BirthdayGreeting";
 import { RoundNewsDialog } from "@/components/RoundNewsDialog";
 import { SurveyInvite } from "@/components/SurveyInvite";
+import { MeetingInvite } from "@/components/MeetingInvite";
+import { meetingWhen } from "@/lib/rencontre";
+import { getMeetingSettings, getRegistration } from "@/lib/rencontreData";
 import { openSurvey } from "@/lib/survey";
 import { hasAnswered } from "@/lib/surveyData";
 import { isBirthdayOn } from "@/lib/birthdays";
@@ -101,6 +104,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   const survey = openSurvey(programToday());
   const surveyPending = survey && !(await hasAnswered(member.id, survey.key)) ? survey : null;
   const lus = (await getMemberChecks(member.id)).checked.size;
+  const meeting = await getMeetingSettings();
+  const inviteToMeeting = meeting.status === "ouvert" && !(await getRegistration(member.id));
   return (
     <>
       <OfflineBanner />
@@ -128,6 +133,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       {encouragement && <EncouragementToast id={encouragement.id} body={encouragement.body} />}
       <RoundNewsFor member={member} state={state} locale={locale} />
       {surveyPending && <SurveyInvite memberId={member.id} surveyKey={surveyPending.key} title={surveyPending.title[locale]} minutes={surveyPending.minutes} />}
+      {inviteToMeeting && <MeetingInvite memberId={member.id} when={meetingWhen(meeting, locale)} place={meeting.place} />}
       {isBirthdayOn(member.birthday, programToday()) && (
         <BirthdayGreeting memberId={member.id} name={member.displayName} year={Number(programToday().slice(0, 4))} />
       )}

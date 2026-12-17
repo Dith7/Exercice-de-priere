@@ -1,6 +1,9 @@
 /** Le contenu de l'espace organisateur, une fois l'accès vérifié par la page /admin. */
 import { AdminMembers, AdminMessages } from "@/components/AdminPanel";
 import { AdminTabs } from "@/components/AdminTabs";
+import { AdminMeeting } from "@/components/AdminMeeting";
+import { meetingMessages } from "@/lib/rencontre";
+import { getMeetingSettings, listRegistrations } from "@/lib/rencontreData";
 import { FlyerMemberPicker, ReportCard, RoundNewsPreview, RoundResultsCard } from "@/components/AdminTools";
 import { ParticipationChart } from "@/components/ParticipationChart";
 import { SurveyResults } from "@/components/SurveyResults";
@@ -74,6 +77,7 @@ function formatInstant(date: Date): string {
 
 export const TABS = [
   { id: "bilan", label: "Bilan" },
+  { id: "rencontre", label: "Rencontre" },
   { id: "membres", label: "Membres" },
   { id: "ligues", label: "Ligues" },
   { id: "anniversaires", label: "Anniversaires" },
@@ -156,6 +160,27 @@ export async function AdminContent({ tab, filter, base = "/admin" }: { tab: TabI
           }),
         )
       : [];
+  const meeting =
+    tab === "rencontre"
+      ? await Promise.all([getMeetingSettings(), listRegistrations()]).then(([settings, registrations]) => ({
+          settings,
+          messages: meetingMessages(settings, "https://exercice-de-priere.online"),
+          rows: registrations.map((row) => ({
+            memberId: row.memberId,
+            pseudo: row.pseudo,
+            status: row.status,
+            fullName: row.fullName,
+            phone: row.phone,
+            highlight: row.highlight,
+            testimony: row.testimony,
+            testimonyText: row.testimonyText,
+            prayer: row.prayer,
+            help: row.help,
+            present: Boolean(row.presentAt),
+            dateLabel: formatInstant(row.createdAt),
+          })),
+        }))
+      : null;
   const pickerMembers = rows.map((row) => ({ id: row.id, displayName: row.displayName, whatsappName: row.whatsappName }));
   const todaysBirthdays = upcoming.filter((item) => item.inDays === 0);
 
@@ -264,6 +289,8 @@ export async function AdminContent({ tab, filter, base = "/admin" }: { tab: TabI
       )}
 
       {tab === "avis" && surveys.map((survey) => <SurveyResults key={survey.key} title={survey.title} open={survey.open} participants={survey.participants} results={survey.results} />)}
+
+      {meeting && <AdminMeeting settings={meeting.settings} rows={meeting.rows} messages={meeting.messages} />}
 
       {tab === "anniversaires" && <BirthdaysCard items={upcoming} filled={birthdays.length} members={pickerMembers} />}
     </main>

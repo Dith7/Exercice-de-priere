@@ -11,6 +11,9 @@ import { Resources } from "@/components/Resources";
 import { SceneLigne } from "@/components/SceneCard";
 import { ShareProgress } from "@/components/ShareProgress";
 import { SurveyCard } from "@/components/SurveyCard";
+import { MeetingCard } from "@/components/MeetingCard";
+import { meetingWhen } from "@/lib/rencontre";
+import { getMeetingSettings, getRegistration } from "@/lib/rencontreData";
 import { getFormationsDone, getMemberChecks, getReading } from "@/lib/data";
 import { type LeagueStatus, leagueStatus } from "@/lib/leagues";
 import { TOTAL_DAYS, type ProgramState, dateOfDay, formatDateLong, getProgramState, programToday } from "@/lib/program";
@@ -37,6 +40,8 @@ export default async function HomePage() {
   const publicKey = process.env.VAPID_PUBLIC_KEY ?? "";
   const survey = openSurvey(programToday());
   const surveyCard = survey && !(await hasAnswered(member.id, survey.key)) ? <SurveyCard title={survey.title[locale]} minutes={survey.minutes} /> : null;
+  const [meeting, registration] = await Promise.all([getMeetingSettings(), getRegistration(member.id)]);
+  const meetingCard = <MeetingCard status={meeting.status} registration={registration?.status ?? null} when={meetingWhen(meeting, locale)} t={t} />;
 
   if (state.phase === "before") {
     const [first, formationsDone] = await Promise.all([getReading(1), getFormationsDone(member.id)]);
@@ -96,6 +101,7 @@ export default async function HomePage() {
             )}
           </p>
         </section>
+        {meetingCard}
         {surveyCard}
         <FilDor checked={checked} currentDay={TOTAL_DAYS} finished streak={0} t={t} />
         <LeagueCard status={status} hasMissed={missed.length > 0} locale={locale} />
@@ -157,6 +163,7 @@ export default async function HomePage() {
         </a>
       )}
 
+      {meetingCard}
       {surveyCard}
       <LeagueLine status={status} locale={locale} />
       {verse && <VerseOfDayCard verse={verse} />}
