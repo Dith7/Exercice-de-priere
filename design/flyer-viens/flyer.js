@@ -5,7 +5,7 @@ const DIR = __dirname + '/';
 const OUT = DIR + 'out/';
 fs.mkdirSync(OUT, { recursive: true });
 const img = (f) => 'file://' + DIR + 'assets/' + f;
-const PHONE = '+237 6 40 03 06 98';
+const PHONE = '+237 6 94 43 22 80';
 
 const T = {
   fr: {
