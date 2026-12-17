@@ -9,11 +9,11 @@ fs.mkdirSync(OUT, { recursive: true });
 const NB = '\u00A0';
 
 const FONTS = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Anton&family=Great+Vibes&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,600&display=block">`;
-const BASE = `*{box-sizing:border-box;margin:0;padding:0}body{font-family:Montserrat,sans-serif;color:#12261c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.vert{background:radial-gradient(120% 90% at 50% 45%,#1f8a55 0%,#0f6a40 38%,#08452a 72%,#052c1b 100%);color:#fff;position:relative;overflow:hidden}
+const BASE = `*{box-sizing:border-box;margin:0;padding:0}body{font-family:Montserrat,sans-serif;color:#17302d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.vert{background:radial-gradient(120% 90% at 50% 45%,#077a72 0%,#03615d 38%,#024542 72%,#012d2b 100%);color:#fff;position:relative;overflow:hidden}
 .rayons{position:absolute;inset:0;width:100%;height:100%}
 .viens{font-family:'Luckiest Guy';color:#fff;letter-spacing:.04em;transform:rotate(-3deg);line-height:.9;white-space:nowrap}
-.script{font-family:'Great Vibes';color:#ffe08a}
+.script{font-family:'Great Vibes';color:#ffd98a}
 .anton{font-family:Anton;letter-spacing:.12em}`;
 const viensShadow = (u) => `text-shadow:0 ${u}px 0 #ff7a1a,0 ${2 * u}px 0 #c24a0c,0 ${3 * u}px ${4 * u}px rgba(0,0,0,.45)`;
 
@@ -27,7 +27,7 @@ function rayonsSvg(w,h,cx,cy,R){ // rayons de soleil dorés, estompés vers l'ex
 }
 function confettis(seed, n, w, h, unit, avoid) {
   let s = seed; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  const c = ['#ff8a2a', '#ffd24a', '#ffffff', '#ff5a3c', '#7fe0a0']; let o = '';
+  const c = ['#ff8a2a', '#ffd27a', '#ffffff', '#ff5a3c', '#7fe0d0']; let o = '';
   for (let i = 0; i < n; i++) {
     const x = r() * w, y = r() * h; if (avoid && avoid(x, y)) continue; const z = unit * (0.7 + r() * 0.9);
     o += i % 3 ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${z.toFixed(2)}" height="${(z * .45).toFixed(2)}" rx="${(z * .12).toFixed(2)}" fill="${c[i % 5]}" opacity=".9" transform="rotate(${(r() * 180) | 0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`
@@ -38,7 +38,7 @@ function confettis(seed, n, w, h, unit, avoid) {
 
 // ------------------------------------------------------------------ 1. Marque-pages (4 par A4, recto puis verso)
 const LIVRES = ['Matthieu', 'Marc', 'Luc', 'Jean', 'Actes', 'Romains', '1 Corinthiens', '2 Corinthiens', 'Galates', 'Éphésiens', 'Philippiens', 'Colossiens', '1 Thessaloniciens', '2 Thessaloniciens', '1 Timothée', '2 Timothée', 'Tite', 'Philémon', 'Hébreux', 'Jacques', '1 Pierre', '2 Pierre', '1 Jean', '2 Jean', '3 Jean', 'Jude', 'Apocalypse'];
-const COCHE = `<svg viewBox="0 0 10 10" width="2.6mm" height="2.6mm"><circle cx="5" cy="5" r="5" fill="#1f8a55"/><path d="M2.6 5.2l1.6 1.6 3.3-3.4" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const COCHE = `<svg viewBox="0 0 10 10" width="2.6mm" height="2.6mm"><circle cx="5" cy="5" r="5" fill="#077a72"/><path d="M2.6 5.2l1.6 1.6 3.3-3.4" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function marquePages() {
   const W = 48, H = 200, G = 2, n = 4, X0 = (210 - (n * W + (n - 1) * G)) / 2, Y0 = (297 - H) / 2;
   const reperes = () => { // traits de coupe
@@ -68,17 +68,17 @@ function marquePages() {
   .mp>:not(svg):not(.groupe):not(.periode):not(.url){position:relative}
   .badge{width:max-content;margin:5mm auto 0}
   .nom{font:800 2.5mm/1 Montserrat;letter-spacing:.35mm;text-align:center;margin-top:2mm}
-  .sur{font-size:2.7mm;color:#ffd24a;text-align:center;margin-top:4mm}
+  .sur{font-size:2.7mm;color:#ffd27a;text-align:center;margin-top:4mm}
   .groupe{position:absolute;left:-3mm;bottom:-1mm;width:54mm;filter:drop-shadow(0 1.5mm 2mm rgba(0,0,0,.45))}
   .cit{font:italic 600 3.4mm/1.3 Montserrat;text-align:center;margin:8mm 2mm 0}
-  .q45{text-align:center;margin-top:10mm}.q45 b{display:block;font:normal 25mm/1 'Luckiest Guy';color:#ffd24a;text-shadow:0 .5mm 0 #c24a0c,0 1mm 2mm rgba(0,0,0,.4)}.q45 span{display:block;font:3.6mm/1.15 Anton;letter-spacing:.5mm;margin-top:-1mm}.ref{font:800 2.6mm/1 Montserrat;color:#ffd24a;margin-top:1.5mm;text-align:center}
+  .q45{text-align:center;margin-top:10mm}.q45 b{display:block;font:normal 25mm/1 'Luckiest Guy';color:#ffd27a;text-shadow:0 .5mm 0 #c24a0c,0 1mm 2mm rgba(0,0,0,.4)}.q45 span{display:block;font:3.6mm/1.15 Anton;letter-spacing:.5mm;margin-top:-1mm}.ref{font:800 2.6mm/1 Montserrat;color:#ffd27a;margin-top:1.5mm;text-align:center}
   .date{width:max-content;margin:5mm auto 0;background:#e8601c;border-radius:3mm;padding:1.2mm 3mm;font:800 2.8mm/1 Montserrat;letter-spacing:.3mm}
-  .dos{background:#fff;border:.35mm solid #0b4a33;padding:5mm 4mm 0}.dos .logo{display:block;width:27mm;margin:0 auto 2.5mm}
-  .dos .titre{font:600 3.1mm/1.25 Montserrat;text-align:center;color:#0b4a33}.dos .titre b{font-weight:900;color:#e8601c}
-  .livres{margin:3mm 0 0 1.5mm}.livres div{display:flex;align-items:center;gap:1.6mm;font:600 2.75mm/1 Montserrat;height:4.05mm;color:#12261c}
-  .nomligne{margin-top:5mm;display:flex;align-items:flex-end;gap:1.5mm;font:800 2.6mm/1 Montserrat;color:#0b4a33}.nomligne i{flex:1;border-bottom:.3mm solid #0b4a33;height:5mm}
-  .periode{position:absolute;left:0;right:0;bottom:8.5mm;text-align:center;font:600 2.4mm/1.2 Montserrat;color:#5e6e66}
-  .url{position:absolute;left:0;right:0;bottom:4mm;text-align:center;font:700 2.3mm/1 Montserrat;color:#1f8a55}`;
+  .dos{background:#fff;border:.35mm solid #024542;padding:5mm 4mm 0}.dos .logo{display:block;width:27mm;margin:0 auto 2.5mm}
+  .dos .titre{font:600 3.1mm/1.25 Montserrat;text-align:center;color:#024542}.dos .titre b{font-weight:900;color:#e8601c}
+  .livres{margin:3mm 0 0 1.5mm}.livres div{display:flex;align-items:center;gap:1.6mm;font:600 2.75mm/1 Montserrat;height:4.05mm;color:#17302d}
+  .nomligne{margin-top:5mm;display:flex;align-items:flex-end;gap:1.5mm;font:800 2.6mm/1 Montserrat;color:#024542}.nomligne i{flex:1;border-bottom:.3mm solid #024542;height:5mm}
+  .periode{position:absolute;left:0;right:0;bottom:8.5mm;text-align:center;font:600 2.4mm/1.2 Montserrat;color:#566a68}
+  .url{position:absolute;left:0;right:0;bottom:4mm;text-align:center;font:700 2.3mm/1 Montserrat;color:#077a72}`;
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
   <div class="page">${[0, 1, 2, 3].map(recto).join('')}${reperes()}</div>
   <div class="page">${[0, 1, 2, 3].map(verso).join('')}${reperes()}</div></body></html>`;
@@ -90,12 +90,12 @@ function murAffiche() {
   .a{width:420mm;height:297mm;padding:22mm 26mm}.a>:not(svg){position:relative}
   .haut{display:flex}
   .haut b{font:900 9mm/1 Montserrat;letter-spacing:1mm}
-  .sur{margin-top:8mm;font-size:11mm;color:#ffd24a}
+  .sur{margin-top:8mm;font-size:11mm;color:#ffd27a}
   h1{font:normal 44mm/1 'Luckiest Guy';letter-spacing:1mm;margin-top:4mm;${viensShadow(1.6)};transform:rotate(-2deg);transform-origin:left}
   .s{font-size:21mm;margin-top:3mm}
-  .etapes{display:flex;gap:8mm;margin-top:9mm}.etapes div{background:rgba(5,44,27,.55);border:.6mm solid rgba(255,210,74,.7);border-radius:6mm;padding:6mm 7mm;flex:1;font:700 7.5mm/1.3 Montserrat}
+  .etapes{display:flex;gap:8mm;margin-top:9mm}.etapes div{background:rgba(1,45,43,.55);border:.6mm solid rgba(255,210,122,.7);border-radius:6mm;padding:6mm 7mm;flex:1;font:700 7.5mm/1.3 Montserrat}
   .etapes div i{display:block;font:normal 12mm/1 'Luckiest Guy';color:#ff8a2a;font-style:normal;margin-bottom:2mm}
-  .ref{text-align:right;margin-top:6mm;font:italic 600 7mm/1 Montserrat;color:#ffe08a}`;
+  .ref{text-align:right;margin-top:6mm;font:italic 600 7mm/1 Montserrat;color:#ffd98a}`;
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
   <div class="a vert">${rayonsSvg(420,297,350,170,330)}${confettis(9, 90, 420, 297, 5, (x, y) => x < 330 && y > 60 && y < 250)}
   <div class="haut">${logoSvg({ variante: 'sombre', style: 'height:36mm;display:block;filter:drop-shadow(0 1mm 2mm rgba(0,0,0,.35))' })}</div>
@@ -106,18 +106,18 @@ function murAffiche() {
   <div class="ref">«${NB}Ta parole est une lampe à mes pieds.${NB}» Psaume 119.105</div></div></body></html>`;
 }
 function murCartes() {
-  const cols = ['#e8601c', '#1f8a55', '#f2b705', '#7a3ae0'];
+  const cols = ['#e8601c', '#077a72', '#f2a91e', '#7a3ae0'];
   const carte = (i) => `<div class="c" style="--k:${cols[i % 4]}"><div class="h"><span>Le verset qui m’a marqué</span>${logoSvg({ style: 'height:9mm;display:block;margin:-1mm 0' })}</div>
     <div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div>
     <div class="pied"><div><small>Référence</small><i></i></div><div><small>Prénom</small><i></i></div></div></div>`;
   const css = `${BASE}@page{size:A4;margin:0}body{width:210mm}
   .p{width:210mm;height:297mm;padding:8mm 7mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:5mm;break-after:page}
-  .c{border:.6mm dashed #9bb3a5;border-radius:4mm;padding:4mm 5mm;display:flex;flex-direction:column;position:relative;background:#fff}
+  .c{border:.6mm dashed #9fbfba;border-radius:4mm;padding:4mm 5mm;display:flex;flex-direction:column;position:relative;background:#fff}
   .c::before{content:"";position:absolute;inset:1.6mm;border:1.4mm solid var(--k);border-radius:3mm;pointer-events:none}
-  .h{display:flex;justify-content:space-between;align-items:center;margin:1.5mm 1.5mm 2mm}.h span{font:800 4mm/1 Montserrat;color:#0b4a33}
+  .h{display:flex;justify-content:space-between;align-items:center;margin:1.5mm 1.5mm 2mm}.h span{font:800 4mm/1 Montserrat;color:#024542}
   .h img{height:9mm;display:block;margin:-1mm 0}
-  .l{border-bottom:.3mm solid #c9d8ce;height:8.5mm;margin:0 2mm}
-  .pied{display:flex;gap:5mm;margin:auto 2mm 1.5mm}.pied div{flex:1;display:flex;align-items:flex-end;gap:1.5mm}.pied small{font:700 2.8mm/1 Montserrat;color:#5e6e66}.pied i{flex:1;border-bottom:.3mm solid #0b4a33;height:5mm}`;
+  .l{border-bottom:.3mm solid #cfdad6;height:8.5mm;margin:0 2mm}
+  .pied{display:flex;gap:5mm;margin:auto 2mm 1.5mm}.pied div{flex:1;display:flex;align-items:flex-end;gap:1.5mm}.pied small{font:700 2.8mm/1 Montserrat;color:#566a68}.pied i{flex:1;border-bottom:.3mm solid #024542;height:5mm}`;
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
   <div class="p">${[0, 1, 2, 3, 4, 5, 6, 7].map(carte).join('')}</div></body></html>`;
 }
@@ -159,29 +159,29 @@ function calendrier() {
   .tete .badge{width:max-content;margin-top:2mm}
   .tete .viens{position:absolute;left:75mm;top:17mm;font-size:16mm;${viensShadow(0.7)}}
   .tete .an{position:absolute;right:10mm;top:9mm;text-align:right}
-  .tete .an b{display:block;font:normal 25mm/1 Anton;color:#ffd24a;letter-spacing:1mm}
+  .tete .an b{display:block;font:normal 25mm/1 Anton;color:#ffd27a;letter-spacing:1mm}
   .tete .an span{display:block;font:30px/1 'Great Vibes';font-size:7.5mm;color:#fff;margin-top:-1mm}
   .corps{flex:1;padding:4mm 8mm 0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,auto);gap:4.5mm 5mm;align-content:space-evenly}
-  .m h3{font:900 4mm/1 Montserrat;color:#0b4a33;border-bottom:.5mm solid #e8601c;padding-bottom:1mm;margin-bottom:1mm;text-transform:uppercase;letter-spacing:.3mm}
+  .m h3{font:900 4mm/1 Montserrat;color:#024542;border-bottom:.5mm solid #e8601c;padding-bottom:1mm;margin-bottom:1mm;text-transform:uppercase;letter-spacing:.3mm}
   .g{display:grid;grid-template-columns:repeat(7,1fr);font:600 3mm/1 Montserrat;text-align:center;row-gap:.6mm}
-  .g b{font:800 2.4mm/1.8 Montserrat;color:#5e6e66}.g span{height:5mm;line-height:5mm;width:5mm;margin:0 auto;border-radius:50%}
+  .g b{font:800 2.4mm/1.8 Montserrat;color:#566a68}.g span{height:5mm;line-height:5mm;width:5mm;margin:0 auto;border-radius:50%}
   .g .dim{color:#e8601c;font-weight:800}
-  .g .f{background:#dff0e5;color:#0b4a33;font-weight:800}.g .c{background:#0b4a33;color:#fff;font-weight:800}
-  .g .v{background:#e8601c;color:#fff;font-weight:900;box-shadow:0 0 0 .5mm #ffd24a}
-  .m p{font:italic 500 2.6mm/1.3 Montserrat;color:#12261c;margin-top:1.5mm;min-height:10mm}.m p em{font-style:normal;font-weight:800;color:#1f8a55}
-  .leg{display:flex;gap:5mm;justify-content:center;font:600 2.4mm/1 Montserrat;color:#5e6e66;padding:2.5mm 0 0}.leg span{display:flex;align-items:center;gap:1.3mm}.leg i{width:3mm;height:3mm;border-radius:50%;display:inline-block}
-  .noms{margin:3mm 8mm 7mm;border:.7mm solid #0b4a33;border-radius:4mm;padding:3.5mm 5mm 3mm;position:relative;flex:none}
+  .g .f{background:#e2f0ed;color:#024542;font-weight:800}.g .c{background:#024542;color:#fff;font-weight:800}
+  .g .v{background:#e8601c;color:#fff;font-weight:900;box-shadow:0 0 0 .5mm #ffd27a}
+  .m p{font:italic 500 2.6mm/1.3 Montserrat;color:#17302d;margin-top:1.5mm;min-height:10mm}.m p em{font-style:normal;font-weight:800;color:#077a72}
+  .leg{display:flex;gap:5mm;justify-content:center;font:600 2.4mm/1 Montserrat;color:#566a68;padding:2.5mm 0 0}.leg span{display:flex;align-items:center;gap:1.3mm}.leg i{width:3mm;height:3mm;border-radius:50%;display:inline-block}
+  .noms{margin:3mm 8mm 7mm;border:.7mm solid #024542;border-radius:4mm;padding:3.5mm 5mm 3mm;position:relative;flex:none}
   .noms .et{position:absolute;top:-3.4mm;left:6mm;background:#e8601c;color:#fff;font:800 3mm/1 Montserrat;letter-spacing:.4mm;padding:1.2mm 3mm;border-radius:3mm}
-  .noms .proprio{display:flex;align-items:flex-end;gap:2mm;font:800 3.2mm/1 Montserrat;color:#0b4a33;margin-top:1.5mm}.noms .proprio i{flex:1;border-bottom:.35mm solid #0b4a33;height:6mm}
-  .noms .sous{font:600 2.6mm/1.2 Montserrat;color:#5e6e66;margin:3mm 0 1mm}
-  .noms .lignes{display:grid;grid-template-columns:repeat(4,1fr);gap:0 5mm}.noms .lignes i{border-bottom:.3mm dashed #9bb3a5;height:6.4mm}`;
+  .noms .proprio{display:flex;align-items:flex-end;gap:2mm;font:800 3.2mm/1 Montserrat;color:#024542;margin-top:1.5mm}.noms .proprio i{flex:1;border-bottom:.35mm solid #024542;height:6mm}
+  .noms .sous{font:600 2.6mm/1.2 Montserrat;color:#566a68;margin:3mm 0 1mm}
+  .noms .lignes{display:grid;grid-template-columns:repeat(4,1fr);gap:0 5mm}.noms .lignes i{border-bottom:.3mm dashed #9fbfba;height:6.4mm}`;
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body><div class="feuille">
   <div class="tete vert">${rayonsSvg(210,50,170,30,150)}${confettis(21, 30, 210, 50, 2.2, (x, y) => x < 140)}
     <div class="badge">${logoSvg({ variante: 'sombre', style: 'height:30mm;display:block;filter:drop-shadow(0 .5mm 1mm rgba(0,0,0,.35))' })}</div>
     <div class="viens">VIENS${NB}!</div>
     <div class="an"><b>2027</b><span>Une année avec la Parole</span></div></div>
   <div class="corps">${mois}</div>
-  <div class="leg"><span><i style="background:#dff0e5;border:.2mm solid #1f8a55"></i>Jour férié au Cameroun</span><span><i style="background:#0b4a33"></i>Vendredi saint, Pâques, Ascension, Pentecôte, Noël</span><span><i style="background:#e8601c"></i>22 décembre : un an de «${NB}Viens${NB}!${NB}»</span></div>
+  <div class="leg"><span><i style="background:#e2f0ed;border:.2mm solid #077a72"></i>Jour férié au Cameroun</span><span><i style="background:#024542"></i>Vendredi saint, Pâques, Ascension, Pentecôte, Noël</span><span><i style="background:#e8601c"></i>22 décembre : un an de «${NB}Viens${NB}!${NB}»</span></div>
   <div class="noms"><span class="et">ILS ÉTAIENT LÀ · 22 DÉCEMBRE 2026</span>
     <div class="proprio">Ce calendrier appartient à<i></i></div>
     <div class="sous">Faites signer ceux qui ont lu avec vous et ceux qui étaient à la rencontre :</div>
@@ -202,25 +202,25 @@ function cadre({ mode }) { // mode : 'impression' (trait de coupe), 'apercu' (ph
   const css = `${BASE}@page{size:${u(w)} ${u(h)};margin:0}html,body{width:${u(w)};height:${u(h)};background:${mode === 'transparent' ? 'transparent' : '#fff'}}
   .z{position:absolute;inset:0}
   .fond{clip-path:path(evenodd,'${trou}')}
-  .photo{position:absolute;left:${u(x)};top:${u(y)};width:${u(ow)};height:${u(oh)};border-radius:${u(r)};overflow:hidden;background:#cfe3d6}
+  .photo{position:absolute;left:${u(x)};top:${u(y)};width:${u(ow)};height:${u(oh)};border-radius:${u(r)};overflow:hidden;background:#d2e8e5}
   .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-  .bord{position:absolute;left:${u(x - 6)};top:${u(y - 6)};width:${u(ow + 12)};height:${u(oh + 12)};border:${u(6)} solid #ffd24a;border-radius:${u(r + 6)}}
+  .bord{position:absolute;left:${u(x - 6)};top:${u(y - 6)};width:${u(ow + 12)};height:${u(oh + 12)};border:${u(6)} solid #ffd27a;border-radius:${u(r + 6)}}
   .coupe{position:absolute;left:${u(x)};top:${u(y)};width:${u(ow)};height:${u(oh)};border:${u(1.2)} dashed #ff00a0;border-radius:${u(r)}}
   .coupe span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 ${u(16)}/1.3 Montserrat;color:#ff00a0;text-align:center;white-space:nowrap}
   .haut{position:absolute;left:0;right:0;top:${u(20)};text-align:center}
   .haut .badge{display:inline-block}
   .haut .viens{font-size:${u(112)};${viensShadow(4.5 * s)};margin-top:${u(10)};display:inline-block}
-  .ruban{display:inline-block;transform:rotate(-2deg);background:#ffd24a;color:#0b4a33;font:${u(24)}/1 Anton;letter-spacing:${u(3)};padding:${u(10)} ${u(18)} ${u(12)};border-radius:${u(8)};border:${u(3)} solid #fff;box-shadow:0 ${u(6)} ${u(14)} rgba(0,0,0,.35)}
+  .ruban{display:inline-block;transform:rotate(-2deg);background:#ffd27a;color:#024542;font:${u(24)}/1 Anton;letter-spacing:${u(3)};padding:${u(10)} ${u(18)} ${u(12)};border-radius:${u(8)};border:${u(3)} solid #fff;box-shadow:0 ${u(6)} ${u(14)} rgba(0,0,0,.35)}
   .bas{position:absolute;left:0;right:0;top:${u(y + oh + 22)};text-align:center;color:#fff}
   .bas .l1{font:${u(46)}/1 Anton;letter-spacing:${u(4)};margin-top:${u(16)}}
-  .bas .l2{font:${u(54)}/1 'Great Vibes';color:#ffe08a;margin-top:${u(8)}}
+  .bas .l2{font:${u(54)}/1 'Great Vibes';color:#ffd98a;margin-top:${u(8)}}
   .bas .l3{display:inline-flex;gap:${u(14)};margin-top:${u(18)};align-items:center}
   .bas .l3 span{background:#e8601c;border-radius:${u(30)};padding:${u(9)} ${u(20)};font:800 ${u(22)}/1 Montserrat;letter-spacing:${u(1)}}
-  .bas .l3 em{font:italic 600 ${u(17)}/1 Montserrat;color:#d9ebdf}
+  .bas .l3 em{font:italic 600 ${u(17)}/1 Montserrat;color:#d6ecea}
   .st{position:absolute;transform-origin:center;font:800 ${u(21)}/1 Montserrat;padding:${u(9)} ${u(16)};border-radius:${u(30)};border:${u(3.5)} solid #fff;box-shadow:0 ${u(6)} ${u(12)} rgba(0,0,0,.35);white-space:nowrap}`;
   const st = (txt, cote, top, fond, coul, bord, rot) => `<div class="st" style="${cote}:${u(55)};top:${u(top)};background:${fond};color:${coul};border-color:${bord};transform:translate(${cote === 'left' ? '-50%' : '50%'},-50%) rotate(${rot}deg)">${txt}</div>`;
-  const stickers = st('Louange', 'left', 360, '#ff7a1a', '#fff', '#fff', -86) + st('Témoignages', 'left', 640, '#ffd24a', '#0b4a33', '#fff', -94)
-    + st('Prière', 'right', 400, '#fff', '#0b4a33', '#ff7a1a', 86) + st('Casse-croûte', 'right', 660, '#7a3ae0', '#fff', '#fff', 94);
+  const stickers = st('Louange', 'left', 360, '#ff7a1a', '#fff', '#fff', -86) + st('Témoignages', 'left', 640, '#ffd27a', '#024542', '#fff', -94)
+    + st('Prière', 'right', 400, '#fff', '#024542', '#ff7a1a', 86) + st('Casse-croûte', 'right', 660, '#7a3ae0', '#fff', '#fff', 94);
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
   ${mode === 'apercu' ? `<div class="photo"><img src="${A('groupe-detoure.webp')}"></div>` : ''}
   <div class="z fond vert">${rayonsSvg(w,h,350,520,700)}${confettis(5, 160, w, h, 11, (px, py) => px > x - 20 && px < x + ow + 20 && py > y - 20 && py < y + oh + 20)}
