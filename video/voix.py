@@ -75,9 +75,9 @@ async def main(src, dest):
             sous.append({"debut": round(s, 3), "fin": round(s + dd, 3), "texte": p})
             s += dd
         lignes.append({**l, "fichier": f, "debut": round(t, 3), "fin": round(t + d, 3), "sous": sous})
-        t += d
+        t += d + l.get("apres", 0)
         scene_prec = l["scene"]
-    total = t + FIN
+    total = t + data.get("tenue", FIN)
     json.dump({**data, "lignes": lignes, "duree": round(total, 3)}, open(os.path.join(dest, "timeline.json"), "w"), ensure_ascii=False, indent=1)
     print(f"{len(lignes)} répliques, durée {total:.1f} s")
 

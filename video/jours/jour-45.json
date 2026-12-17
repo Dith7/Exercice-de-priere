@@ -1,0 +1,251 @@
+{
+ "jour": 45,
+ "titre": "Viens",
+ "reference": "Apocalypse 22",
+ "passage": "Apocalypse 17 – 22",
+ "question": "Jésus vous dit : Viens. Que lui répondez-vous aujourd'hui ?",
+ "lignes": [
+  {
+   "scene": "ouverture",
+   "voix": "narr",
+   "ambiance": "transition",
+   "texte": "Jour quarante-cinq. Le dernier jour. Quarante-cinq jours, vingt-sept livres… et nous voici à la dernière page."
+  },
+  {
+   "scene": "lampe",
+   "voix": "jean",
+   "tag": "L'apôtre Jean raconte",
+   "ambiance": "grave",
+   "texte": "Je suis revenu de Patmos. Je suis vieux. J'ai relu une dernière fois ce que le Seigneur m'a montré… et j'ai compris. Toute ma vie, il ne m'a dit qu'un seul mot."
+  },
+  {
+   "scene": "titre",
+   "voix": "jesus",
+   "ambiance": "transition",
+   "texte": "Viens."
+  },
+  {
+   "scene": "jourdain",
+   "voix": "jean",
+   "tag": "L'apôtre Jean raconte",
+   "ambiance": "espoir",
+   "texte": "Le premier jour, au bord du Jourdain, André et moi, nous le suivions. Il s'est retourné."
+  },
+  {
+   "scene": "jourdain",
+   "voix": "jesus",
+   "fx": "venez",
+   "tag": "Jésus",
+   "ref": "Jean 1.39",
+   "ambiance": "espoir",
+   "texte": "Venez, et voyez."
+  },
+  {
+   "scene": "lac",
+   "voix": "jean",
+   "tag": "L'apôtre Jean raconte",
+   "ambiance": "grave",
+   "texte": "Une nuit de tempête, Pierre lui a crié : « Seigneur, ordonne que j'aille vers toi. »"
+  },
+  {
+   "scene": "lac",
+   "voix": "jesus",
+   "fx": "viens",
+   "tag": "Jésus",
+   "ref": "Matthieu 14.29",
+   "ambiance": "espoir",
+   "texte": "Viens !"
+  },
+  {
+   "scene": "jericho",
+   "voix": "jean",
+   "tag": "L'apôtre Jean raconte",
+   "ambiance": "espoir",
+   "texte": "À Jéricho, un homme méprisé de tous était monté dans un arbre pour le voir passer."
+  },
+  {
+   "scene": "jericho",
+   "voix": "jesus",
+   "fx": "zachee",
+   "tag": "Jésus",
+   "ref": "Luc 19.5",
+   "ambiance": "espoir",
+   "texte": "Zachée, hâte-toi de descendre ; car il faut que je demeure aujourd'hui dans ta maison."
+  },
+  {
+   "scene": "foule",
+   "voix": "jean",
+   "tag": "L'apôtre Jean raconte",
+   "ambiance": "grave",
+   "texte": "Il voyait les foules, épuisées, comme des brebis qui n'ont point de berger."
+  },
+  {
+   "scene": "foule",
+   "voix": "jesus",
+   "fx": "repos",
+   "tag": "Jésus",
+   "ref": "Matthieu 11.28",
+   "ambiance": "espoir",
+   "texte": "Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos."
+  },
+  {
+   "scene": "tombeau",
+   "voix": "jean",
+   "tag": "L'apôtre Jean raconte",
+   "ambiance": "grave",
+   "texte": "Même devant un tombeau, il appelait."
+  },
+  {
+   "scene": "tombeau",
+   "voix": "jesus",
+   "fx": "lazare",
+   "tag": "Jésus",
+   "ref": "Jean 11.43",
+   "ambiance": "espoir",
+   "texte": "Lazare, sors !"
+  },
+  {
+   "scene": "braises",
+   "voix": "jean",
+   "tag": "L'apôtre Jean raconte",
+   "ambiance": "grave",
+   "texte": "Et après sa résurrection, au bord du lac, Pierre n'osait plus le regarder."
+  },
+  {
+   "scene": "braises",
+   "voix": "jesus",
+   "fx": "mangez",
+   "tag": "Jésus",
+   "ref": "Jean 21.12",
+   "ambiance": "espoir",
+   "texte": "Venez, mangez."
+  },
+  {
+   "scene": "rappel",
+   "voix": "jean",
+   "fx": "rappel",
+   "tag": "L'apôtre Jean raconte",
+   "ambiance": "espoir",
+   "texte": "Nous sommes venus. Puis nous sommes partis dire à d'autres : Venez. Paul, sur le chemin de Damas. Le geôlier de Philippes. Onésime, l'esclave en fuite. Gaïus, qui ouvrait sa porte…"
+  },
+  {
+   "scene": "ville",
+   "voix": "jean",
+   "fx": "descend",
+   "tag": "Jean, dans sa vision",
+   "ref": "Apocalypse 21.2-4",
+   "citation": "« Il essuiera toute larme »",
+   "ambiance": "espoir",
+   "texte": "Je vis descendre du ciel la ville sainte, la nouvelle Jérusalem. Et j'entendis une forte voix : Voici le tabernacle de Dieu avec les hommes ! Il essuiera toute larme de leurs yeux, et la mort ne sera plus."
+  },
+  {
+   "scene": "ville",
+   "voix": "jean",
+   "fx": "fleuve",
+   "tag": "Jean, dans sa vision",
+   "ref": "Apocalypse 21.25 ; 22.1-2",
+   "citation": "« Ses portes ne se fermeront point »",
+   "ambiance": "espoir",
+   "texte": "Ses portes ne se fermeront point. Un fleuve d'eau de la vie sortait du trône de Dieu et de l'Agneau. Et l'arbre de vie était là, ses feuilles pour la guérison des nations."
+  },
+  {
+   "scene": "procession",
+   "voix": "narr",
+   "fx": "procession",
+   "ambiance": "espoir",
+   "texte": "Par ces portes, ils entrent. La Samaritaine, qui avait soif. Pierre, qui avait renié. Paul, qui persécutait. Onésime, l'esclave en fuite. La veuve qu'on avait renvoyée. La mère de Smyrne, et son fils."
+  },
+  {
+   "scene": "procession",
+   "voix": "jean",
+   "fx": "face",
+   "tag": "L'apôtre Jean",
+   "ref": "Apocalypse 22.4",
+   "ambiance": "espoir",
+   "texte": "Et moi, le vieux Jean, j'entre aussi. Ils verront sa face, et son nom sera sur leurs fronts.",
+   "cam": [
+    360,
+    500,
+    1
+   ],
+   "cam2": [
+    330,
+    640,
+    1.45
+   ]
+  },
+  {
+   "scene": "table",
+   "voix": "narr",
+   "fx": "place",
+   "ambiance": "espoir",
+   "texte": "À la grande table, il reste une place. Elle est pour vous.",
+   "cam": [
+    360,
+    500,
+    1
+   ],
+   "cam2": [
+    365,
+    690,
+    1.3
+   ]
+  },
+  {
+   "scene": "appel",
+   "voix": "jesus",
+   "fx": "appel",
+   "tag": "Jésus",
+   "ref": "Apocalypse 22.17",
+   "citation": "« Que celui qui a soif vienne »",
+   "ambiance": "espoir",
+   "texte": "L'Esprit et l'épouse disent : Viens. Que celui qui a soif vienne ; que celui qui veut prenne de l'eau de la vie, gratuitement."
+  },
+  {
+   "scene": "appel",
+   "voix": "jesus",
+   "fx": "bientot",
+   "tag": "Jésus",
+   "ref": "Apocalypse 22.20",
+   "ambiance": "espoir",
+   "texte": "Oui, je viens bientôt."
+  },
+  {
+   "scene": "appel",
+   "voix": "jean",
+   "fx": "amen",
+   "tag": "L'apôtre Jean",
+   "ref": "Apocalypse 22.20",
+   "ambiance": "espoir",
+   "texte": "Amen ! Viens, Seigneur Jésus !"
+  },
+  {
+   "scene": "aujourdhui",
+   "voix": "narr",
+   "pill": "Pour nous aujourd'hui",
+   "ambiance": "espoir",
+   "texte": "Vous avez lu tout le Nouveau Testament. Le livre se termine, mais le chemin continue. Relisez. Priez. Et dites à quelqu'un : Viens."
+  },
+  {
+   "scene": "benediction",
+   "voix": "jean",
+   "tag": "L'apôtre Jean",
+   "ref": "Apocalypse 22.21",
+   "ambiance": "espoir",
+   "texte": "Que la grâce du Seigneur Jésus soit avec vous tous. Amen."
+  },
+  {
+   "scene": "generique",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Merci d'avoir marché avec nous ces quarante-cinq jours.",
+   "apres": 16
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Et vous ? Jésus vous dit : Viens. Que lui répondez-vous aujourd'hui ?"
+  }
+ ]
+}
