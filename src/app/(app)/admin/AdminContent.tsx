@@ -171,6 +171,7 @@ export async function AdminContent({ tab, filter, base = "/admin" }: { tab: TabI
             status: row.status,
             fullName: row.fullName,
             phone: row.phone,
+            team: row.team,
             highlight: row.highlight,
             testimony: row.testimony,
             testimonyText: row.testimonyText,

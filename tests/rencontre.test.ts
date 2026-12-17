@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_MEETING, csvCell, meetingMessages, meetingWhen, registrationSchema } from "@/lib/rencontre";
+import { DEFAULT_MEETING, csvCell, meetingMessages, meetingWhen, registrationSchema, teamLabel } from "@/lib/rencontre";
 
 describe("meetingWhen", () => {
   it("écrit la date en français", () => {
@@ -12,7 +12,7 @@ describe("meetingWhen", () => {
 });
 
 describe("registrationSchema", () => {
-  const ok = { fullName: "Esther Mballa", phone: "+237 699 98 76 54", testimony: false, help: [] };
+  const ok = { fullName: "Esther Mballa", phone: "+237 699 98 76 54", team: "paix", testimony: false, help: [] };
   it("accepte une inscription minimale", () => {
     expect(registrationSchema.safeParse(ok).success).toBe(true);
   });
@@ -26,6 +26,25 @@ describe("registrationSchema", () => {
   });
   it("refuse une aide inconnue", () => {
     expect(registrationSchema.safeParse({ ...ok, help: ["cuisine"] }).success).toBe(false);
+  });
+  it("accepte les nattes comme aide", () => {
+    expect(registrationSchema.parse({ ...ok, help: ["nattes", "accueil"] }).help).toEqual(["nattes", "accueil"]);
+  });
+  it("exige une team connue, ou aucune", () => {
+    const { team: _team, ...sansTeam } = ok;
+    expect(registrationSchema.safeParse(sansTeam).success).toBe(false);
+    expect(registrationSchema.safeParse({ ...ok, team: "inconnue" }).success).toBe(false);
+    expect(registrationSchema.safeParse({ ...ok, team: "aucune" }).success).toBe(true);
+    expect(registrationSchema.safeParse({ ...ok, team: "fidelite" }).success).toBe(true);
+  });
+});
+
+describe("teamLabel", () => {
+  it("écrit le nom de la team, ou rien si elle n'est pas indiquée", () => {
+    expect(teamLabel("fidelite")).toBe("EDP FIDÉLITÉ");
+    expect(teamLabel("aucune")).toBe("Aucune team");
+    expect(teamLabel("aucune", "en")).toBe("No team");
+    expect(teamLabel(null)).toBe("");
   });
 });
 

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { csvCell, helpLabel } from "@/lib/rencontre";
+import { csvCell, helpLabel, teamLabel } from "@/lib/rencontre";
 import { listRegistrations } from "@/lib/rencontreData";
 import { getCurrentMember, hasAdminAccess, isAdminPseudo } from "@/lib/session";
 
@@ -15,12 +15,13 @@ export async function GET() {
     return NextResponse.json({ error: "Accès refusé" }, { status: 403 });
   }
   const rows = (await listRegistrations()).filter((row) => row.status === "inscrit");
-  const header = ["Nom et prénom", "Pseudo", "Téléphone", "Moment marquant", "Témoignage", "Témoignage (détail)", "Sujet de prière", "Participation à l'organisation", "Inscrit le", "Présent"];
+  const header = ["Nom et prénom", "Pseudo", "Téléphone", "Team", "Moment marquant", "Témoignage", "Témoignage (détail)", "Sujet de prière", "Participation à l'organisation", "Inscrit le", "Présent"];
   const lines = rows.map((row) =>
     [
       row.fullName,
       row.pseudo,
       row.phone,
+      teamLabel(row.team),
       row.highlight,
       row.testimony ? "Oui" : "Non",
       row.testimonyText,

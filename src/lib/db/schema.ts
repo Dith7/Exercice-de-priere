@@ -182,6 +182,7 @@ export const meetingRegistrations = pgTable("meeting_registrations", {
   status: text("status").notNull(),
   fullName: text("full_name"),
   phone: text("phone"),
+  team: text("team"),
   highlight: text("highlight"),
   testimony: boolean("testimony"),
   testimonyText: text("testimony_text"),

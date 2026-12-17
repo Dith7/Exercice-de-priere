@@ -50,6 +50,7 @@ export const HELP_OPTIONS = [
   { id: "accueil", fr: "Accueil", en: "Welcome" },
   { id: "louange", fr: "Louange", en: "Worship" },
   { id: "repas", fr: "Casse-croûte", en: "Snacks" },
+  { id: "nattes", fr: "Nattes", en: "Mats" },
   { id: "installation", fr: "Installation et rangement", en: "Setting up and tidying" },
 ] as const;
 export type HelpId = (typeof HELP_OPTIONS)[number]["id"];
@@ -57,6 +58,26 @@ const HELP_IDS = HELP_OPTIONS.map((option) => option.id) as [HelpId, ...HelpId[]
 
 export function helpLabel(id: string, locale: Locale = "fr"): string {
   return HELP_OPTIONS.find((option) => option.id === id)?.[locale] ?? id;
+}
+
+/** Les sous-équipes du programme. « aucune » : le lecteur n'appartient à aucune team. */
+export const TEAMS = [
+  { id: "temperance", label: "EDP TEMPÉRANCE" },
+  { id: "patience", label: "EDP PATIENCE" },
+  { id: "fidelite", label: "EDP FIDÉLITÉ" },
+  { id: "grace", label: "EDP GRÂCE" },
+  { id: "paix", label: "EDP PAIX" },
+  { id: "sagesse", label: "EDP SAGESSE" },
+] as const;
+export const NO_TEAM = "aucune";
+export type TeamId = (typeof TEAMS)[number]["id"] | typeof NO_TEAM;
+const TEAM_IDS: [TeamId, ...TeamId[]] = [NO_TEAM, ...TEAMS.map((team) => team.id)];
+
+/** « EDP PAIX », « Aucune team », ou « » si la team n'a pas été indiquée (inscriptions d'avant le champ). */
+export function teamLabel(id: string | null | undefined, locale: Locale = "fr"): string {
+  if (!id) return "";
+  if (id === NO_TEAM) return locale === "en" ? "No team" : "Aucune team";
+  return TEAMS.find((team) => team.id === id)?.label ?? id;
 }
 
 /** « mardi 22 décembre 2026 à 15h30 » */
@@ -82,6 +103,7 @@ export const registrationSchema = z
   .object({
     fullName: texte(80).pipe(z.string().min(3, "Indiquez votre nom et votre prénom.")),
     phone: texte(30).pipe(z.string().regex(/^\+?[\d\s().-]{8,}$/, "Indiquez un numéro de téléphone valide.")),
+    team: z.enum(TEAM_IDS, { error: "Indiquez votre team." }),
     highlight: facultatif(500),
     testimony: z.boolean({ error: "Dites-nous si vous souhaitez partager un témoignage." }),
     testimonyText: facultatif(500),

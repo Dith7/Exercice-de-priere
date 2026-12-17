@@ -2,7 +2,7 @@
 
 import { type FormEvent, useState, useTransition } from "react";
 import { declineMeeting, registerForMeeting } from "@/app/(app)/actions";
-import { HELP_OPTIONS } from "@/lib/rencontre";
+import { HELP_OPTIONS, NO_TEAM, TEAMS } from "@/lib/rencontre";
 import { reloadIfAppUpdated } from "./appUpdate";
 import { ShareIcon } from "./icons";
 import { drawInvitationCard } from "./invitationCard";
@@ -12,6 +12,7 @@ import { type ShareRequest, ShareSheet } from "./ShareSheet";
 export type MeetingAnswers = {
   fullName: string;
   phone: string;
+  team: string;
   highlight: string;
   testimony: boolean | null;
   testimonyText: string;
@@ -19,7 +20,7 @@ export type MeetingAnswers = {
   help: string[];
 };
 
-const EMPTY: MeetingAnswers = { fullName: "", phone: "", highlight: "", testimony: null, testimonyText: "", prayer: "", help: [] };
+const EMPTY: MeetingAnswers = { fullName: "", phone: "", team: "", highlight: "", testimony: null, testimonyText: "", prayer: "", help: [] };
 
 /** Le formulaire d'inscription, aussi utilisé pour modifier une inscription. */
 export function MeetingForm({ initial, editing, onDone }: { initial?: MeetingAnswers; editing?: boolean; onDone?: () => void }) {
@@ -36,6 +37,7 @@ export function MeetingForm({ initial, editing, onDone }: { initial?: MeetingAns
     event.preventDefault();
     if (answers.fullName.trim().length < 3) return setError(t("Indiquez votre nom et votre prénom.", "Please enter your first and last name."));
     if (!/^\+?[\d\s().-]{8,}$/.test(answers.phone.trim())) return setError(t("Indiquez un numéro de téléphone valide.", "Please enter a valid phone number."));
+    if (!answers.team) return setError(t("Indiquez votre team.", "Please choose your team."));
     if (answers.testimony === null) return setError(t("Dites-nous si vous souhaitez partager un témoignage.", "Tell us whether you would like to share a testimony."));
     startTransition(async () => {
       try {
@@ -67,9 +69,24 @@ export function MeetingForm({ initial, editing, onDone }: { initial?: MeetingAns
         </label>
       </div>
 
+
+      <div className="carte pile sondage-bloc" role="group" aria-labelledby="q-team">
+        <h2 className="sondage-question" id="q-team">
+          <span className="sondage-numero">2</span>
+          {t("Votre team", "Your team")}
+        </h2>
+        <div className="sondage-choix">
+          {[...TEAMS.map((team) => ({ id: team.id as string, label: team.label })), { id: NO_TEAM, label: t("Je ne fais partie d'aucune team", "I'm not in any team") }].map((choice) => (
+            <label key={choice.id} data-coche={answers.team === choice.id}>
+              <input type="radio" name="team" checked={answers.team === choice.id} onChange={() => set("team", choice.id)} />
+              {choice.label}
+            </label>
+          ))}
+        </div>
+      </div>
       <div className="carte pile sondage-bloc">
         <h2 className="sondage-question">
-          <span className="sondage-numero">2</span>
+          <span className="sondage-numero">3</span>
           {t("Quel passage ou quelle vidéo vous a le plus marqué pendant ces 45 jours ?", "Which passage or video touched you most during these 45 days?")}{" "}
           <span className="facultatif">{t("facultatif", "optional")}</span>
         </h2>
@@ -81,7 +98,7 @@ export function MeetingForm({ initial, editing, onDone }: { initial?: MeetingAns
 
       <div className="carte pile sondage-bloc" role="group" aria-labelledby="q-temoignage">
         <h2 className="sondage-question" id="q-temoignage">
-          <span className="sondage-numero">3</span>
+          <span className="sondage-numero">4</span>
           {t("Souhaitez-vous partager un bref témoignage pendant la rencontre ?", "Would you like to share a short testimony during the gathering?")}
         </h2>
         <div className="sondage-choix sondage-choix-ligne">
@@ -105,7 +122,7 @@ export function MeetingForm({ initial, editing, onDone }: { initial?: MeetingAns
 
       <div className="carte pile sondage-bloc">
         <h2 className="sondage-question">
-          <span className="sondage-numero">4</span>
+          <span className="sondage-numero">5</span>
           {t("Avez-vous un sujet de prière à confier aux organisateurs ?", "Do you have a prayer request for the organisers?")}{" "}
           <span className="facultatif">{t("facultatif", "optional")}</span>
         </h2>
@@ -118,7 +135,7 @@ export function MeetingForm({ initial, editing, onDone }: { initial?: MeetingAns
 
       <div className="carte pile sondage-bloc" role="group" aria-labelledby="q-aide">
         <h2 className="sondage-question" id="q-aide">
-          <span className="sondage-numero">5</span>
+          <span className="sondage-numero">6</span>
           {t("Voulez-vous participer à l'organisation ?", "Would you like to take part in the organisation?")} <span className="facultatif">{t("facultatif", "optional")}</span>
         </h2>
         <div className="sondage-choix">
@@ -222,6 +239,11 @@ export function MeetingRegistered({ answers, when, place, placeDetails, open }: 
       {open ? (
         <section className="carte pile">
           <h2 className="titre-section">{t("Votre inscription", "Your registration")}</h2>
+          {!answers.team && (
+            <p className="alerte" role="status">
+              {t("Nouveau : indiquez votre team. Touchez « Modifier mes réponses ».", "New: please tell us your team. Tap “Change my answers”.")}
+            </p>
+          )}
           <p className="discret">{t("Vous pouvez modifier vos réponses ou annuler tant que les inscriptions sont ouvertes.", "You can change your answers or cancel while registration is open.")}</p>
           <button type="button" className="bouton bouton-secondaire" onClick={() => setEditing(true)}>
             {t("Modifier mes réponses", "Change my answers")}

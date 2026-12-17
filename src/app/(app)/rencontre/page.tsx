@@ -34,6 +34,7 @@ export default async function MeetingPage() {
           answers={{
             fullName: registration.fullName ?? member.displayName,
             phone: registration.phone ?? "",
+            team: registration.team ?? "",
             highlight: registration.highlight ?? "",
             testimony: registration.testimony,
             testimonyText: registration.testimonyText ?? "",

@@ -30,6 +30,7 @@ export type MemberRegistration = {
   status: RegistrationStatus;
   fullName: string | null;
   phone: string | null;
+  team: string | null;
   highlight: string | null;
   testimony: boolean | null;
   testimonyText: string | null;
@@ -54,7 +55,7 @@ export async function saveRegistration(memberId: number, data: Registration): Pr
 
 /** « Je ne pourrai pas venir » ou annulation : la fenêtre d'invitation ne revient plus. Les réponses sont effacées. */
 export async function setRegistrationStatus(memberId: number, status: "absent" | "annule"): Promise<void> {
-  const values = { status, fullName: null, phone: null, highlight: null, testimony: null, testimonyText: null, prayer: null, help: null, presentAt: null, updatedAt: new Date() };
+  const values = { status, fullName: null, phone: null, team: null, highlight: null, testimony: null, testimonyText: null, prayer: null, help: null, presentAt: null, updatedAt: new Date() };
   await db
     .insert(meetingRegistrations)
     .values({ memberId, ...values })

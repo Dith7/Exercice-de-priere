@@ -2,7 +2,7 @@
 
 import { type FormEvent, useState, useTransition } from "react";
 import { markMeetingPresence, setFlyerShared, setMeetingStatus, updateMeetingSettings } from "@/app/(app)/admin/actions";
-import { DEFAULT_MEETING, FLYER_ALT, FLYER_HEIGHT, FLYER_WIDTH, flyerUrl, HELP_OPTIONS, type MeetingSettings, type MeetingStatus, type RegistrationStatus } from "@/lib/rencontre";
+import { DEFAULT_MEETING, FLYER_ALT, FLYER_HEIGHT, FLYER_WIDTH, flyerUrl, HELP_OPTIONS, NO_TEAM, type MeetingSettings, type MeetingStatus, type RegistrationStatus, TEAMS, teamLabel } from "@/lib/rencontre";
 import { CheckIcon, CopyIcon, SearchIcon, ShareIcon } from "./icons";
 import { type ShareRequest, ShareSheet } from "./ShareSheet";
 
@@ -12,6 +12,7 @@ export type AdminRegistration = {
   status: RegistrationStatus;
   fullName: string | null;
   phone: string | null;
+  team: string | null;
   highlight: string | null;
   testimony: boolean | null;
   testimonyText: string | null;
@@ -104,6 +105,9 @@ function Figures({ rows }: { rows: AdminRegistration[] }) {
     ["Présents (pointés)", inscrits.filter((row) => row.present).length],
     ["Veulent témoigner", inscrits.filter((row) => row.testimony).length],
     ["Sujets de prière", inscrits.filter((row) => row.prayer).length],
+    ...TEAMS.map((team) => [team.label, inscrits.filter((row) => row.team === team.id).length] as [string, number]),
+    ["Aucune team", inscrits.filter((row) => row.team === NO_TEAM).length],
+    ["Team non indiquée", inscrits.filter((row) => !row.team).length],
     ...HELP_OPTIONS.map((option) => [`Participation : ${option.fr.toLowerCase()}`, inscrits.filter((row) => row.help.includes(option.id)).length] as [string, number]),
     ["Ne pourront pas venir", rows.filter((row) => row.status === "absent").length],
     ["Ont annulé", rows.filter((row) => row.status === "annule").length],
@@ -156,6 +160,9 @@ function Row({ row }: { row: AdminRegistration }) {
         </button>
       </div>
       <div className="rencontre-inscrit-tags">
+        <span className="pastille-etat" data-etat={row.team ? undefined : "retard"}>
+          {row.team ? teamLabel(row.team) : "Team non indiquée"}
+        </span>
         {row.testimony && <span className="pastille-etat" data-etat="ajour">Témoignage</span>}
         {row.prayer && <span className="pastille-etat">Prière</span>}
         {row.help.map((id) => (
@@ -200,6 +207,7 @@ function Row({ row }: { row: AdminRegistration }) {
 function List({ rows }: { rows: AdminRegistration[] }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("tous");
+  const [team, setTeam] = useState<string>("toutes");
   const inscrits = rows.filter((row) => row.status === "inscrit");
   const tests: Record<Filter, (row: AdminRegistration) => boolean> = {
     tous: () => true,
@@ -210,7 +218,9 @@ function List({ rows }: { rows: AdminRegistration[] }) {
     aide: (row) => row.help.length > 0,
   };
   const key = norm(query.trim());
+  const inTeam = (row: AdminRegistration) => team === "toutes" || (team === "inconnue" ? !row.team : row.team === team);
   const visible = inscrits
+    .filter(inTeam)
     .filter(tests[filter])
     .filter((row) => !key || norm(`${row.fullName} ${row.pseudo} ${row.phone}`).includes(key))
     .sort((a, b) => (a.fullName ?? "").localeCompare(b.fullName ?? "", "fr"));
@@ -233,10 +243,23 @@ function List({ rows }: { rows: AdminRegistration[] }) {
       <div className="filtres" role="group" aria-label="Filtrer les inscrits">
         {filters.map((item) => (
           <button key={item.id} type="button" className="filtre" aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>
-            {item.label} ({inscrits.filter(tests[item.id]).length})
+            {item.label} ({inscrits.filter(inTeam).filter(tests[item.id]).length})
           </button>
         ))}
       </div>
+      <label className="champ">
+        <span>Team</span>
+        <select value={team} onChange={(event) => setTeam(event.target.value)}>
+          <option value="toutes">Toutes les teams ({inscrits.length})</option>
+          {TEAMS.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.label} ({inscrits.filter((row) => row.team === item.id).length})
+            </option>
+          ))}
+          <option value={NO_TEAM}>Aucune team ({inscrits.filter((row) => row.team === NO_TEAM).length})</option>
+          <option value="inconnue">Team non indiquée ({inscrits.filter((row) => !row.team).length})</option>
+        </select>
+      </label>
       <section className="carte bloc" aria-live="polite">
         {visible.length === 0 ? (
           <p className="discret liste-vide">{inscrits.length === 0 ? "Personne ne s'est encore inscrit." : "Aucun inscrit ne correspond."}</p>
