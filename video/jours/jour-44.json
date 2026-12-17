@@ -1,0 +1,129 @@
+{
+ "jour": 44,
+ "titre": "Noël vu du ciel",
+ "reference": "Apocalypse 12",
+ "passage": "Apocalypse 11 – 16",
+ "question": "Que représente Noël pour vous, et à qui pouvez-vous raconter cette année pourquoi Jésus est venu ?",
+ "lignes": [
+  {
+   "scene": "patmos",
+   "voix": "narr",
+   "pill": "Patmos, vers l'an 95",
+   "ambiance": "transition",
+   "texte": "Patmos. Un rocher au milieu de la mer. C'est là qu'on a exilé l'apôtre Jean, à cause de la parole de Dieu."
+  },
+  {
+   "scene": "grotte",
+   "voix": "jean",
+   "tag": "L'apôtre Jean raconte",
+   "ambiance": "grave",
+   "texte": "J'étais vieux. Je pensais souvent à Marie, que Jésus m'avait confiée au pied de la croix. Elle m'avait raconté la nuit de sa naissance."
+  },
+  {
+   "scene": "bethleem",
+   "voix": "jean",
+   "tag": "L'apôtre Jean raconte",
+   "ambiance": "espoir",
+   "texte": "Une étable. Une mangeoire. Quelques bergers. Tout semblait si petit, si calme."
+  },
+  {
+   "scene": "bethleem",
+   "voix": "jean",
+   "fx": "ciel",
+   "tag": "L'apôtre Jean raconte",
+   "ambiance": "transition",
+   "texte": "Mais un jour, le Seigneur m'a montré la même nuit… vue du ciel."
+  },
+  {
+   "scene": "titre",
+   "voix": "narr",
+   "ambiance": "transition",
+   "texte": "Voici ce que Jean a vu."
+  },
+  {
+   "scene": "vision",
+   "voix": "jean",
+   "fx": "femme",
+   "tag": "Jean, dans sa vision",
+   "ref": "Apocalypse 12.1-2",
+   "citation": "« Un grand signe parut dans le ciel »",
+   "ambiance": "espoir",
+   "texte": "Un grand signe parut dans le ciel : une femme enveloppée du soleil, la lune sous ses pieds, et une couronne de douze étoiles sur sa tête. Elle était enceinte."
+  },
+  {
+   "scene": "vision",
+   "voix": "jean",
+   "fx": "dragon",
+   "tag": "Jean, dans sa vision",
+   "ref": "Apocalypse 12.3-4",
+   "citation": "« Un grand dragon rouge »",
+   "ambiance": "grave",
+   "texte": "Un autre signe parut : un grand dragon rouge. Le dragon se tint devant la femme qui allait enfanter, afin de dévorer son enfant."
+  },
+  {
+   "scene": "vision",
+   "voix": "jean",
+   "fx": "enfant",
+   "tag": "Jean, dans sa vision",
+   "ref": "Apocalypse 12.5",
+   "citation": "« Elle enfanta un fils »",
+   "ambiance": "espoir",
+   "texte": "Elle enfanta un fils, qui doit paître toutes les nations. Et son enfant fut enlevé vers Dieu et vers son trône."
+  },
+  {
+   "scene": "herode",
+   "voix": "narr",
+   "fx": "herode",
+   "ambiance": "grave",
+   "texte": "Sur la terre, cela avait un nom. Hérode envoya ses soldats tuer les enfants de Bethléem. Mais Joseph avait déjà pris l'enfant et sa mère, et fuyait vers l'Égypte."
+  },
+  {
+   "scene": "combat",
+   "voix": "narr",
+   "pill": "1. Noël est un combat",
+   "ambiance": "grave",
+   "texte": "La crèche n'est pas un joli décor. C'est Dieu qui entre en territoire ennemi, pour reprendre le monde au mal."
+  },
+  {
+   "scene": "victoire",
+   "voix": "jean",
+   "fx": "victoire",
+   "tag": "Jean, dans sa vision",
+   "ref": "Apocalypse 12.9-10",
+   "pill": "2. Le dragon est vaincu",
+   "ambiance": "espoir",
+   "texte": "Il fut précipité, le grand dragon, le serpent ancien, appelé le diable et Satan. Et j'entendis dans le ciel une voix forte : Maintenant le salut est arrivé."
+  },
+  {
+   "scene": "temoins",
+   "voix": "jean",
+   "fx": "temoins",
+   "tag": "Jean, dans sa vision",
+   "ref": "Apocalypse 12.11",
+   "citation": "« Par la parole de leur témoignage »",
+   "pill": "3. Nous avons part à la victoire",
+   "ambiance": "espoir",
+   "texte": "Ils l'ont vaincu à cause du sang de l'Agneau, et à cause de la parole de leur témoignage."
+  },
+  {
+   "scene": "retenir",
+   "voix": "narr",
+   "carte": "Noël, c'est Dieu qui vient combattre pour nous.\nLe dragon est vaincu par l'Agneau.\nNous vainquons avec lui.",
+   "ambiance": "espoir",
+   "texte": "Retenons-le : Noël, c'est Dieu qui vient combattre pour nous. Le dragon est vaincu par l'Agneau. Et nous vainquons avec lui, par son sang, et par notre témoignage."
+  },
+  {
+   "scene": "aujourdhui",
+   "voix": "narr",
+   "pill": "Pour nous aujourd'hui",
+   "ambiance": "espoir",
+   "texte": "Dans quelques jours, c'est Noël. Entre les cadeaux et les repas, souvenez-vous du vrai combat. Et racontez à quelqu'un pourquoi cet enfant est venu… pour vous."
+  },
+  {
+   "scene": "fin",
+   "voix": "narr",
+   "ambiance": "espoir",
+   "texte": "Et vous ? Que représente Noël pour vous, et à qui pouvez-vous raconter cette année pourquoi Jésus est venu ?"
+  }
+ ]
+}
