@@ -1,0 +1,12 @@
+# Souvenirs de la rencontre « Viens ! » (22 décembre 2026)
+
+Générateur des objets souvenirs, dans le style du flyer :
+
+- `marque-pages.pdf` : 4 marque-pages de 48 × 200 mm par A4, recto puis verso (impression recto-verso, bord long), avec des traits de coupe.
+- `mur-des-versets-affiche-A3.pdf` + `mur-des-versets-cartes-A4.pdf` : l'affiche et 8 cartes à découper par page.
+- `calendrier-2027.pdf` : calendrier A4 avec un verset par mois et l'encadré « Ils étaient là » pour les signatures.
+- `cadre-photo-70x100-impression.pdf` : cadre photo de 70 × 100 cm, ouverture de 48 × 53 cm (trait rose à découper, à ne pas imprimer en vrai : le retirer ou le couper).
+- `cadre-photo-apercu.png` et `cadre-photo-numerique.png` (ouverture transparente, 1400 × 2000 px).
+
+Lancer : `NODE_PATH=$(npm root -g) node souvenirs.js [nom,…]`. Les fichiers sortent dans `out/`.
+La photo `../flyer-viens/assets/groupe-detoure.webp` n'est pas sur GitHub : il faut la remettre à la main.

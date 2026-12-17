@@ -1,0 +1,258 @@
+// Souvenirs de la rencontre « Viens ! » : marque-pages, mur des versets, calendrier 2027, cadre photo.
+const fs = require('fs');
+const { chromium } = require('playwright');
+const D = __dirname + '/';
+const A = (f) => 'file://' + D + '../flyer-viens/assets/' + f; // groupe-detoure.webp n'est pas versionné
+const OUT = D + 'out/';
+fs.mkdirSync(OUT, { recursive: true });
+const NB = '\u00A0';
+
+const FONTS = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Anton&family=Great+Vibes&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,600&display=block">`;
+const BASE = `*{box-sizing:border-box;margin:0;padding:0}body{font-family:Montserrat,sans-serif;color:#12261c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.vert{background:radial-gradient(120% 90% at 50% 45%,#1f8a55 0%,#0f6a40 38%,#08452a 72%,#052c1b 100%);color:#fff;position:relative;overflow:hidden}
+.rayons{position:absolute;inset:0;width:100%;height:100%}
+.viens{font-family:'Luckiest Guy';color:#fff;letter-spacing:.04em;transform:rotate(-3deg);line-height:.9;white-space:nowrap}
+.script{font-family:'Great Vibes';color:#ffe08a}
+.anton{font-family:Anton;letter-spacing:.12em}`;
+const viensShadow = (u) => `text-shadow:0 ${u}px 0 #ff7a1a,0 ${2 * u}px 0 #c24a0c,0 ${3 * u}px ${4 * u}px rgba(0,0,0,.45)`;
+
+
+let RID=0;
+function rayonsSvg(w,h,cx,cy,R){ // rayons de soleil dorés, estompés vers l'extérieur
+  const id='r'+(RID++); let p='';
+  for(let a=0;a<360;a+=15){const t1=a*Math.PI/180,t2=(a+6)*Math.PI/180;
+    p+=`M${cx} ${cy}L${(cx+R*Math.cos(t1)).toFixed(1)} ${(cy+R*Math.sin(t1)).toFixed(1)}L${(cx+R*Math.cos(t2)).toFixed(1)} ${(cy+R*Math.sin(t2)).toFixed(1)}Z`;}
+  return `<svg class="rayons" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${R}"><stop offset="0" stop-color="#ffc850" stop-opacity=".28"/><stop offset=".55" stop-color="#ffc850" stop-opacity=".12"/><stop offset="1" stop-color="#ffc850" stop-opacity="0"/></radialGradient></defs><path d="${p}" fill="url(#${id})"/></svg>`;
+}
+function confettis(seed, n, w, h, unit, avoid) {
+  let s = seed; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const c = ['#ff8a2a', '#ffd24a', '#ffffff', '#ff5a3c', '#7fe0a0']; let o = '';
+  for (let i = 0; i < n; i++) {
+    const x = r() * w, y = r() * h; if (avoid && avoid(x, y)) continue; const z = unit * (0.7 + r() * 0.9);
+    o += i % 3 ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${z.toFixed(2)}" height="${(z * .45).toFixed(2)}" rx="${(z * .12).toFixed(2)}" fill="${c[i % 5]}" opacity=".9" transform="rotate(${(r() * 180) | 0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`
+      : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(z * .35).toFixed(2)}" fill="${c[i % 5]}" opacity=".85"/>`;
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="none">${o}</svg>`;
+}
+
+// ------------------------------------------------------------------ 1. Marque-pages (4 par A4, recto puis verso)
+const LIVRES = ['Matthieu', 'Marc', 'Luc', 'Jean', 'Actes', 'Romains', '1 Corinthiens', '2 Corinthiens', 'Galates', 'Éphésiens', 'Philippiens', 'Colossiens', '1 Thessaloniciens', '2 Thessaloniciens', '1 Timothée', '2 Timothée', 'Tite', 'Philémon', 'Hébreux', 'Jacques', '1 Pierre', '2 Pierre', '1 Jean', '2 Jean', '3 Jean', 'Jude', 'Apocalypse'];
+const COCHE = `<svg viewBox="0 0 10 10" width="2.6mm" height="2.6mm"><circle cx="5" cy="5" r="5" fill="#1f8a55"/><path d="M2.6 5.2l1.6 1.6 3.3-3.4" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function marquePages() {
+  const W = 48, H = 200, G = 2, n = 4, X0 = (210 - (n * W + (n - 1) * G)) / 2, Y0 = (297 - H) / 2;
+  const reperes = () => { // traits de coupe
+    let o = ''; const xs = []; for (let i = 0; i < n; i++) xs.push(X0 + i * (W + G), X0 + i * (W + G) + W);
+    for (const x of xs) o += `<div class="t" style="left:${x}mm;top:${Y0 - 8}mm;width:0;height:5mm;border-left:.2mm solid #888"></div><div class="t" style="left:${x}mm;top:${Y0 + H + 3}mm;width:0;height:5mm;border-left:.2mm solid #888"></div>`;
+    for (const y of [Y0, Y0 + H]) o += `<div class="t" style="left:${X0 - 8}mm;top:${y}mm;width:5mm;height:0;border-top:.2mm solid #888"></div><div class="t" style="left:${X0 + n * W + (n - 1) * G + 3}mm;top:${y}mm;width:5mm;height:0;border-top:.2mm solid #888"></div>`;
+    return o;
+  };
+  const recto = (i) => `<div class="mp vert" style="left:${X0 + i * (W + G)}mm;top:${Y0}mm">
+    ${rayonsSvg(48, 200, 24, 118, 110)}${confettis(3 + i, 30, 48, 200, 2.2, (x, y) => (y > 18 && y < 62) || y > 118)}
+    <div class="pill"><img src="${A('logo-icone.png')}"></div>
+    <div class="nom">EXERCICE DE PRIÈRE</div>
+    <div class="sur anton">RENCONTRE DE CLÔTURE</div>
+    <div class="viens" style="font-size:12.5mm;${viensShadow(0.45)};text-align:center;margin-top:2.5mm">VIENS${NB}!</div>
+    <div class="cit">«${NB}Que celui qui a soif vienne.${NB}»</div><div class="ref">Apocalypse 22.17</div>
+    <div class="date">22 · 12 · 2026</div>
+    <div class="q45"><b>45</b><span>JOURS DANS<br>LA PAROLE</span></div>
+    <img class="groupe" src="${A('groupe-detoure.webp')}"></div>`;
+  const verso = (i) => `<div class="mp dos" style="left:${X0 + (n - 1 - i) * (W + G)}mm;top:${Y0}mm">
+    <div class="titre">J’ai lu<br><b>le Nouveau Testament</b><br>en 45 jours</div>
+    <div class="livres">${LIVRES.map((l) => `<div>${COCHE}<span>${l}</span></div>`).join('')}</div>
+    <div class="nomligne"><span>Prénom</span><i></i></div><div class="nomligne"><span>Équipe</span><i></i></div>
+    <div class="periode">8 novembre – 22 décembre 2026</div>
+    <div class="url">exercice-de-priere.online</div></div>`;
+  const css = `${BASE}@page{size:A4;margin:0}body{width:210mm;height:297mm;position:relative}
+  .page{position:relative;width:210mm;height:297mm;break-after:page;overflow:hidden}.t{position:absolute}
+  .mp{position:absolute;width:${W}mm;height:${H}mm;border-radius:2mm;overflow:hidden}
+  .mp>:not(svg):not(.groupe):not(.periode):not(.url){position:relative}
+  .pill{width:15mm;height:7mm;margin:5mm auto 0;background:#fff;border-radius:4mm;display:flex;align-items:center;justify-content:center}.pill img{height:4.2mm}
+  .nom{font:800 2.5mm/1 Montserrat;letter-spacing:.35mm;text-align:center;margin-top:2mm}
+  .sur{font-size:2.7mm;color:#ffd24a;text-align:center;margin-top:6mm}
+  .groupe{position:absolute;left:-3mm;bottom:-1mm;width:54mm;filter:drop-shadow(0 1.5mm 2mm rgba(0,0,0,.45))}
+  .cit{font:italic 600 3.4mm/1.3 Montserrat;text-align:center;margin:8mm 2mm 0}
+  .q45{text-align:center;margin-top:10mm}.q45 b{display:block;font:normal 25mm/1 'Luckiest Guy';color:#ffd24a;text-shadow:0 .5mm 0 #c24a0c,0 1mm 2mm rgba(0,0,0,.4)}.q45 span{display:block;font:3.6mm/1.15 Anton;letter-spacing:.5mm;margin-top:-1mm}.ref{font:800 2.6mm/1 Montserrat;color:#ffd24a;margin-top:1.5mm;text-align:center}
+  .date{width:max-content;margin:5mm auto 0;background:#e8601c;border-radius:3mm;padding:1.2mm 3mm;font:800 2.8mm/1 Montserrat;letter-spacing:.3mm}
+  .dos{background:#fff;border:.35mm solid #0b4a33;padding:6mm 4mm 0}
+  .dos .titre{font:600 3.1mm/1.25 Montserrat;text-align:center;color:#0b4a33}.dos .titre b{font-weight:900;color:#e8601c}
+  .livres{margin:4mm 0 0 1.5mm}.livres div{display:flex;align-items:center;gap:1.6mm;font:600 2.75mm/1 Montserrat;height:4.3mm;color:#12261c}
+  .nomligne{margin-top:5mm;display:flex;align-items:flex-end;gap:1.5mm;font:800 2.6mm/1 Montserrat;color:#0b4a33}.nomligne i{flex:1;border-bottom:.3mm solid #0b4a33;height:5mm}
+  .periode{position:absolute;left:0;right:0;bottom:8.5mm;text-align:center;font:600 2.4mm/1.2 Montserrat;color:#5e6e66}
+  .url{position:absolute;left:0;right:0;bottom:4mm;text-align:center;font:700 2.3mm/1 Montserrat;color:#1f8a55}`;
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
+  <div class="page">${[0, 1, 2, 3].map(recto).join('')}${reperes()}</div>
+  <div class="page">${[0, 1, 2, 3].map(verso).join('')}${reperes()}</div></body></html>`;
+}
+
+// ------------------------------------------------------------------ 2. Mur des versets : affiche A3 + cartes A4
+function murAffiche() {
+  const css = `${BASE}@page{size:420mm 297mm;margin:0}body{width:420mm;height:297mm}
+  .a{width:420mm;height:297mm;padding:22mm 26mm}.a>:not(svg){position:relative}
+  .haut{display:flex;align-items:center;gap:6mm}.haut .pill{background:#fff;border-radius:8mm;padding:3mm 6mm}.haut img{height:10mm;display:block}
+  .haut b{font:900 9mm/1 Montserrat;letter-spacing:1mm}
+  .sur{margin-top:12mm;font-size:11mm;color:#ffd24a}
+  h1{font:normal 50mm/1 'Luckiest Guy';letter-spacing:1mm;margin-top:4mm;${viensShadow(1.6)};transform:rotate(-2deg);transform-origin:left}
+  .s{font-size:24mm;margin-top:4mm}
+  .etapes{display:flex;gap:8mm;margin-top:9mm}.etapes div{background:rgba(5,44,27,.55);border:.6mm solid rgba(255,210,74,.7);border-radius:6mm;padding:6mm 7mm;flex:1;font:700 7.5mm/1.3 Montserrat}
+  .etapes div i{display:block;font:normal 12mm/1 'Luckiest Guy';color:#ff8a2a;font-style:normal;margin-bottom:2mm}
+  .ref{text-align:right;margin-top:8mm;font:italic 600 7mm/1 Montserrat;color:#ffe08a}`;
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
+  <div class="a vert">${rayonsSvg(420,297,350,170,330)}${confettis(9, 90, 420, 297, 5, (x, y) => x < 330 && y > 60 && y < 250)}
+  <div class="haut"><span class="pill"><img src="${A('logo-icone.png')}"></span><b>EXERCICE DE PRIÈRE</b></div>
+  <div class="sur anton">45 JOURS DANS LA PAROLE</div>
+  <h1>LE MUR DES VERSETS</h1>
+  <div class="s script">Le verset qui m’a marqué…</div>
+  <div class="etapes"><div><i>1</i>Prenez une carte</div><div><i>2</i>Écrivez le verset qui vous a marqué pendant les 45 jours</div><div><i>3</i>Signez et collez-la sur le mur</div></div>
+  <div class="ref">«${NB}Ta parole est une lampe à mes pieds.${NB}» Psaume 119.105</div></div></body></html>`;
+}
+function murCartes() {
+  const cols = ['#e8601c', '#1f8a55', '#f2b705', '#7a3ae0'];
+  const carte = (i) => `<div class="c" style="--k:${cols[i % 4]}"><div class="h"><span>Le verset qui m’a marqué</span><em>VIENS${NB}!</em></div>
+    <div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div>
+    <div class="pied"><div><small>Référence</small><i></i></div><div><small>Prénom</small><i></i></div></div></div>`;
+  const css = `${BASE}@page{size:A4;margin:0}body{width:210mm}
+  .p{width:210mm;height:297mm;padding:8mm 7mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:5mm;break-after:page}
+  .c{border:.6mm dashed #9bb3a5;border-radius:4mm;padding:4mm 5mm;display:flex;flex-direction:column;position:relative;background:#fff}
+  .c::before{content:"";position:absolute;inset:1.6mm;border:1.4mm solid var(--k);border-radius:3mm;pointer-events:none}
+  .h{display:flex;justify-content:space-between;align-items:center;margin:1.5mm 1.5mm 2mm}.h span{font:800 4mm/1 Montserrat;color:#0b4a33}
+  .h em{font:normal 4.4mm/1 'Luckiest Guy';color:var(--k);font-style:normal;transform:rotate(-4deg)}
+  .l{border-bottom:.3mm solid #c9d8ce;height:8.5mm;margin:0 2mm}
+  .pied{display:flex;gap:5mm;margin:auto 2mm 1.5mm}.pied div{flex:1;display:flex;align-items:flex-end;gap:1.5mm}.pied small{font:700 2.8mm/1 Montserrat;color:#5e6e66}.pied i{flex:1;border-bottom:.3mm solid #0b4a33;height:5mm}`;
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
+  <div class="p">${[0, 1, 2, 3, 4, 5, 6, 7].map(carte).join('')}</div></body></html>`;
+}
+
+// ------------------------------------------------------------------ 3. Calendrier 2027 (A4)
+const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+const VERSETS = [
+  ['Cherchez premièrement le royaume et la justice de Dieu', 'Matthieu 6.33'],
+  ['Venez à moi, vous tous qui êtes fatigués et chargés', 'Matthieu 11.28'],
+  ['Je suis la résurrection et la vie', 'Jean 11.25'],
+  ['Demandez, et l’on vous donnera', 'Matthieu 7.7'],
+  ['Je puis tout par celui qui me fortifie', 'Philippiens 4.13'],
+  ['Là où deux ou trois sont assemblés en mon nom, je suis au milieu d’eux', 'Matthieu 18.20'],
+  ['Tout est possible à Dieu', 'Marc 10.27'],
+  ['A chaque jour suffit sa peine', 'Matthieu 6.34'],
+  ['Ayant les regards sur Jésus', 'Hébreux 12.2'],
+  ['Mettez en pratique la parole', 'Jacques 1.22'],
+  ['Je suis le cep, vous êtes les sarments', 'Jean 15.5'],
+  ['Oui, je viens bientôt. Amen ! Viens, Seigneur Jésus !', 'Apocalypse 22.20'],
+];
+// jours marqués : f = férié au Cameroun (fixe), c = fête chrétienne, v = anniversaire de « Viens ! »
+const MARQUES = { '1-1': 'f', '2-11': 'f', '3-26': 'c', '3-28': 'c', '5-1': 'f', '5-6': 'c', '5-16': 'c', '5-20': 'f', '8-15': 'f', '12-25': 'c', '12-22': 'v' };
+function calendrier() {
+  const mois = MOIS.map((m, i) => {
+    const premier = (new Date(Date.UTC(2027, i, 1)).getUTCDay() + 6) % 7; // lundi = 0
+    const n = new Date(Date.UTC(2027, i + 1, 0)).getUTCDate();
+    let cases = '<b>L</b><b>M</b><b>M</b><b>J</b><b>V</b><b>S</b><b>D</b>';
+    for (let k = 0; k < premier; k++) cases += '<span></span>';
+    for (let d = 1; d <= n; d++) {
+      const mk = MARQUES[`${i + 1}-${d}`]; const dim = (premier + d - 1) % 7 === 6;
+      cases += `<span class="${mk || ''}${dim ? ' dim' : ''}">${d}</span>`;
+    }
+    const [v, r] = VERSETS[i];
+    return `<div class="m"><h3>${m}</h3><div class="g">${cases}</div><p>«${NB}${v.replace(/ ([!?:;])/g, NB + '$1')}${NB}» <em>${r}</em></p></div>`;
+  }).join('');
+  const css = `${BASE}@page{size:A4;margin:0}body{width:210mm;height:297mm}
+  .feuille{width:210mm;height:297mm;display:flex;flex-direction:column}
+  .tete{height:50mm;padding:7mm 10mm 0;flex:none}.tete>:not(.rayons):not(svg):not(.viens):not(.an){position:relative}
+  .tete .l1{display:flex;align-items:center;gap:3mm}.tete .pill{background:#fff;border-radius:4mm;padding:1.4mm 3mm}.tete img{height:5mm;display:block}.tete .l1 b{font:900 4mm/1 Montserrat;letter-spacing:.5mm}
+  .tete .viens{position:absolute;left:10mm;top:17mm;font-size:21mm;${viensShadow(0.7)}}
+  .tete .an{position:absolute;right:10mm;top:9mm;text-align:right}
+  .tete .an b{display:block;font:normal 25mm/1 Anton;color:#ffd24a;letter-spacing:1mm}
+  .tete .an span{display:block;font:30px/1 'Great Vibes';font-size:7.5mm;color:#fff;margin-top:-1mm}
+  .corps{flex:1;padding:4mm 8mm 0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,auto);gap:4.5mm 5mm;align-content:space-evenly}
+  .m h3{font:900 4mm/1 Montserrat;color:#0b4a33;border-bottom:.5mm solid #e8601c;padding-bottom:1mm;margin-bottom:1mm;text-transform:uppercase;letter-spacing:.3mm}
+  .g{display:grid;grid-template-columns:repeat(7,1fr);font:600 3mm/1 Montserrat;text-align:center;row-gap:.6mm}
+  .g b{font:800 2.4mm/1.8 Montserrat;color:#5e6e66}.g span{height:5mm;line-height:5mm;width:5mm;margin:0 auto;border-radius:50%}
+  .g .dim{color:#e8601c;font-weight:800}
+  .g .f{background:#dff0e5;color:#0b4a33;font-weight:800}.g .c{background:#0b4a33;color:#fff;font-weight:800}
+  .g .v{background:#e8601c;color:#fff;font-weight:900;box-shadow:0 0 0 .5mm #ffd24a}
+  .m p{font:italic 500 2.6mm/1.3 Montserrat;color:#12261c;margin-top:1.5mm;min-height:10mm}.m p em{font-style:normal;font-weight:800;color:#1f8a55}
+  .leg{display:flex;gap:5mm;justify-content:center;font:600 2.4mm/1 Montserrat;color:#5e6e66;padding:2.5mm 0 0}.leg span{display:flex;align-items:center;gap:1.3mm}.leg i{width:3mm;height:3mm;border-radius:50%;display:inline-block}
+  .noms{margin:3mm 8mm 7mm;border:.7mm solid #0b4a33;border-radius:4mm;padding:3.5mm 5mm 3mm;position:relative;flex:none}
+  .noms .et{position:absolute;top:-3.4mm;left:6mm;background:#e8601c;color:#fff;font:800 3mm/1 Montserrat;letter-spacing:.4mm;padding:1.2mm 3mm;border-radius:3mm}
+  .noms .proprio{display:flex;align-items:flex-end;gap:2mm;font:800 3.2mm/1 Montserrat;color:#0b4a33;margin-top:1.5mm}.noms .proprio i{flex:1;border-bottom:.35mm solid #0b4a33;height:6mm}
+  .noms .sous{font:600 2.6mm/1.2 Montserrat;color:#5e6e66;margin:3mm 0 1mm}
+  .noms .lignes{display:grid;grid-template-columns:repeat(4,1fr);gap:0 5mm}.noms .lignes i{border-bottom:.3mm dashed #9bb3a5;height:6.4mm}`;
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body><div class="feuille">
+  <div class="tete vert">${rayonsSvg(210,50,170,30,150)}${confettis(21, 30, 210, 50, 2.2, (x, y) => x < 120 && y > 14)}
+    <div class="l1"><span class="pill"><img src="${A('logo-icone.png')}"></span><b>EXERCICE DE PRIÈRE</b></div>
+    <div class="viens">VIENS${NB}!</div>
+    <div class="an"><b>2027</b><span>Une année avec la Parole</span></div></div>
+  <div class="corps">${mois}</div>
+  <div class="leg"><span><i style="background:#dff0e5;border:.2mm solid #1f8a55"></i>Jour férié au Cameroun</span><span><i style="background:#0b4a33"></i>Vendredi saint, Pâques, Ascension, Pentecôte, Noël</span><span><i style="background:#e8601c"></i>22 décembre : un an de «${NB}Viens${NB}!${NB}»</span></div>
+  <div class="noms"><span class="et">ILS ÉTAIENT LÀ · 22 DÉCEMBRE 2026</span>
+    <div class="proprio">Ce calendrier appartient à<i></i></div>
+    <div class="sous">Faites signer ceux qui ont lu avec vous et ceux qui étaient à la rencontre :</div>
+    <div class="lignes">${'<i></i>'.repeat(16)}</div></div>
+  </div></body></html>`;
+}
+
+// ------------------------------------------------------------------ 4. Cadre photo 70 × 100 cm, avec une ouverture au centre
+// ouverture : 48 × 53 cm, à 11 cm des bords latéraux et 25 cm du haut
+const CADRE = { w: 700, h: 1000, x: 110, y: 250, ow: 480, oh: 530, r: 40 };
+function cadre({ mode }) { // mode : 'impression' (trait de coupe), 'apercu' (photo dans l'ouverture), 'transparent' (PNG numérique)
+  const { w, h, x, y, ow, oh, r } = CADRE;
+  const k0 = mode === 'impression' ? 96 / 25.4 : mode === 'transparent' ? 2 : 1;
+  const trou = ((w, h, x, y, ow, oh, r) => `M0 0H${w}V${h}H0Z M${x + r} ${y}H${x + ow - r}A${r} ${r} 0 0 1 ${x + ow} ${y + r}V${y + oh - r}A${r} ${r} 0 0 1 ${x + ow - r} ${y + oh}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + oh - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`)(...[w, h, x, y, ow, oh, r].map((v) => +(v * k0).toFixed(2)));
+  const unit = mode === 'impression' ? 'mm' : 'px';
+  const s = mode === 'transparent' ? 2 : 1; // 1400 × 2000 px pour la version numérique
+  const u = (v) => `${v * s}${unit}`;
+  const css = `${BASE}@page{size:${u(w)} ${u(h)};margin:0}html,body{width:${u(w)};height:${u(h)};background:${mode === 'transparent' ? 'transparent' : '#fff'}}
+  .z{position:absolute;inset:0}
+  .fond{clip-path:path(evenodd,'${trou}')}
+  .photo{position:absolute;left:${u(x)};top:${u(y)};width:${u(ow)};height:${u(oh)};border-radius:${u(r)};overflow:hidden;background:#cfe3d6}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .bord{position:absolute;left:${u(x - 6)};top:${u(y - 6)};width:${u(ow + 12)};height:${u(oh + 12)};border:${u(6)} solid #ffd24a;border-radius:${u(r + 6)}}
+  .coupe{position:absolute;left:${u(x)};top:${u(y)};width:${u(ow)};height:${u(oh)};border:${u(1.2)} dashed #ff00a0;border-radius:${u(r)}}
+  .coupe span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 ${u(16)}/1.3 Montserrat;color:#ff00a0;text-align:center;white-space:nowrap}
+  .haut{position:absolute;left:0;right:0;top:${u(26)};text-align:center}
+  .haut .l1{display:inline-flex;align-items:center;gap:${u(10)}}.haut .pill{background:#fff;border-radius:${u(30)};padding:${u(7)} ${u(16)}}.haut img{height:${u(22)};display:block}.haut b{font:900 ${u(22)}/1 Montserrat;letter-spacing:${u(3)};color:#fff}
+  .haut .viens{font-size:${u(130)};${viensShadow(4.5 * s)};margin-top:${u(38)};display:inline-block}
+  .ruban{display:inline-block;transform:rotate(-2deg);background:#ffd24a;color:#0b4a33;font:${u(24)}/1 Anton;letter-spacing:${u(3)};padding:${u(10)} ${u(18)} ${u(12)};border-radius:${u(8)};border:${u(3)} solid #fff;box-shadow:0 ${u(6)} ${u(14)} rgba(0,0,0,.35)}
+  .bas{position:absolute;left:0;right:0;top:${u(y + oh + 22)};text-align:center;color:#fff}
+  .bas .l1{font:${u(46)}/1 Anton;letter-spacing:${u(4)};margin-top:${u(16)}}
+  .bas .l2{font:${u(54)}/1 'Great Vibes';color:#ffe08a;margin-top:${u(8)}}
+  .bas .l3{display:inline-flex;gap:${u(14)};margin-top:${u(18)};align-items:center}
+  .bas .l3 span{background:#e8601c;border-radius:${u(30)};padding:${u(9)} ${u(20)};font:800 ${u(22)}/1 Montserrat;letter-spacing:${u(1)}}
+  .bas .l3 em{font:italic 600 ${u(17)}/1 Montserrat;color:#d9ebdf}
+  .st{position:absolute;transform-origin:center;font:800 ${u(21)}/1 Montserrat;padding:${u(9)} ${u(16)};border-radius:${u(30)};border:${u(3.5)} solid #fff;box-shadow:0 ${u(6)} ${u(12)} rgba(0,0,0,.35);white-space:nowrap}`;
+  const st = (txt, cote, top, fond, coul, bord, rot) => `<div class="st" style="${cote}:${u(55)};top:${u(top)};background:${fond};color:${coul};border-color:${bord};transform:translate(${cote === 'left' ? '-50%' : '50%'},-50%) rotate(${rot}deg)">${txt}</div>`;
+  const stickers = st('Louange', 'left', 360, '#ff7a1a', '#fff', '#fff', -86) + st('Témoignages', 'left', 640, '#ffd24a', '#0b4a33', '#fff', -94)
+    + st('Prière', 'right', 400, '#fff', '#0b4a33', '#ff7a1a', 86) + st('Casse-croûte', 'right', 660, '#7a3ae0', '#fff', '#fff', 94);
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
+  ${mode === 'apercu' ? `<div class="photo"><img src="${A('groupe-detoure.webp')}"></div>` : ''}
+  <div class="z fond vert">${rayonsSvg(w,h,350,520,700)}${confettis(5, 160, w, h, 11, (px, py) => px > x - 20 && px < x + ow + 20 && py > y - 20 && py < y + oh + 20)}
+    <div class="haut"><div class="l1"><span class="pill"><img src="${A('logo-icone.png')}"></span><b>EXERCICE DE PRIÈRE</b></div><br><div class="viens">VIENS${NB}!</div></div>
+        <div class="bas"><div class="ruban">RENCONTRE DE CLÔTURE</div><div class="l1">45 JOURS DANS LA PAROLE</div>
+      <div class="l3"><span>22 · 12 · 2026</span><em>Bois de Sainte Anastasie, Yaoundé</em></div></div>
+    ${stickers}</div>
+  <div class="bord"></div>
+  ${mode === 'impression' ? `<div class="coupe"><span>ZONE À DÉCOUPER<br>48 × 53 cm</span></div>` : ''}
+  </body></html>`;
+}
+
+(async () => {
+  const b = await chromium.launch();
+  const write = (name, html) => { fs.writeFileSync(OUT + name + '.html', html); return 'file://' + OUT + name + '.html'; };
+  const job = async (name, html, opts) => {
+    const p = await b.newPage(opts.viewport ? { viewport: opts.viewport, deviceScaleFactor: opts.scale || 1 } : {});
+    await p.goto(write(name, html), { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
+    if (opts.pdf) await p.pdf({ path: OUT + name + '.pdf', preferCSSPageSize: true, printBackground: true });
+    if (opts.png) await p.screenshot({ path: OUT + name + '.png', omitBackground: !!opts.transparent, fullPage: true });
+    await p.close(); console.log('ok', name);
+  };
+  const only = process.argv[2];
+  const jobs = {
+    'marque-pages': () => job('marque-pages', marquePages(), { pdf: true }),
+    'mur-affiche': () => job('mur-des-versets-affiche-A3', murAffiche(), { pdf: true }),
+    'mur-cartes': () => job('mur-des-versets-cartes-A4', murCartes(), { pdf: true }),
+    'calendrier': () => job('calendrier-2027', calendrier(), { pdf: true }),
+    'cadre': () => job('cadre-photo-70x100-impression', cadre({ mode: 'impression' }), { pdf: true }),
+    'cadre-apercu': () => job('cadre-photo-apercu', cadre({ mode: 'apercu' }), { png: true, viewport: { width: 700, height: 1000 }, scale: 2 }),
+    'cadre-numerique': () => job('cadre-photo-numerique', cadre({ mode: 'transparent' }), { png: true, transparent: true, viewport: { width: 1400, height: 2000 } }),
+  };
+  for (const [k, f] of Object.entries(jobs)) if (!only || only.split(',').includes(k)) await f();
+  await b.close();
+})();
