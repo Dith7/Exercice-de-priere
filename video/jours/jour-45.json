@@ -113,6 +113,24 @@
   },
   {
    "scene": "relais",
+   "voix": "femme",
+   "tag": "La Samaritaine · jour 13",
+   "ref": "Jean 4.29",
+   "fx": "r6",
+   "ambiance": "espoir",
+   "texte": "Venez voir un homme qui m'a dit tout ce que j'ai fait !"
+  },
+  {
+   "scene": "relais",
+   "voix": "deb",
+   "tag": "Pierre · jour 16",
+   "ref": "Actes 2.39",
+   "fx": "r7",
+   "ambiance": "espoir",
+   "texte": "La promesse est pour vous, et pour tous ceux qui sont au loin."
+  },
+  {
+   "scene": "relais",
    "voix": "paul",
    "tag": "Paul, en prison · jour 35",
    "ref": "2 Timothée 4.9",

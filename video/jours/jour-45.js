@@ -356,21 +356,22 @@ HUD.jourdain = (ctx) => {
 };
 
 // ---------------------------------------------------------------- 8. Le relais : de main en main
-const RELAIS = [["r0", 13, "Jour 35"], ["r1", 14, "Jour 36"], ["r2", 15, "Jour 40"], ["r3", 16, "Jour 41"], ["r4", 17, "Jour 42"], ["r5", 18, "Jour 43"]];
+const RELAIS = [["r6", 13, "Jour 13"], ["r7", 14, "Jour 16"], ["r0", 15, "Jour 35"], ["r1", 16, "Jour 36"], ["r2", 17, "Jour 40"], ["r3", 18, "Jour 41"], ["r4", 19, "Jour 42"], ["r5", 20, "Jour 43"]];
+const PAS_R = 86;
 SCENES.relais = (ctx) => {
   const t = ctx.t;
-  const fil = `M40 900` + RELAIS.map((_, i) => ` L${70 + i * 116} 900`).join("") + " L700 900";
+  const fil = `M20 900` + RELAIS.map((_, i) => ` L${58 + i * PAS_R} 900`).join("") + " L700 900";
   const actif = RELAIS.reduce((k, [, li], i) => (t >= ctx.ligneDebut(li) - 0.5 ? i : k), 0);
   const avance = entre(t, ctx.ligneDebut(RELAIS[actif][1]) - 0.5, 0.6);
   return `${ciel("re", [[0, "#0f3632"], [0.7, "#16423c"], [1, "#1e4a42"]])}
     ${poussiere(t, 30, "#f6d77a", [0, 0, 720, 1000], 6, 9)}
-    <path d="${fil}" stroke="${OR}" stroke-width="4" fill="none" stroke-dasharray="${(actif * 116 + 70 * avance).toFixed(1)} 2000" opacity=".9"/>
+    <path d="${fil}" stroke="${OR}" stroke-width="4" fill="none" stroke-dasharray="${(38 + actif * PAS_R + PAS_R * avance).toFixed(1)} 2000" opacity=".9"/>
     ${RELAIS.map(([id, li, jour], i) => {
       const d = ctx.ligneDebut(li) - 0.5, fin = i < RELAIS.length - 1 ? ctx.ligneDebut(RELAIS[i + 1][1]) - 0.5 : Infinity;
       const u = t - d;
       if (u < 0) return "";
       const entree = entre(t, d, 0.6), sortie = entre(t, fin, 0.7);
-      const xg = mix(mix(900, 360, entree), 70 + i * 116, sortie), yg = mix(470, 900, sortie), w = mix(500, 104, sortie);
+      const xg = mix(mix(900, 360, entree), 58 + i * PAS_R, sortie), yg = mix(470, 900, sortie), w = mix(500, 76, sortie);
       const rot = mix((i % 2 ? 2 : -2) * (1 - 0.5 * entree), 0, sortie);
       return extrait(id, Math.min(u, 5.4), xg, yg, w, rot, 1, sortie < 0.5 ? jour : "");
     }).reverse().join("")}`;
@@ -380,13 +381,14 @@ HUD.relais = (ctx) => {
   return RELAIS.map(([, li], i) => {
     const d = ctx.ligneDebut(li), l = TL.lignes[li], f = l.fin;
     const a = entre(t, d + 0.1, 0.3) * (1 - entre(t, f + 0.3, 0.3));
-    return a > 0 ? parole(360, 795, `« ${l.texte.split(/[.!]/)[0]} »`, a, 22) : "";
+    const court = { 13: "« Venez voir un homme… »", 14: "« La promesse est pour vous »" }[li] || `« ${l.texte.split(/[.!]/)[0]} »`;
+    return a > 0 ? parole(360, 795, court, a, 22) : "";
   }).join("");
 };
 
 // ---------------------------------------------------------------- 9. Vu par vos yeux : vers la porte, puis la table
 SCENES.pov = (ctx) => {
-  const t = ctx.t, l19 = LG(ctx, 19), l20 = LG(ctx, 20), l21 = LG(ctx, 21);
+  const t = ctx.t, l19 = LG(ctx, 21), l20 = LG(ctx, 22), l21 = LG(ctx, 23);
   const u = clamp((l19 + 0.4) / (3.5 + 1.6)), z = 1 + 3.2 * u * u * u;
   const passe = entre(l20, 1.0, 0.7);
   const bob = Math.sin(t * 5.2) * 5 * (1 - passe);
@@ -417,7 +419,7 @@ SCENES.pov = (ctx) => {
     ${passe > 0 && passe < 1 ? `<rect x="-160" y="-100" width="1040" height="1180" fill="#ffffff" opacity="${(Math.sin(passe * Math.PI) * 0.9).toFixed(2)}"/>` : ""}`;
 };
 HUD.pov = (ctx) => {
-  const l20 = LG(ctx, 20), l21 = LG(ctx, 21);
+  const l20 = LG(ctx, 22), l21 = LG(ctx, 23);
   return `${etiquette(360, 380, "les portes sont ouvertes", fen(l20, 0.2, 1.3), { couleur: "#5a3a00", fond: OR_C })}
     ${etiquette(360, 820, "une place vide", fen(l20, 3.4, 5.3), { taille: 22 })}
     ${parole(360, 820, "pour vous", entre(l20, 5.45, 0.35) * (1 - entre(l21, 0.6, 0.4)), 28)}
@@ -427,9 +429,9 @@ HUD.pov = (ctx) => {
 
 // ---------------------------------------------------------------- 10. Face à face : « Viens »
 SCENES.face = (ctx) => {
-  const t = ctx.t, l22 = LG(ctx, 22), l24 = LG(ctx, 24);
+  const t = ctx.t, l22 = LG(ctx, 24), l24 = LG(ctx, 26);
   const coupe = l22 > 4.5 && l22 < 8.3;
-  const finAmen = ctx.ligneDebut(24) + 4.44; // fin de la voix de Jean
+  const finAmen = ctx.ligneDebut(26) + 4.44; // fin de la voix de Jean
   const s = t - finAmen; // le « Viens » silencieux
   const silence = s > 1.0 && s < 1.9;
   const lum = entre(s, 0.2, 2.5);
@@ -439,7 +441,7 @@ SCENES.face = (ctx) => {
     ${lum > 0 ? `<rect x="-160" y="-100" width="1040" height="1180" fill="#fffdf2" opacity="${(lum * 0.35).toFixed(3)}"/>` : ""}`;
 };
 HUD.face = (ctx) => {
-  const l22 = LG(ctx, 22), l23 = LG(ctx, 23), l24 = LG(ctx, 24);
+  const l22 = LG(ctx, 24), l23 = LG(ctx, 25), l24 = LG(ctx, 26);
   return `${vignette("fa", 0.2)}
     ${parole(360, 900, "gratuitement", fen(l22, 6.5, 8.6), 26)}
     ${parole(360, 230, "« Je viens bientôt »", fen(l23, 0.6, 2.5), 26)}
@@ -471,7 +473,7 @@ SCENES.noces = (ctx) => {
     ${petales}`;
 };
 HUD.noces = (ctx) => {
-  const l26 = LG(ctx, 26), l27 = LG(ctx, 27), l28 = LG(ctx, 28);
+  const l26 = LG(ctx, 28), l27 = LG(ctx, 29), l28 = LG(ctx, 30);
   const panneau = entre(l27, -0.2, 0.5) * (1 - entre(l28, -0.3, 0.5));
   const cases = Array.from({ length: 45 }, (_, i) => { const a = entre(l27, 0.2 + i * 0.03, 0.15); const x = 150 + (i % 9) * 48, y = 250 + Math.floor(i / 9) * 48;
     return `<rect x="${x}" y="${y}" width="40" height="40" rx="6" fill="${a > 0.5 ? OR_C : "#2a5a52"}" stroke="${OR}" stroke-width="2"/>${a > 0.5 ? `<path d="M${x + 10} ${y + 20}l7 8l14 -16" stroke="#5a3a00" stroke-width="4" fill="none" stroke-linecap="round" opacity="${a}"/>` : ""}`; }).join("");
@@ -560,7 +562,7 @@ function disposition() {
 }
 const DISPO = disposition();
 SCENES.generique = (ctx) => {
-  const t = ctx.t, g = LG(ctx, 29), m = LG(ctx, 30);
+  const t = ctx.t, g = LG(ctx, 31), m = LG(ctx, 32);
   const grace = entre(g, 0.2, 0.8) * (1 - entre(m, -0.5, 0.6));
   const monte = entre(m, 3.0, 1.2);
   const fin = entre(m, 16.2, 1.0);
