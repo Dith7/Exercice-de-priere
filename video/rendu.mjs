@@ -34,7 +34,7 @@ const ff = spawn("ffmpeg", args, { stdio: ["pipe", "inherit", "inherit"] });
 const debut = Date.now();
 for (let i = 0; i < n; i++) {
   const t = t0 + i / FPS;
-  await page.evaluate((t) => renderAt(t), t);
+  await page.evaluate(async (t) => { renderAt(t); await attendreImages(); }, t);
   const img = await page.screenshot({ type: "jpeg", quality: 92 });
   if (!ff.stdin.write(img)) await new Promise((r) => ff.stdin.once("drain", r));
   if (i % 300 === 0) console.log(`${i}/${n} images (${((Date.now() - debut) / 1000).toFixed(0)} s)`);

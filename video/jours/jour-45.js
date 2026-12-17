@@ -1,4 +1,5 @@
-// Jour 45 — « Viens » (Apocalypse 17 – 22) : le dernier jour, raconté par l'apôtre Jean
+// Jour 45 — « Viens » (Apocalypse 17 – 22) : le dernier jour. Babylone tombe, tout est fait nouveau,
+// l'appel passe de main en main (extraits des vidéos précédentes), puis les noces de l'Agneau.
 
 const SERIF = `font-family="DM Serif Display, Georgia, serif"`;
 const SANS = `font-family="Inter, sans-serif"`;
@@ -117,52 +118,419 @@ function cielOr(p, t) {
   return `${ciel(p, [[0, "#f8e6b0"], [0.5, "#fbf0d0"], [1, "#fff8e8"]])}${rayons(360, 300, t, "#ffffff", 18, 0.16, 1300)}`;
 }
 
-// ---------------------------------------------------------------- 1. Ouverture : la dernière page
-SCENES.ouverture = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 0);
-  const lignes = ["Je suis la racine et la postérité", "de David, l'étoile brillante du matin.", "L'Esprit et l'épouse disent : Viens.", "…", "Oui, je viens bientôt.", "Amen ! Viens, Seigneur Jésus !", "Que la grâce du Seigneur Jésus", "soit avec tous !"];
-  const amen = entre(l, 6.1, 0.8);
-  return `<rect x="-160" y="-100" width="1040" height="1180" fill="#0b1f1d"/>
-    ${halo("ou-h", 360, 620, 420, "#f6d77a", 0.25 + 0.2 * amen)}
-    ${poussiere(t, 30, "#f6d77a", [0, 300, 720, 700], 6, 2)}
-    <text x="360" y="250" text-anchor="middle" ${SANS} font-weight="700" font-size="22" letter-spacing="8" fill="${OR}" opacity="${entre(l, 0.1, 0.6)}">JOUR 45</text>
-    <text x="360" y="320" text-anchor="middle" ${SERIF} font-size="54" fill="#fbf6ea" opacity="${entre(l, 2.0, 0.6)}">Le dernier jour</text>
-    <g transform="translate(360 ${640 - amen * 10})">
-      <rect x="-230" y="-250" width="460" height="470" fill="#efe0bb"/><rect x="-230" y="-250" width="460" height="470" fill="none" stroke="#c4ab7c" stroke-width="3"/>
-      <rect x="-250" y="-268" width="500" height="26" rx="13" fill="#a8874f"/><rect x="-250" y="212" width="500" height="26" rx="13" fill="#a8874f"/>
-      <text x="0" y="-200" text-anchor="middle" ${SANS} font-weight="700" font-size="15" letter-spacing="3" fill="#8b6f47">APOCALYPSE 22</text>
-      ${lignes.map((s, i) => `<text x="0" y="${-150 + i * 40}" text-anchor="middle" ${SERIF} font-size="24" fill="#5a4630" opacity="${(0.85 - amen * 0.45).toFixed(2)}">${s}</text>`).join("")}
-      <text x="0" y="${-150 + 8 * 40 + 14}" text-anchor="middle" ${SERIF} font-size="${40 + amen * 6}" fill="#b8862a" opacity="${Math.max(0.25, amen)}">Amen.</text>
-    </g>
-    ${etiquette(220, 950, "45 jours", entre(l, 3.9, 0.35), { couleur: "#5a3a00", fond: OR_C })}
-    ${etiquette(500, 950, "27 livres", entre(l, 4.9, 0.35), { couleur: "#5a3a00", fond: OR_C })}`;
+
+// ---------------------------------------------------------------- Éléments propres à cette version
+const NB = `<defs><filter id="nb" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="saturate" values="0.05"/><feComponentTransfer><feFuncR type="linear" slope="1.05" intercept="-0.03"/><feFuncG type="linear" slope="1.05" intercept="-0.03"/><feFuncB type="linear" slope="1.05" intercept="-0.02"/></feComponentTransfer></filter></defs>`;
+const gris = (contenu) => `${NB}<g filter="url(#nb)">${contenu}</g>`;
+function ange(ctx, x, y, s, sens, o = {}) {
+  const b = Math.sin(ctx.t * 2 + (o.graine || 0)) * 4;
+  const ail = (d) => `<path d="M0 0C${d * 60} -60 ${d * 150} -40 ${d * 190} 40C${d * 150} 20 ${d * 130} 90 ${d * 90} 120C${d * 80} 80 ${d * 50} 70 0 60z" fill="#fffaf0" stroke="#e6d6a8" stroke-width="4" opacity=".95"/>
+      <path d="M${d * 30} 30C${d * 80} 10 ${d * 130} 30 ${d * 160} 50M${d * 30} 50C${d * 80} 40 ${d * 110} 70 ${d * 120} 90" stroke="#e6d6a8" stroke-width="3" fill="none"/>`;
+  return `${halo((o.id || "an") + "-h", x, y - 260 * s, 200 * s, "#fff4c8", 0.45)}
+    <g transform="translate(${x} ${y - 330 * s + b}) scale(${s})">${ail(-1)}${ail(1)}</g>
+    <g transform="translate(0 ${b})">${place({ qui: "pretreBlanc", objet: o.objet, brasAvant: o.brasAvant ?? 30, brasArriere: o.brasArriere ?? 10, bouche: "sourire", yeux: yeuxDe(ctx, 9), regard: o.regard, tete: o.tete || 0 }, x, y, s, sens)}</g>`;
+}
+/** Une grande meule de pierre. */
+const meule = (x, y, r, rot = 0) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"><circle r="${r}" fill="#8a8680"/><circle r="${r * 0.82}" fill="none" stroke="#6e6a64" stroke-width="${r * 0.06}"/><circle r="${r * 0.2}" fill="#3a3632"/><path d="M${-r * 0.7} ${-r * 0.3}l${r * 0.3} ${r * 0.1}M${r * 0.3} ${r * 0.5}l${r * 0.25} -${r * 0.05}" stroke="#6e6a64" stroke-width="${r * 0.05}"/></g>`;
+
+/** Babylone : la grande ville, de loin. eff : 0 (debout) → 1 (effondrée). */
+function babylone(t, eff = 0) {
+  const tombe = (i) => clamp(eff * 1.7 - i * 0.1);
+  const bloc = (i, x, base, contenu) => { const u = tombe(i); return `<g transform="translate(0 ${(u * 120).toFixed(1)}) rotate(${((i % 2 ? 1 : -1) * u * 12).toFixed(1)} ${x} ${base})" opacity="${(1 - u * 0.35).toFixed(2)}">${contenu}</g>`; };
+  const creneaux = (x0, x1, y, c) => Array.from({ length: Math.floor((x1 - x0) / 22) }, (_, k) => `<rect x="${x0 + k * 22}" y="${y - 12}" width="13" height="13" fill="${c}"/>`).join("");
+  const palais = (x, w, h, c, c2) => `<rect x="${x - w / 2}" y="${700 - h}" width="${w}" height="${h}" fill="${c}"/>${creneaux(x - w / 2, x + w / 2, 700 - h, c)}
+    <rect x="${x - w / 2}" y="${700 - h}" width="${w}" height="10" fill="${c2}"/>${[0.25, 0.5, 0.75].map((p) => `<path d="M${x - w / 2 + w * p - 9} ${700 - h * 0.25}v-26a9 9 0 0 1 18 0v26z" fill="#4a3a2a"/>`).join("")}`;
+  const etages = [[300, 80], [250, 70], [200, 66], [150, 60], [100, 56]];
+  let y = 700;
+  const ziggourat = etages.map(([w, h], k) => { y -= h; return `<rect x="${360 - w / 2}" y="${y}" width="${w}" height="${h}" fill="${["#c49a58", "#cca462", "#d4ae6a", "#dcb874", "#e4c07e"][k]}"/><path d="M${360 - w / 2} ${y}h${w}" stroke="#8a6a3a" stroke-width="4"/>`; }).join("") +
+    `<rect x="${360 - 40}" y="${y - 60}" width="80" height="60" fill="#e8c86a"/><path d="M${360 - 48} ${y - 60}h96l-48 -30z" fill="#d8a84a"/><path d="M350 700v-${700 - y}h20v${700 - y}z" fill="#a8844a" opacity=".6"/>`;
+  return `${bloc(5, -40, 700, palais(-40, 200, 170, "#b88a50", "#8a6a3a"))}
+    ${bloc(1, 140, 700, palais(140, 170, 220, "#c4965a", "#8a6a3a"))}
+    ${bloc(3, 360, 700, ziggourat)}
+    ${bloc(2, 580, 700, palais(580, 180, 240, "#c4965a", "#8a6a3a"))}
+    ${bloc(6, 770, 700, palais(770, 160, 160, "#b88a50", "#8a6a3a"))}
+    ${bloc(4, 360, 770, `<rect x="-160" y="650" width="1040" height="120" fill="#a87a48"/>${creneaux(-160, 880, 650, "#a87a48")}
+      <path d="M190 770v-90a50 50 0 0 1 100 0v90z" fill="#2a4a7a"/><path d="M200 770v-86a40 40 0 0 1 80 0v86z" fill="#3a2a1a"/>
+      ${[0, 1, 2, 3, 4].map((k) => `<rect x="${196 + k * 18}" y="660" width="10" height="10" fill="#e8c86a"/>`).join("")}`)}
+    ${eff < 0.4 ? [70, 470, 660].map((x) => palmier(x, 770, t)).join("") : ""}
+    ${eff > 0 ? Array.from({ length: 10 }, (_, i) => { const ph = (t * 0.25 + i / 10) % 1; return `<circle cx="${(-60 + i * 90 + Math.sin(t + i) * 30).toFixed(1)}" cy="${(700 - ph * 520).toFixed(1)}" r="${(40 + ph * 90).toFixed(1)}" fill="#3a3430" opacity="${(eff * 0.5 * (1 - ph)).toFixed(2)}"/>`; }).join("") : ""}
+    ${eff > 0 ? [[60, 760], [300, 770], [430, 765], [640, 770]].map(([x, yy], i) => feu("bf" + i, x, yy, t, 1.3 * eff, eff)).join("") : ""}`;
+}
+/** Le cheval blanc. pas : phase du galop. */
+function cheval(x, y, s, sens, pas) {
+  const j = (i) => Math.sin(pas + (i < 2 ? 0 : Math.PI) + i * 0.4) * 22;
+  return `<g transform="translate(${x} ${y}) scale(${s * sens} ${s})">
+    <path d="M-116 -168Q-176 -140 -164 -50" stroke="#dcd8d0" stroke-width="22" fill="none" stroke-linecap="round"/>
+    ${[-80, -50, 60, 92].map((jx, i) => `<path d="M${jx} -112L${jx + j(i)} -46L${jx + j(i) * 1.2} -4" stroke="${i % 2 ? "#e6e2da" : "#f4f2ec"}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="${jx + j(i) * 1.2 - 11}" y="-8" width="22" height="10" rx="3" fill="#8a8478"/>`).join("")}
+    <ellipse cx="0" cy="-150" rx="124" ry="54" fill="#fbfaf6"/><ellipse cx="0" cy="-124" rx="100" ry="26" fill="#e6e2da"/>
+    <path d="M70 -186L140 -292L196 -272L132 -132z" fill="#fbfaf6"/>
+    <path d="M150 -300Q178 -320 204 -298L262 -232Q266 -216 248 -212L224 -214Q198 -228 166 -262z" fill="#fbfaf6"/>
+    <path d="M166 -300l2 -30l14 24z" fill="#e6e2da"/><circle cx="204" cy="-274" r="5" fill="#2a2420"/><circle cx="250" cy="-224" r="3" fill="#8a8478"/>
+    <path d="M78 -190Q96 -262 150 -304" stroke="#d0ccc2" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M200 -268L238 -222M150 -200q-30 30 -70 30" stroke="#b8862a" stroke-width="5" fill="none"/></g>`;
+}
+/** Le relais : un extrait d'une vidéo précédente (images pré-calculées). */
+const BASE_CLIPS = () => "../" + TL.lignes[0].fichier.replace(/[^/]*$/, "") + "clips/";
+function extrait(id, u, x, y, w, rot, a, jour) {
+  if (a <= 0) return "";
+  const n = clamp(Math.floor(u * 15) + 1, 1, 83), h = w * 608 / 540;
+  return `<g opacity="${a.toFixed(3)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)})">
+    <rect x="${-w / 2 - 10}" y="${-h / 2 - 10}" width="${w + 20}" height="${h + 20}" rx="10" fill="#000" opacity=".25" transform="translate(6 8)"/>
+    <rect x="${-w / 2 - 10}" y="${-h / 2 - 10}" width="${w + 20}" height="${h + 20}" rx="10" fill="#fbf3dc"/>
+    <image href="${BASE_CLIPS()}${id}/${String(n).padStart(3, "0")}.jpg" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" preserveAspectRatio="none"/>
+    <rect x="${-w / 2 - 4}" y="${-h / 2 - 4}" width="${w + 8}" height="${h + 8}" rx="6" fill="none" stroke="${OR}" stroke-width="${Math.max(2, w / 90).toFixed(1)}"/>
+    ${jour ? `<g transform="translate(${-w / 2 + 14} ${-h / 2 + 14})"><rect width="${w / 4.2}" height="${w / 13}" rx="${w / 26}" fill="#03615d"/><text x="${w / 8.4}" y="${w / 18}" text-anchor="middle" ${SANS} font-weight="700" font-size="${(w / 24).toFixed(1)}" fill="#fff">${jour}</text></g>` : ""}
+  </g>`;
+}
+
+// ---------------------------------------------------------------- 1. Babylone la grande (noir et blanc)
+SCENES.babylone = (ctx) => {
+  const t = ctx.t, l1 = LG(ctx, 1), l2 = LG(ctx, 2);
+  const marche = entre(l1, -0.4, 0.8) * (1 - entre(l2, -0.4, 0.8)), reine = entre(l2, -0.4, 0.8);
+  const ville = `${ciel("bb", [[0, "#7a6048"], [0.6, "#c8946a"], [1, "#e8bc8a"]])}
+    ${astre("bb-s", 560, 300, 50, "#fff0c8", "#ffc87a", 0.5)}
+    ${babylone(t, 0)}
+    <rect x="-160" y="760" width="1040" height="80" fill="#7a9ab0"/>${[0, 1, 2].map((i) => bateau(100 + i * 230 + Math.sin(t * 0.4 + i) * 8, 800, 0.45, t, "#efe2c4", "#6b4426", i)).join("")}
+    <rect x="-160" y="840" width="1040" height="240" fill="#c8a878"/>`;
+  const etal = (x, couleur, objet) => `<g transform="translate(${x} 760)"><rect x="-80" y="0" width="160" height="16" fill="#7a5535"/><rect x="-74" y="16" width="148" height="110" fill="#6b4a30"/>
+    <path d="M-90 -170h180l-16 40h-148z" fill="${couleur}"/><rect x="-84" y="-130" width="8" height="130" fill="#5a3d25"/><rect x="76" y="-130" width="8" height="130" fill="#5a3d25"/>${objet}</g>`;
+  const pieces = [0, 1, 2, 3, 4, 5].map((k) => `<ellipse cx="${-40 + (k % 3) * 30}" cy="${-8 - Math.floor(k / 3) * 10}" rx="14" ry="6" fill="#e8c34a" stroke="#a8862e"/>`).join("");
+  const argent = [0, 1, 2].map((k) => `<path d="M${-40 + k * 34} -4l8 -30h12l8 30z" fill="#c9cdd2" stroke="#8e949a"/>`).join("");
+  const soie = [0, 1, 2].map((k) => `<rect x="${-50 + k * 34}" y="-36" width="28" height="36" rx="4" fill="${["#e8d8f0", "#f0e0c8", "#d8e8f0"][k]}"/>`).join("");
+  const pourpre = [0, 1].map((k) => `<path d="M${-40 + k * 44} 0q-6 -40 16 -44q22 4 16 44z" fill="#7a2a6a"/>`).join("");
+  const scene2 = `${murEnduit(-160, -100, 1040, 900, "#d8c09a", "#c4aa80", 9)}${dallage(760, 1080, "#c8b08a", "#a8916c")}
+    ${etal(110, "#a83a3a", pieces)}${etal(300, "#3a5a8a", argent)}${etal(490, "#3a7a5a", soie)}${etal(660, "#7a2a6a", pourpre)}
+    ${place({ qui: "marchand", brasAvant: 80, bouche: boucheDe(ctx, "zz", Math.sin(t * 4) > 0.3 ? "parle" : "sourire"), yeux: yeuxDe(ctx, 1) }, 200, 1000, 0.72, 1)}
+    ${place({ qui: "creancier", objet: "sac", brasAvant: 30, bouche: "sourire", yeux: yeuxDe(ctx, 2) }, 560, 1000, 0.72, -1)}
+    ${entre(l1, 7.4, 0.6) > 0 ? `<g opacity="${entre(l1, 7.4, 0.6)}">${["villageois", "onesime", "frere"].map((q, i) => place({ qui: q, brasAvant: 10, brasArriere: 10, bouche: "triste", sourcils: "triste", yeux: yeuxDe(ctx, i), regard: "bas", tete: 10 }, 330 + i * 70, 1010, 0.62, 1)).join("")}
+      <path d="M300 900q35 12 70 0q35 12 70 0q35 12 70 0" stroke="#5a5a5e" stroke-width="5" fill="none" stroke-dasharray="8 4"/></g>` : ""}`;
+  const scene3 = `${murEnduit(-160, -100, 1040, 1100, "#b89870", "#a8885e", 4)}
+    ${[60, 660].map((x) => colonne(x, 900, 700, 60, "#e8d8b0", "#c8b088")).join("")}
+    <path d="M60 200Q360 120 660 200" stroke="#d8b05a" stroke-width="14" fill="none"/>
+    <path d="M-160 900h1040v200H-160z" fill="#8a6a4a"/>
+    <g transform="translate(360 900)"><rect x="-150" y="-60" width="300" height="60" fill="#c49a58"/><rect x="-120" y="-120" width="240" height="60" fill="#d8b05a"/>
+      <rect x="-90" y="-420" width="180" height="300" rx="16" fill="#a83a3a"/><rect x="-104" y="-440" width="208" height="30" rx="10" fill="#e8c34a"/></g>
+    ${place({ qui: "rahab", assis: true, objet: "coupe", brasAvant: 70, brasArriere: 10, bouche: l2 > 5.3 ? boucheDe(ctx, "zz", "sourire") : "sourire", yeux: yeuxDe(ctx, 4), tete: -6 }, 330, 790, 0.86, 1)}
+    <path d="M360 410l14 -28l14 20l14 -28l14 28l14 -20l14 28z" fill="#e8c34a" transform="translate(-60 0)"/>`;
+  return gris(`${ville}${marche > 0 ? `<g opacity="${marche.toFixed(3)}">${scene2}</g>` : ""}${reine > 0 ? `<g opacity="${reine.toFixed(3)}">${scene3}</g>` : ""}`);
 };
+HUD.babylone = (ctx) => {
+  const l0 = LG(ctx, 0), l1 = LG(ctx, 1), l2 = LG(ctx, 2);
+  const g = (x, y, s, a) => etiquette(x, y, s, a, { couleur: "#5a3a00", fond: OR_C, taille: 20 });
+  return `${vignette("bb", 0.4)}
+    ${etiquette(360, 380, "Babylone la grande", fen(l0, 5.9, 9.6), { couleur: "#fff", fond: "#3a3430" })}
+    ${g(110, 520, "or", fen(l1, 4.0, 8.9))}${g(300, 520, "argent", fen(l1, 4.8, 8.9))}${g(490, 520, "soie", fen(l1, 5.6, 8.9))}${g(660, 520, "pourpre", fen(l1, 6.5, 8.9))}
+    ${etiquette(400, 620, "… et des âmes d'hommes", fen(l1, 7.5, 9.9), { couleur: "#fff", fond: "#8a1a1a", taille: 21 })}
+    ${etiquette(360, 330, "« Je suis assise en reine »", fen(l2, 5.4, 7.0), { couleur: "#fff", fond: "#5a1a3a", taille: 21 })}
+    ${etiquette(360, 330, "« je ne verrai point de deuil »", entre(l2, 7.05, 0.3), { couleur: "#fff", fond: "#5a1a3a", taille: 21 })}`;
+};
+
+// ---------------------------------------------------------------- 2. La chute, la meule
+SCENES.chute = (ctx) => {
+  const t = ctx.t, l3 = LG(ctx, 3), l4 = LG(ctx, 4), l5 = LG(ctx, 5);
+  const eff = entre(l3, 0.2, 7.5);
+  const lance = entre(l4, 3.8, 1.15), plouf = entre(l4, 4.95, 1.2);
+  const sombre = entre(l4, 6.0, 2.5), lumiere = entre(l5, 3.3, 1.6);
+  const my = mix(300, 790, lance * lance), mx = mix(470, 380, lance);
+  return gris(`${ciel("ch", [[0, teinte("#6a5a50", "#2a2624", sombre)], [0.6, teinte("#a8805a", "#3a3430", sombre)], [1, "#c8a070"]])}
+    ${babylone(t, eff)}
+    ${mer("ch-m", 760, t, "#5a7a90", "#3a5a70", "#c8d8e0")}
+    ${plouf > 0 && plouf < 1 ? `<g opacity="${(1 - plouf).toFixed(2)}">${[0, 1, 2, 3, 4, 5, 6].map((k) => `<path d="M${380 + (k - 3) * 14} 790q${(k - 3) * 20} ${-120 * Math.sin(plouf * Math.PI)} ${(k - 3) * 44} -10" stroke="#e8f2f6" stroke-width="7" fill="none" stroke-linecap="round"/>`).join("")}
+      <ellipse cx="380" cy="800" rx="${60 + plouf * 220}" ry="${14 + plouf * 30}" fill="none" stroke="#e8f2f6" stroke-width="5"/></g>` : ""}
+    ${l4 > -0.5 && lance < 1 ? `<g opacity="${entre(l4, -0.4, 0.6)}">${ange(ctx, 520 + (lance > 0 ? 0 : 0), 520, 0.55, -1, { brasAvant: lance > 0 ? 60 : 160, brasArriere: lance > 0 ? 40 : 150, regard: "bas", id: "chA" })}${lance === 0 ? meule(470, 230, 56, t * 10) : meule(mx, my, 56, t * 200)}</g>` : ""}
+    ${lance >= 1 && l4 < 9 ? `<g opacity="${(1 - entre(l4, 6.0, 1.0)).toFixed(2)}">${ange(ctx, 520, 520, 0.55, -1, { brasAvant: 40, regard: "bas", id: "chA" })}</g>` : ""}
+    <!-- les marchands sur leur navire, de loin -->
+    <g transform="translate(150 ${905 + Math.sin(t * 1.4) * 5})">
+      <rect x="-6" y="-300" width="12" height="290" fill="#4a3019"/><path d="M0 -290q100 40 90 160q-50 -14 -90 -8z" fill="#d8cbb0"/>
+      ${["marchand", "creancier"].map((q, i) => place({ qui: q, brasAvant: l3 < 8.5 ? 150 : 20, brasArriere: l3 < 8.5 ? 140 : 10, bouche: boucheDe(ctx, "deb", "triste"), sourcils: "triste", yeux: yeuxDe(ctx, i + 2), larmes: true, larmesT: t + i }, -60 + i * 80, -14, 0.5, 1)).join("")}
+      <path d="M-170 -20q170 40 340 0l-26 60q-144 20 -288 0z" fill="#6b4426"/></g>
+    ${vagues(t, 1000, "#3a5a70", 18, 1, true)}
+    ${lumiere > 0 ? `${rayons(360, -80, t, "#ffffff", 14, 0.2 * lumiere, 1300)}${halo("ch-l", 360, 0, 520, "#ffffff", 0.6 * lumiere)}` : ""}`);
+};
+HUD.chute = (ctx) => {
+  const l3 = LG(ctx, 3), l4 = LG(ctx, 4), l5 = LG(ctx, 5);
+  return `${vignette("ch", 0.45)}
+    ${etiquette(360, 380, "en une seule heure", fen(l3, 4.8, 8.6), { couleur: "#fff", fond: "#8a1a1a" })}
+    ${etiquette(360, 380, "une grande meule", fen(l4, 0.6, 3.8), { couleur: "#fff", fond: "#4a4440" })}
+    ${etiquette(360, 380, "« Ainsi sera précipitée Babylone »", fen(l4, 6.0, 10.2), { couleur: "#fff", fond: "#4a4440", taille: 20 })}
+    ${parole(360, 380, "Alléluia !", entre(l5, 5.2, 0.4), 32)}`;
+};
+
+// ---------------------------------------------------------------- 3. Le cavalier sur le cheval blanc
+SCENES.cavalier = (ctx) => {
+  const t = ctx.t, l = LG(ctx, 6);
+  const ouvre = entre(l, 0.1, 1.8), vient = entre(l, 1.8, 3.0);
+  const cx = mix(900, 400, vient), cy = mix(520, 760, vient) + Math.sin(t * 5) * 6;
+  return `${ciel("cv", [[0, "#2a2a3a"], [0.6, "#4a4a5a"], [1, "#6a6070"]])}
+    <defs><radialGradient id="cv-o" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#fffdf0"/><stop offset=".5" stop-color="#ffe8a8"/><stop offset="1" stop-color="#ffe8a8" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="360" cy="300" rx="${(560 * ouvre).toFixed(1)}" ry="${(420 * ouvre).toFixed(1)}" fill="url(#cv-o)"/>
+    ${rayons(360, 280, t, "#ffffff", 16, 0.18 * ouvre, 1300)}
+    ${nuages(t * 3, [[-60, 220 - ouvre * 60, 1.3, 2, 0.95], [700, 200 - ouvre * 60, 1.3, 5, 0.95], [-120, 520, 1.1, 7, 0.9], [760, 540, 1.1, 3, 0.9]], "#e8e4ec", "#b8b4c4")}
+    <path d="M-160 860q260 -40 520 -10t520 10v280H-160z" fill="#f4f0f8" opacity=".9"/>
+    ${[[-40, 880], [240, 860], [520, 870], [760, 880]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="200" ry="50" fill="#ffffff" opacity=".85"/>`).join("")}
+    ${vient > 0 ? `<g>${cheval(cx, cy, 0.95, -1, t * 9)}
+      ${place({ qui: "jesus", assis: true, brasAvant: 60, brasArriere: 30, bouche: "grave", yeux: yeuxDe(ctx, 6), sansOmbre: true }, cx + 20, cy - 110, 0.62, -1)}
+      <path d="M${cx - 14} ${cy - 390}l8 -18l8 12l8 -12l8 12l8 -12l8 18z" fill="#f2cf6a" transform="translate(-28 0)"/>
+      <path d="M${cx - 30} ${cy - 220}q30 20 60 0v40q-30 14 -60 0z" fill="#8a1a1a" opacity=".85"/></g>` : ""}
+    ${vient > 0.5 ? Array.from({ length: 8 }, (_, i) => `<ellipse cx="${(cx + 120 + i * 40 + ((t * 80) % 40)).toFixed(1)}" cy="${(cy + 6 - (i % 3) * 6).toFixed(1)}" rx="${18 + i * 3}" ry="8" fill="#ffffff" opacity="${(0.5 - i * 0.05).toFixed(2)}"/>`).join("") : ""}`;
+};
+HUD.cavalier = (ctx) => {
+  const l = LG(ctx, 6);
+  return `${etiquette(360, 380, "un cheval blanc", fen(l, 2.0, 4.3), { taille: 22 })}
+    ${parole(360, 380, "Fidèle et Véritable", fen(l, 4.4, 8.1), 26)}
+    ${parole(360, 380, "Roi des rois et Seigneur des seigneurs", entre(l, 10.9, 0.4), 21)}`;
+};
+
+// ---------------------------------------------------------------- 4. « Je fais toutes choses nouvelles » : le monde redessiné
+const TRAITS = (() => {
+  const arbre = (x, y, r) => `M${x - r} ${y}a${r} ${r * 0.9} 0 1 1 ${2 * r} 0a${r} ${r * 0.9} 0 1 1 ${-2 * r} 0M${x} ${y + r * 0.8}V${y + r * 2.6}`;
+  return [
+    // [debut (s, ligne 8), duree, chemin, remplissage]
+    [-0.3, 1.2, "M-160 640Q20 560 200 610T540 590T880 620V1080H-160z", "#a8d88a"],
+    [0.4, 1.2, "M-160 720Q120 660 360 700T880 700V1080H-160z", "#8ac86a"],
+    [3.5, 0.9, "M40 800q10 -24 20 0M120 860q10 -24 20 0M560 820q10 -24 20 0M640 880q10 -24 20 0M80 960q12 -28 24 0M600 980q12 -28 24 0", "none"],
+    [5.6, 1.2, "M352 600C320 720 250 860 170 1080H550C470 860 400 720 368 600z", "#8ad4f0"],
+    [6.3, 0.9, arbre(110, 690, 58), "#5aa04a"],
+    [6.6, 0.9, arbre(610, 690, 58), "#5aa04a"],
+    [7.9, 1.3, "M120 600V450H600V600z", "#f2d47a"],
+    [8.3, 1.0, "M110 450V340H170V450M550 450V340H610V450M250 450V300H310V450M410 450V300H470V450", "#f6dc8a"],
+    [8.8, 1.0, "M110 340a30 30 0 0 1 60 0M550 340a30 30 0 0 1 60 0M250 300a30 30 0 0 1 60 0M410 300a30 30 0 0 1 60 0M320 450V240a40 40 0 0 1 80 0V450", "#fbe8a8"],
+    [10.2, 0.8, "M170 600V530a30 30 0 0 1 60 0V600M330 600V510a30 30 0 0 1 60 0V600M490 600V530a30 30 0 0 1 60 0V600", "#ffffff"],
+  ];
+})();
+SCENES.nouveau = (ctx) => {
+  const t = ctx.t, l7 = LG(ctx, 7), l8 = LG(ctx, 8), l9 = LG(ctx, 9);
+  const efface = entre(l7, 0.9, 1.8), ciel_ = entre(l8, 1.0, 3.0), lumiere = entre(l8, 8.5, 2.0);
+  const ruines = gris(`${ciel("nr", [[0, "#3a3430"], [1, "#6a5a50"]])}${babylone(t, 1)}<rect x="-160" y="760" width="1040" height="320" fill="#4a4440"/>`);
+  const r = efface * 1300;
+  const traits = TRAITS.map(([d, du, ch, c], i) => {
+    const u = entre(l8, d, du), f = entre(l8, d + du * 0.7, 0.8);
+    if (u <= 0) return "";
+    return `<path d="${ch}" fill="${c}" opacity="${f.toFixed(3)}"/><path d="${ch}" pathLength="1" stroke="#7a5a2a" stroke-width="4" fill="none" stroke-dasharray="1" stroke-dashoffset="${(1 - u).toFixed(4)}" stroke-linecap="round" stroke-linejoin="round" opacity="${(1 - f * 0.6).toFixed(3)}"/>`;
+  }).join("");
+  const larme = l9 < 2.0;
+  return `${ruines}
+    <defs><clipPath id="nv-c"><circle cx="360" cy="260" r="${r.toFixed(1)}"/></clipPath></defs>
+    <g clip-path="url(#nv-c)">
+      <rect x="-160" y="-100" width="1040" height="1180" fill="#fbf3dc"/>
+      <rect x="-160" y="-100" width="1040" height="1180" fill="#f6e4b0" opacity="${ciel_.toFixed(3)}"/>
+      ${lumiere > 0 ? `${halo("nv-h", 360, 420, 420, "#ffffff", 0.8 * lumiere)}${rayons(360, 420, t, "#ffffff", 16, 0.14 * lumiere, 1200)}` : ""}
+      ${traits}
+      ${entre(l8, 6.5, 0.8) > 0 ? Array.from({ length: 7 }, (_, i) => { const ph = (t * 0.35 + i / 7) % 1; const y = 620 + ph * 440, w = 10 + ph * 300; return `<path d="M${360 - w / 2} ${y.toFixed(1)}h${w.toFixed(1)}" stroke="#ffffff" stroke-width="3" opacity="${(entre(l8, 6.5, 0.8) * (1 - ph) * 0.8).toFixed(2)}" stroke-linecap="round"/>`; }).join("") : ""}
+      ${entre(l8, 10.3, 0.8) > 0 ? halo("nv-p", 360, 570, 120, "#ffffff", entre(l8, 10.3, 0.8)) : ""}
+      ${l9 > -0.5 ? `<g opacity="${entre(l9, -0.4, 0.6)}">${place({ qui: "veuve", brasAvant: larme ? 10 : 130, brasArriere: larme ? 10 : 110, bouche: larme ? "triste" : "sourire", sourcils: larme ? "triste" : undefined, yeux: yeuxDe(ctx, 2), larmes: larme, larmesT: t, regard: "haut", tete: -6 }, 160, 1010, 0.74, 1)}</g>` : ""}
+    </g>
+    ${efface > 0 && efface < 1 ? `<circle cx="360" cy="260" r="${r.toFixed(1)}" fill="none" stroke="#fff8d8" stroke-width="18" opacity=".8"/>` : ""}`;
+};
+HUD.nouveau = (ctx) => {
+  const l8 = LG(ctx, 8), l9 = LG(ctx, 9);
+  const c = { couleur: "#5a3a00", fond: OR_C };
+  return `${etiquette(360, 380, "une terre nouvelle", fen(l8, 3.5, 5.5), c)}
+    ${etiquette(360, 380, "le fleuve de la vie", fen(l8, 5.6, 7.8), { couleur: "#fff", fond: "#2a7aa8" })}
+    ${etiquette(360, 380, "la ville sainte", fen(l8, 8.0, 10.1), c)}
+    ${etiquette(360, 380, "des portes ouvertes", entre(l8, 10.3, 0.3) * (1 - entre(l9, -0.3, 0.3)), c)}
+    ${etiquette(360, 380, "plus de larmes", fen(l9, 0.3, 2.3), { couleur: "#fff", fond: "#3a6a8a" })}
+    ${etiquette(360, 380, "plus de mort", entre(l9, 2.45, 0.3), { couleur: "#fff", fond: "#3a6a8a" })}`;
+};
+
+// ---------------------------------------------------------------- 7. Au bord du Jourdain : le premier « Venez »
+SCENES.jourdain = (ctx) => {
+  const t = ctx.t, l = LG(ctx, 12);
+  const appel = entre(l, 4.0, 2.2);
+  return `${ciel("jo", [[0, "#9cc8e6"], [0.6, "#d8ecf4"], [1, "#f4ead2"]])}
+    ${astre("jo-s", 560, 220, 44, "#fffbe8", "#ffe8a0", 0.5)}
+    ${collines(560, 30, "#b8a578", 3)}${collines(620, 20, "#a89668", 6)}
+    <path d="M-160 650q300 -20 520 10t520 -10v110q-260 20 -520 0t-520 0z" fill="#5a9ab8"/>
+    ${[0, 1, 2, 3, 4].map((i) => `<path d="M${-100 + ((i * 190 + t * 30) % 1000)} ${690 + (i % 2) * 30}h60" stroke="#d8eef8" stroke-width="4" opacity=".6" stroke-linecap="round"/>`).join("")}
+    <rect x="-160" y="740" width="1040" height="340" fill="#d8c08a"/>
+    ${appel > 0 ? `<g opacity="${appel.toFixed(2)}">${[["villageois", -40], ["villageoise", 30], ["frere", 100]].map(([q, x], i) => place({ qui: q, pas: appel < 1 ? t * 3 + i : undefined, brasAvant: 20, bouche: "sourire", yeux: yeuxDe(ctx, i + 4) }, x + appel * 60, 950 + i * 8, 0.6, 1)).join("")}</g>` : ""}
+    ${place({ qui: "disciple", objet: "baton", brasAvant: appel > 0.3 ? 100 : 20, bouche: appel > 0.3 ? "parle" : "sourire", yeux: yeuxDe(ctx, 1) }, 250, 960, 0.74, appel > 0.3 ? -1 : 1)}
+    ${place({ qui: "jeanJeune", brasAvant: appel > 0.3 ? 110 : 30, bouche: appel > 0.3 ? "sourire" : "sourire", yeux: yeuxDe(ctx, 2) }, 360, 975, 0.78, appel > 0.3 ? -1 : 1)}
+    ${place({ qui: "jesus", brasAvant: 95, brasArriere: 20, bouche: "sourire", yeux: yeuxDe(ctx, 5) }, 560, 960, 0.82, -1)}
+    ${herbes(1000, 22, t, "#7a8a4a", null, 2)}`;
+};
+HUD.jourdain = (ctx) => {
+  const l = LG(ctx, 12);
+  return `${parole(540, 420, "« Venez, et voyez »", fen(l, 0.3, 3.9))}
+    ${etiquette(220, 420, "« Venez ! »", entre(l, 4.2, 0.35), { taille: 24 })}`;
+};
+
+// ---------------------------------------------------------------- 8. Le relais : de main en main
+const RELAIS = [["r0", 13, "Jour 35"], ["r1", 14, "Jour 36"], ["r2", 15, "Jour 40"], ["r3", 16, "Jour 41"], ["r4", 17, "Jour 42"], ["r5", 18, "Jour 43"]];
+SCENES.relais = (ctx) => {
+  const t = ctx.t;
+  const fil = `M40 900` + RELAIS.map((_, i) => ` L${70 + i * 116} 900`).join("") + " L700 900";
+  const actif = RELAIS.reduce((k, [, li], i) => (t >= ctx.ligneDebut(li) - 0.5 ? i : k), 0);
+  const avance = entre(t, ctx.ligneDebut(RELAIS[actif][1]) - 0.5, 0.6);
+  return `${ciel("re", [[0, "#0f3632"], [0.7, "#16423c"], [1, "#1e4a42"]])}
+    ${poussiere(t, 30, "#f6d77a", [0, 0, 720, 1000], 6, 9)}
+    <path d="${fil}" stroke="${OR}" stroke-width="4" fill="none" stroke-dasharray="${(actif * 116 + 70 * avance).toFixed(1)} 2000" opacity=".9"/>
+    ${RELAIS.map(([id, li, jour], i) => {
+      const d = ctx.ligneDebut(li) - 0.5, fin = i < RELAIS.length - 1 ? ctx.ligneDebut(RELAIS[i + 1][1]) - 0.5 : Infinity;
+      const u = t - d;
+      if (u < 0) return "";
+      const entree = entre(t, d, 0.6), sortie = entre(t, fin, 0.7);
+      const xg = mix(mix(900, 360, entree), 70 + i * 116, sortie), yg = mix(470, 900, sortie), w = mix(500, 104, sortie);
+      const rot = mix((i % 2 ? 2 : -2) * (1 - 0.5 * entree), 0, sortie);
+      return extrait(id, Math.min(u, 5.4), xg, yg, w, rot, 1, sortie < 0.5 ? jour : "");
+    }).reverse().join("")}`;
+};
+HUD.relais = (ctx) => {
+  const t = ctx.t;
+  return RELAIS.map(([, li], i) => {
+    const d = ctx.ligneDebut(li), l = TL.lignes[li], f = l.fin;
+    const a = entre(t, d + 0.1, 0.3) * (1 - entre(t, f + 0.3, 0.3));
+    return a > 0 ? parole(360, 795, `« ${l.texte.split(/[.!]/)[0]} »`, a, 22) : "";
+  }).join("");
+};
+
+// ---------------------------------------------------------------- 9. Vu par vos yeux : vers la porte, puis la table
+SCENES.pov = (ctx) => {
+  const t = ctx.t, l19 = LG(ctx, 19), l20 = LG(ctx, 20), l21 = LG(ctx, 21);
+  const u = clamp((l19 + 0.4) / (3.5 + 1.6)), z = 1 + 3.2 * u * u * u;
+  const passe = entre(l20, 1.0, 0.7);
+  const bob = Math.sin(t * 5.2) * 5 * (1 - passe);
+  const cotes = [["paul", 150, 870, 1], ["philemon", 70, 930, 1], ["onesime", 230, 850, 1], ["gaius", 570, 870, -1], ["veuve", 650, 930, -1], ["mere", 490, 850, -1]];
+  const dehors = `${cielOr("pv", t)}
+    <path d="M-160 330H880v510H-160z" fill="#d8ecde"/>
+    ${Array.from({ length: 12 }, (_, i) => `<rect x="${-150 + i * 90}" y="330" width="86" height="14" fill="${["#7ab8e8", "#e86a6a", "#8ad88a", "#f2cf6a", "#c88ae8", "#6ad8d0"][i % 6]}" opacity=".75"/>`).join("")}
+    <path d="M250 840V520a110 110 0 0 1 220 0v320z" fill="#ffffff"/>${halo("pv-p", 360, 660, 240, "#fff8d8", 0.95)}
+    <path d="M250 840V520a110 110 0 0 1 220 0v320" fill="none" stroke="#f4eef8" stroke-width="24"/>
+    <path d="M280 840L440 840L820 1080H-100z" fill="#f2d68a"/>
+    ${cotes.map(([q, x, y, d], i) => `<g opacity="${(1 - entre(u, 0.55, 0.25)).toFixed(3)}">` + place({ qui: q, brasAvant: u > 0.25 ? 100 + Math.sin(t * 3 + i) * 8 : 30, brasArriere: u > 0.25 ? 20 : 10, bouche: "sourire", yeux: yeuxDe(ctx, i + 2) }, x, y, 0.5, d) + "</g>").join("")}`;
+  const assis = l21 > 0.9;
+  const dedans = `${cielOr("pt", t)}
+    <rect x="-160" y="640" width="1040" height="440" fill="#f2e2b8"/>
+    ${[-40, 160, 560, 760].map((x) => colonne(x, 700, 420, 40, "#fbf3dc", "#e6d4a8")).join("")}
+    <path d="M-40 290Q60 340 160 290M160 290Q360 240 560 290M560 290Q660 340 760 290" stroke="#e0b84e" stroke-width="10" fill="none"/>
+    ${arbreVie(360, 700, 1.05, t, 1)}
+    ${[["samaritaine", 70], ["pierre", 150], ["paul", 230], ["onesime", 300], ["mere", 430], ["fils", 495], ["veuve", 570], ["gaius", 650]].map(([q, x], i) => place({ qui: q, brasAvant: assis ? 60 : 40, bouche: Math.sin(t * 3 + i * 2) > 0.3 && !assis ? "parle" : "sourire", yeux: yeuxDe(ctx, i + 1), regard: assis ? "haut" : undefined, tete: assis ? -6 : i % 2 ? 3 : -3 }, x, 880, 0.58, x < 360 ? 1 : -1)).join("")}
+    <rect x="-160" y="740" width="1040" height="22" rx="4" fill="#fffaf0"/><rect x="-160" y="762" width="1040" height="120" fill="#f8f0dc"/><path d="M-160 762h1040" stroke="#e0b84e" stroke-width="5"/>
+    ${[40, 120, 200, 270, 460, 530, 600, 680].map((x, i) => `<ellipse cx="${x}" cy="742" rx="22" ry="7" fill="#e8d8b0"/>${i % 2 ? `<path d="M${x + 14} 740l4 -22h12l4 22z" fill="#d9b24a"/>` : `<ellipse cx="${x}" cy="736" rx="14" ry="6" fill="#c9883e"/>`}`).join("")}
+    ${halo("pt-v", 365, 760, 120, "#fff6c8", 0.4 + entre(l20, 3.4, 0.8) * 0.5)}
+    <ellipse cx="365" cy="743" rx="30" ry="9" fill="#fffaf0" stroke="${OR}" stroke-width="3"/><path d="M394 742l4 -26h14l4 26z" fill="#e0b84e"/>
+    <g transform="translate(365 ${1000 + entre(l20, 5.4, 0.8) * 40}) scale(${1 + entre(l20, 5.4, 0.8) * 0.12})"><rect x="-60" y="-100" width="120" height="16" rx="4" fill="#a8784a"/><rect x="-52" y="-84" width="14" height="84" fill="#7a5535"/><rect x="38" y="-84" width="14" height="84" fill="#7a5535"/>
+      <rect x="-54" y="-200" width="14" height="100" fill="#7a5535"/><rect x="40" y="-200" width="14" height="100" fill="#7a5535"/><rect x="-54" y="-200" width="108" height="16" rx="4" fill="#a8784a"/></g>
+    ${l21 > 0 ? `${halo("pt-f", 360, 200, 600, "#ffffff", 0.7 * entre(l21, 1.0, 2.0))}${rayons(360, 120, t, "#ffffff", 18, 0.2 * entre(l21, 2.5, 1.5), 1300)}` : ""}`;
+  return `${passe < 1 ? `<g transform="translate(360 ${660 + bob}) scale(${z.toFixed(3)}) translate(-360 -660)">${dehors}</g>` : ""}
+    ${passe > 0 ? `<g opacity="${passe.toFixed(3)}">${dedans}</g>` : ""}
+    ${passe > 0 && passe < 1 ? `<rect x="-160" y="-100" width="1040" height="1180" fill="#ffffff" opacity="${(Math.sin(passe * Math.PI) * 0.9).toFixed(2)}"/>` : ""}`;
+};
+HUD.pov = (ctx) => {
+  const l20 = LG(ctx, 20), l21 = LG(ctx, 21);
+  return `${etiquette(360, 380, "les portes sont ouvertes", fen(l20, 0.2, 1.3), { couleur: "#5a3a00", fond: OR_C })}
+    ${etiquette(360, 820, "une place vide", fen(l20, 3.4, 5.3), { taille: 22 })}
+    ${parole(360, 820, "pour vous", entre(l20, 5.45, 0.35) * (1 - entre(l21, 0.6, 0.4)), 28)}
+    ${parole(360, 380, "« Ils verront sa face »", fen(l21, 0.3, 2.5))}
+    ${parole(360, 380, "plus de nuit", entre(l21, 2.6, 0.35), 26)}`;
+};
+
+// ---------------------------------------------------------------- 10. Face à face : « Viens »
+SCENES.face = (ctx) => {
+  const t = ctx.t, l22 = LG(ctx, 22), l24 = LG(ctx, 24);
+  const coupe = l22 > 4.5 && l22 < 8.3;
+  const finAmen = ctx.ligneDebut(24) + 4.44; // fin de la voix de Jean
+  const s = t - finAmen; // le « Viens » silencieux
+  const silence = s > 1.0 && s < 1.9;
+  const lum = entre(s, 0.2, 2.5);
+  return `${ciel("fa", [[0, "#fbeed0"], [0.6, "#f8e6b0"], [1, "#f4dcb0"]])}
+    ${rayons(360, 420, t, "#ffffff", 20, 0.16 + lum * 0.14, 1400)}${halo("fa-h", 360, 420, 420 + lum * 120, "#ffffff", 0.7 + lum * 0.3)}
+    ${place({ qui: "jesus", objet: coupe ? "coupe" : undefined, brasAvant: coupe ? 70 : 120, brasArriere: 110, bouche: silence ? (Math.sin(s * 9) > -0.4 ? "parle" : "sourire") : boucheDe(ctx, "jesus", "sourire"), yeux: yeuxDe(ctx, 6), sansOmbre: true }, 320, 1130, 1.9, 1)}
+    ${lum > 0 ? `<rect x="-160" y="-100" width="1040" height="1180" fill="#fffdf2" opacity="${(lum * 0.35).toFixed(3)}"/>` : ""}`;
+};
+HUD.face = (ctx) => {
+  const l22 = LG(ctx, 22), l23 = LG(ctx, 23), l24 = LG(ctx, 24);
+  return `${vignette("fa", 0.2)}
+    ${parole(360, 900, "gratuitement", fen(l22, 6.5, 8.6), 26)}
+    ${parole(360, 230, "« Je viens bientôt »", fen(l23, 0.6, 2.5), 26)}
+    ${etiquette(360, 230, "« Viens, Seigneur Jésus ! »", fen(l24, 1.9, 4.6), { couleur: "#fff", fond: "#8a3a3a", taille: 22 })}`;
+};
+
+// ---------------------------------------------------------------- 12. Les noces de l'Agneau : la fête
+SCENES.noces = (ctx) => {
+  const t = ctx.t;
+  const danse = ["samaritaine", "pierre", "paul", "onesime", "gaius", "veuve", "mere", "fils", "philemon", "eunice", "timothee", "jeanJeune"];
+  const lanternes = Array.from({ length: 16 }, (_, i) => { const ph = (t * 0.07 + hasard(i) ) % 1; const x = 20 + hasard(i + 9) * 680 + Math.sin(t + i) * 12, y = 760 - ph * 900;
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${(Math.min(1, (1 - ph) * 3) * Math.min(1, ph * 6)).toFixed(2)}"><circle r="26" fill="#ffd88a" opacity=".35"/><rect x="-10" y="-14" width="20" height="26" rx="6" fill="#f6b84a"/><rect x="-6" y="-8" width="12" height="16" rx="4" fill="#fff2c0"/></g>`; }).join("");
+  const petales = Array.from({ length: 40 }, (_, i) => { const ph = (t * 0.12 + hasard(i + 30)) % 1; const x = hasard(i + 3) * 760 - 20 + Math.sin(t * 1.5 + i) * 20, y = -40 + ph * 1080;
+    return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="3.5" fill="${["#f6d77a", "#e8584a", "#f2a23a", "#ffffff", "#b85ad8"][i % 5]}" transform="rotate(${((t * 90 + i * 40) % 360).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" opacity=".85"/>`; }).join("");
+  return `${cielOr("no", t)}
+    <rect x="-160" y="660" width="1040" height="420" fill="#f2e2b8"/>
+    ${[-40, 160, 560, 760].map((x) => colonne(x, 700, 420, 40, "#fbf3dc", "#e6d4a8")).join("")}
+    <path d="M-40 290Q60 340 160 290M160 290Q360 240 560 290M560 290Q660 340 760 290" stroke="#e0b84e" stroke-width="10" fill="none"/>
+    ${[60, 360, 660].map((x, i) => `<path d="M${x - 90} 320q90 50 180 0" stroke="#6ab85a" stroke-width="12" fill="none"/>${[0, 1, 2, 3].map((k) => `<circle cx="${x - 66 + k * 44}" cy="${344 - (k === 1 || k === 2 ? 8 : 0)}" r="9" fill="${["#e8584a", "#f2a23a", "#b85ad8", "#5ab8e8"][(k + i) % 4]}"/>`).join("")}`).join("")}
+    ${halo("no-a", 360, 600, 150, "#ffffff", 0.7)}
+    <rect x="300" y="610" width="120" height="30" rx="6" fill="#e0b84e"/>${brebis(360, 612, 0.55, 1)}
+    <rect x="-160" y="700" width="1040" height="18" rx="4" fill="#fffaf0"/><rect x="-160" y="718" width="1040" height="70" fill="#f8f0dc"/><path d="M-160 718h1040" stroke="#e0b84e" stroke-width="5"/>
+    ${lanternes}
+    ${danse.map((q, i) => {
+      const a = t * 2.2 + i * 0.9, saut = Math.max(0, Math.sin(a * 2)) * 14;
+      const x = 40 + (i % 6) * 128 + (i >= 6 ? 64 : 0), y = i >= 6 ? 1010 : 900;
+      return `<g transform="translate(0 ${(-saut).toFixed(1)})">${place({ qui: q, brasAvant: 120 + Math.sin(a) * 30, brasArriere: 110 + Math.cos(a) * 30, pas: a, bouche: Math.sin(a * 1.3) > 0 ? "parle" : "sourire", yeux: yeuxDe(ctx, i), tete: Math.sin(a) * 4 }, x, y, i >= 6 ? 0.62 : 0.5, i % 2 ? -1 : 1)}</g>`;
+    }).join("")}
+    ${petales}`;
+};
+HUD.noces = (ctx) => {
+  const l26 = LG(ctx, 26), l27 = LG(ctx, 27), l28 = LG(ctx, 28);
+  const panneau = entre(l27, -0.2, 0.5) * (1 - entre(l28, -0.3, 0.5));
+  const cases = Array.from({ length: 45 }, (_, i) => { const a = entre(l27, 0.2 + i * 0.03, 0.15); const x = 150 + (i % 9) * 48, y = 250 + Math.floor(i / 9) * 48;
+    return `<rect x="${x}" y="${y}" width="40" height="40" rx="6" fill="${a > 0.5 ? OR_C : "#2a5a52"}" stroke="${OR}" stroke-width="2"/>${a > 0.5 ? `<path d="M${x + 10} ${y + 20}l7 8l14 -16" stroke="#5a3a00" stroke-width="4" fill="none" stroke-linecap="round" opacity="${a}"/>` : ""}`; }).join("");
+  const livres = Array.from({ length: 27 }, (_, i) => { const a = entre(l27, 2.0 + i * 0.035, 0.25); const x = 128 + i * 17.5;
+    return a > 0 ? `<rect x="${x}" y="${560 - 70 + (1 - a) * -80}" width="15" height="70" rx="2" fill="${["#a83a3a", "#3a5a8a", "#3a7a5a", "#7a2a6a", "#b8862a"][i % 5]}" opacity="${a}"/><rect x="${x + 3}" y="${560 - 60 + (1 - a) * -80}" width="9" height="4" fill="#f6d77a" opacity="${a}"/>` : ""; }).join("");
+  const bravo = entre(l27, 6.35, 0.4);
+  return `${etiquette(360, 380, "les noces de l'Agneau", fen(l26, 3.2, 8.9), { couleur: "#5a3a00", fond: OR_C })}
+    ${panneau > 0 ? `<g opacity="${panneau.toFixed(3)}"><rect x="90" y="170" width="540" height="560" rx="26" fill="#0f3632" opacity=".93"/>
+      <text x="360" y="225" text-anchor="middle" ${SANS} font-weight="700" font-size="18" letter-spacing="4" fill="${OR}">45 JOURS</text>${cases}
+      <path d="M118 560h484" stroke="#8a6a44" stroke-width="8"/>${livres}
+      <text x="360" y="600" text-anchor="middle" ${SANS} font-weight="700" font-size="18" letter-spacing="4" fill="${OR}" opacity="${entre(l27, 2.0, 0.4)}">27 LIVRES</text>
+      <text x="360" y="660" text-anchor="middle" ${SERIF} font-size="30" fill="#fbf6ea" opacity="${entre(l27, 3.8, 0.4)}">Tout le Nouveau Testament</text>
+      ${bravo > 0 ? `<g transform="translate(360 470) scale(${(0.6 + 0.4 * bravo + Math.sin(ctx.t * 6) * 0.02).toFixed(3)})" opacity="${bravo}">${rayons(0, 0, ctx.t, "#f6d77a", 16, 0.3, 300)}
+        <rect x="-170" y="-62" width="340" height="110" rx="55" fill="${OR_C}"/><text x="0" y="22" text-anchor="middle" ${SERIF} font-size="76" fill="#5a3a00">Bravo !</text></g>` : ""}</g>` : ""}
+    ${parole(360, 380, "Relisez", fen(l28, 3.5, 4.95), 28)}
+    ${parole(360, 380, "Priez", fen(l28, 5.0, 6.3), 28)}
+    ${parole(360, 380, "Dites à quelqu'un : « Viens »", entre(l28, 6.4, 0.35), 24)}`;
+};
+function brebis(x, y, s, sens) {
+  const laine = "#fbf8f0", ombre = "#dcd2c0", peau = "#3a302c";
+  const by = -70, ry = 34;
+  const jambes = [-36, -22, 24, 38].map((jx) => `<path d="M${jx} -44L${jx} 0" stroke="${peau}" stroke-width="9" stroke-linecap="round"/>`).join("");
+  const bosses = [-48, -30, -12, 6, 24, 42].map((bx, i) => `<circle cx="${bx}" cy="${by - ry + 10 + (i % 2) * 4}" r="${16 + (i % 3) * 2}" fill="${laine}"/>`).join("") +
+    [-44, -16, 14, 40].map((bx) => `<circle cx="${bx}" cy="${by + ry - 12}" r="15" fill="${ombre}"/>`).join("");
+  return `<g transform="translate(${x} ${y}) scale(${s * sens} ${s})">
+    ${jambes}<circle cx="-64" cy="${by - 6}" r="10" fill="${laine}"/>
+    <ellipse cx="0" cy="${by}" rx="64" ry="${ry}" fill="${laine}"/>${bosses}
+    <g transform="translate(62 -94) scale(1.35)">
+      <ellipse cx="-6" cy="-14" rx="12" ry="5" fill="${peau}" transform="rotate(-30 -6 -14)"/>
+      <ellipse cx="8" cy="2" rx="14" ry="20" fill="${peau}" transform="rotate(-24 8 2)"/>
+      <circle cx="0" cy="-16" r="11" fill="${laine}"/><circle cx="8" cy="-6" r="4.2" fill="#fbf6ea"/><circle cx="9" cy="-5.6" r="2.2" fill="#14100e"/>
+    </g></g>`;
+}
 
 // ---------------------------------------------------------------- 2. Jean, sa lampe, à Éphèse
 SCENES.lampe = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 1);
-  const leve = entre(l, 9.6, 0.8);
+  const t = ctx.t, l = LG(ctx, 10);
+  const leve = entre(l, 2.0, 0.8);
   return `${murEnduit(-160, -100, 1040, 900, "#8e7254", "#7a5e42", 61)}
     <path d="M-160 -100H880v70H-160z" fill="#4a3220"/>
     <rect x="70" y="220" width="150" height="180" rx="6" fill="#1a2048"/><path d="M145 220v180M70 310h150" stroke="#4a3220" stroke-width="8"/>
     <circle cx="110" cy="262" r="3" fill="#fff"/><circle cx="190" cy="350" r="2" fill="#fff"/>
     ${dallage(800, 1080, "#7a6044", "#5e4832")}
     ${banc(300, 1000, 0.95)}
-    ${place({ qui: "jeanVieux", assis: true, objet: "rouleau", brasAvant: 40 + leve * 20, brasArriere: 10, bouche: boucheDe(ctx, "jean", "sourire"), yeux: yeuxDe(ctx, 3), regard: l < 9.6 ? "bas" : undefined, tete: 4 - leve * 6 }, 250, 1000, 1.02, 1)}
+    ${place({ qui: "jeanVieux", assis: true, objet: "rouleau", brasAvant: 40 + leve * 20, brasArriere: 10, bouche: boucheDe(ctx, "jean", "sourire"), yeux: yeuxDe(ctx, 3), regard: l < 2.0 ? "bas" : undefined, tete: 4 - leve * 6 }, 250, 1000, 1.02, 1)}
     ${table(560, 822, 0.9)}
     <g transform="translate(480 818)"><rect x="-6" y="-8" width="90" height="10" fill="#efe0bb"/><rect x="-10" y="-12" width="8" height="18" rx="4" fill="#a8874f"/><rect x="82" y="-12" width="8" height="18" rx="4" fill="#a8874f"/></g>
     ${lampeHuile("la-l", 620, 818, t, 1.3, 0.8 + leve * 0.5)}
     ${vignette("la", 0.5)}`;
 };
 HUD.lampe = (ctx) => {
-  const l = LG(ctx, 1);
-  return `${etiquette(360, 380, "Éphèse, vers l'an 96", fen(l, 0.3, 4.4), { couleur: "#fff", fond: "#3a3020", taille: 20 })}
-    ${parole(470, 450, "un seul mot", entre(l, 10.9, 0.4), 26)}`;
+  const l = LG(ctx, 10);
+  return `${etiquette(360, 380, "Éphèse, vers l'an 96", fen(l, 0.2, 2.0), { couleur: "#fff", fond: "#3a3020", taille: 20 })}
+    ${parole(470, 450, "un seul mot", entre(l, 3.3, 0.4), 26)}`;
 };
 
 // ---------------------------------------------------------------- 3. Titre : « Viens. »
 SCENES.titre = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 2);
+  const t = ctx.t, l = LG(ctx, 11);
   const r = entre(l, 0.1, 1.6);
   return `${ciel("ti", [[0, "#0b2a27"], [0.6, "#16423c"], [1, "#2a5a4c"]])}
     ${halo("ti-h", 360, 520, 420, "#f6d77a", 0.35 + r * 0.3)}${rayons(360, 520, t, "#fff2b0", 14, 0.08 + r * 0.06, 900)}
@@ -171,365 +539,14 @@ SCENES.titre = (ctx) => {
     <text x="360" y="640" text-anchor="middle" ${SANS} font-weight="700" font-size="20" letter-spacing="5" fill="#fbf6ea" opacity="${entre(l, 1.2, 0.6)}">APOCALYPSE 17 – 22</text>`;
 };
 
-// ---------------------------------------------------------------- 4. Au bord du Jourdain
-SCENES.jourdain = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 3), l2 = LG(ctx, 4);
-  const tourne = l > 5.6;
-  const marche = clamp(l / 5.6);
-  const jx = mix(300, 520, marche), dx = mix(40, 220, clamp((l - 0.3) / 5.6));
-  return `${ciel("jo", [[0, "#9cc8e6"], [0.6, "#d8ecf4"], [1, "#f4ead2"]])}
-    ${astre("jo-s", 560, 220, 44, "#fffbe8", "#ffe8a0", 0.5)}
-    ${collines(560, 30, "#b8a578", 3)}${collines(620, 20, "#a89668", 6)}
-    <path d="M-160 650q300 -20 520 10t520 -10v110q-260 20 -520 0t-520 0z" fill="#5a9ab8"/>
-    ${[0, 1, 2, 3, 4].map((i) => `<path d="M${-100 + ((i * 190 + t * 30) % 1000)} ${690 + (i % 2) * 30}h60" stroke="#d8eef8" stroke-width="4" opacity=".6" stroke-linecap="round"/>`).join("")}
-    <rect x="-160" y="740" width="1040" height="340" fill="#d8c08a"/>
-    ${[40, 90, 640, 690].map((x, i) => `<path d="M${x} 760q${4 + i} -80 ${-6 + i * 3} -140M${x + 12} 760q-2 -70 10 -110" stroke="#6a8a3a" stroke-width="5" fill="none"/>`).join("")}
-    ${place({ qui: "disciple", baton: 1, objet: "baton", brasAvant: 20, pas: l < 5.9 ? t * 3 : undefined, bouche: "sourire", yeux: yeuxDe(ctx, 1), regard: tourne ? undefined : undefined }, dx - 10, 960, 0.74, 1)}
-    ${place({ qui: "jeanJeune", brasAvant: tourne ? 40 : 15, pas: l < 5.9 ? t * 3 + 1 : undefined, bouche: "sourire", yeux: yeuxDe(ctx, 2) }, dx + 110, 975, 0.78, 1)}
-    ${place({ qui: "jesus", brasAvant: l2 > 0 ? 95 : 15, brasArriere: l2 > 0 ? 20 : 10, pas: tourne ? undefined : t * 3, bouche: boucheDe(ctx, "jesus", "sourire"), yeux: yeuxDe(ctx, 5) }, jx, 960, 0.82, tourne ? -1 : 1)}
-    ${herbes(1000, 22, t, "#7a8a4a", null, 2)}`;
-};
-HUD.jourdain = (ctx) => {
-  const l = LG(ctx, 3), l2 = LG(ctx, 4);
-  return `${etiquette(170, 420, "André et Jean", fen(l, 2.6, 5.4), { taille: 20 })}
-    ${parole(500, 420, "« Venez, et voyez »", entre(l2, 0.25, 0.35))}`;
-};
-
-// ---------------------------------------------------------------- 5. La tempête : Pierre
-SCENES.lac = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 5), l2 = LG(ctx, 6);
-  const sort = entre(l2, 0.4, 1.4);
-  const roul = Math.sin(t * 2.2) * 5, hb = Math.sin(t * 1.8) * 10;
-  const px = mix(180, 380, sort), py = mix(790 + hb, 860, sort);
-  return `${ciel("la", [[0, "#141b26"], [0.5, "#2c3846"], [1, "#4a5662"]])}
-    ${nuages(t * 4, [[80, 170, 1.1, 2, 0.95], [520, 120, 1.2, 5, 0.95], [320, 300, 0.9, 7, 0.85]], "#3e4856", "#262e38")}
-    <path d="M600 160l-40 110l34 -6l-48 120" stroke="#fff6c8" stroke-width="5" fill="none" opacity="${(0.3 + 0.35 * Math.max(0, Math.sin(t * 5))).toFixed(2)}"/>
-    ${halo("la-j", 560, 640, 260, "#fff3c4", 0.45)}
-    ${vagues(t, 700, "#2c4c60", 40, 0, true)}
-    <g transform="translate(150 ${790 + hb}) rotate(${roul})">
-      <rect x="-6" y="-330" width="12" height="320" fill="#4a3019"/>
-      <path d="M0 -320q-110 40 -100 170q50 -16 100 -10z" fill="#d8cbb0" opacity=".95"/>
-      ${place({ qui: "frere", brasAvant: 70, brasArriere: 110, bouche: "o", yeux: "ouverts", sourcils: "triste", tete: 8 }, -110, -14, 0.55, 1)}
-      ${place({ qui: "disciple", brasAvant: 40, bouche: "o", yeux: "ouverts", sourcils: "triste" }, -40, -14, 0.55, 1)}
-      <path d="M-210 -20q210 40 420 0l-30 66q-180 22 -360 0z" fill="#6b4426"/><path d="M-204 -10q204 34 408 0" stroke="#3f2715" stroke-width="6" fill="none"/>
-    </g>
-    ${place({ qui: "pierre", brasAvant: sort > 0 ? 70 : 100, brasArriere: sort > 0 ? 60 : 20, pas: sort > 0 && sort < 1 ? t * 3 : undefined, bouche: l2 > 0 ? "o" : boucheDe(ctx, "jean", "o"), yeux: "ouverts", regard: undefined }, px, py, 0.6, 1)}
-    ${place({ qui: "jesus", brasAvant: l2 > 0 ? 90 : 40, brasArriere: 20, bouche: boucheDe(ctx, "jesus", "sourire"), yeux: yeuxDe(ctx, 7), sansOmbre: true }, 560, 870, 0.74, -1)}
-    ${vagues(t, 880, "#1f3c50", 34, 2, true)}${vagues(t, 980, "#16303f", 40, 4, false)}
-    ${Array.from({ length: 50 }, (_, i) => { const x = ((hasard(i) * 1100 + t * 420) % 1100) - 200, y = ((hasard(i + 50) * 1100 + t * 900) % 1100) - 50; return `<path d="M${x.toFixed(0)} ${y.toFixed(0)}l-9 26" stroke="#c8d6e0" stroke-width="2" opacity=".4"/>`; }).join("")}`;
-};
-HUD.lac = (ctx) => {
-  const l = LG(ctx, 5), l2 = LG(ctx, 6);
-  return `${etiquette(200, 400, "Pierre", fen(l, 1.5, 5.6), { taille: 20 })}
-    ${parole(520, 400, "« Viens ! »", entre(l2, 0.25, 0.3), 28)}`;
-};
-
-// ---------------------------------------------------------------- 6. Jéricho : Zachée
-SCENES.jericho = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 7), l2 = LG(ctx, 8);
-  const arrive = clamp(l / 5), debout = l2 > 2.3;
-  const jx = mix(760, 470, arrive);
-  return `${ciel("je", [[0, "#8cc0e0"], [0.6, "#e6eef0"], [1, "#f6e6c4"]])}
-    ${astre("je-s", 600, 180, 40, "#fffbe8", "#ffe8a0", 0.5)}
-    ${maison(560, 760, 240, 200, { mur: "#e2cba0", ombreMur: "#c4ac80", toitPlat: true, fenetres: 2 })}
-    ${maison(-20, 760, 200, 180, { mur: "#d8c094", ombreMur: "#bca478", toitPlat: true, fenetres: 1 })}
-    ${palmier(660, 760, t)}
-    ${dallage(760, 1080, "#d8bf92", "#bfa478")}
-    ${sycomore(220, t)}
-    ${place({ qui: "simon", assis: !debout, brasAvant: debout ? 140 : 30, brasArriere: debout ? 120 : 10, bouche: debout ? "sourire" : "o", yeux: yeuxDe(ctx, 4), regard: debout ? undefined : "bas" }, debout ? 290 : 255, debout ? 640 : 682, 0.42, 1)}
-    ${[["villageois", 90, 1000], ["voisine", 160, 1010], ["voisin", 650, 1000]].map(([q, x, y], i) => place({ qui: q, brasAvant: 20, bouche: l2 > 0.3 && l2 < 2.3 ? "o" : "grave", sourcils: l2 > 0 ? undefined : "triste", yeux: yeuxDe(ctx, i + 2), regard: l2 > 0 ? "haut" : undefined, tete: i === 2 ? -4 : 4 }, x, y, 0.74, i === 2 ? -1 : 1)).join("")}
-    ${place({ qui: "jesus", brasAvant: l2 > 0 ? 145 : 15, brasArriere: 10, pas: arrive < 1 ? t * 3 : undefined, bouche: boucheDe(ctx, "jesus", "sourire"), yeux: yeuxDe(ctx, 6), regard: l2 > 0 ? "haut" : undefined, tete: l2 > 0 ? -8 : 0 }, jx, 990, 0.8, -1)}`;
-};
-HUD.jericho = (ctx) => {
-  const l = LG(ctx, 7), l2 = LG(ctx, 8);
-  return `${etiquette(500, 330, "Zachée, le collecteur d'impôts", fen(l, 1.4, 5.8), { taille: 20 })}
-    ${etiquette(520, 400, "méprisé de tous", fen(l, 2.6, 5.8), { couleur: "#fff", fond: "#7a3a2a", taille: 20 })}
-    ${parole(470, 330, "« Zachée, hâte-toi de descendre »", fen(l2, 0.3, 2.2), 21)}
-    ${parole(470, 330, "« … dans ta maison »", entre(l2, 2.4, 0.3), 23)}`;
-};
 function palmier(x, y, t) {
   const b = Math.sin(t * 1.4) * 4;
   return `<path d="M${x} ${y}q-10 -140 10 -280" stroke="#8a6a44" stroke-width="16" fill="none"/>
     ${[-150, -110, -60, -20, 30, 80].map((a, i) => `<path d="M${x + 10} ${y - 280}q${Math.cos((a * Math.PI) / 180) * 70} ${Math.sin((a * Math.PI) / 180) * 70 - 20 + b} ${Math.cos((a * Math.PI) / 180) * 120} ${Math.sin((a * Math.PI) / 180) * 120 + 40 + b}" stroke="${i % 2 ? "#4f7a3a" : "#5e8a44"}" stroke-width="14" fill="none" stroke-linecap="round"/>`).join("")}`;
 }
 
-// ---------------------------------------------------------------- 7. Les foules fatiguées
-SCENES.foule = (ctx) => {
-  const t = ctx.t, l2 = LG(ctx, 10);
-  const vient = entre(l2, 0, 0.6), repos = l2 > 3.1;
-  const gens = [["veuve", 70, 1000, 1], ["villageois", 170, 975, 1], ["aieule", 260, 1010, 1], ["villageoise", 470, 1010, -1], ["frere", 560, 975, -1], ["vieillard", 655, 1000, -1]];
-  return `${ciel("fo", [[0, "#e8b884"], [0.6, "#f4d8a8"], [1, "#f8ead0"]])}
-    ${astre("fo-s", 360, 480, 56, "#fff1c8", "#ffc87a", 0.5 + vient * 0.3)}
-    ${collines(560, 26, "#c8a070", 4)}${collines(640, 22, "#b08a5e", 8)}
-    <rect x="-160" y="700" width="1040" height="380" fill="#d6b480"/>
-    <path d="M300 700q-40 150 -180 380h480q-140 -230 -180 -380z" fill="#e2c492" opacity=".7"/>
-    ${poussiere(t, 24, "#fff2c8", [0, 600, 720, 400], 6, 4)}
-    ${vient > 0 ? `<g opacity="${vient}">${halo("fo-j", 360, 700, 180, "#fff3c4", 0.4)}${place({ qui: "jesus", brasAvant: 120, brasArriere: 110, bouche: boucheDe(ctx, "jesus", "sourire"), yeux: yeuxDe(ctx, 6) }, 360, 900, 0.74, 1)}</g>` : ""}
-    ${repos ? gens.map(([, x, y]) => `<g transform="translate(${x + 38} ${y - 6})"><path d="M-22 0q-6 -36 22 -40q28 4 22 40z" fill="#7a6a4a"/></g>`).join("") : ""}
-    ${gens.map(([q, x, y, d], i) => place({ qui: q, objet: repos ? undefined : i % 2 ? "sac" : "baluchon", brasAvant: repos ? 30 : 4, brasArriere: 4, bouche: repos ? "sourire" : "grave", sourcils: repos ? undefined : "triste", yeux: yeuxDe(ctx, i + 1), regard: repos ? undefined : "bas", tete: repos ? (d > 0 ? -2 : 2) : 14 }, x, y, 0.72, d)).join("")}`;
-};
-HUD.foule = (ctx) => {
-  const l = LG(ctx, 9), l2 = LG(ctx, 10);
-  return `${etiquette(360, 290, "épuisées", fen(l, 1.6, 5.9), { couleur: "#fff", fond: "#6a5a4a" })}
-    ${etiquette(360, 350, "sans berger", fen(l, 2.8, 5.9), { couleur: "#fff", fond: "#6a5a4a", taille: 20 })}
-    ${parole(360, 300, "« Venez à moi »", fen(l2, 0.3, 3.0))}
-    ${parole(360, 300, "« … du repos »", entre(l2, 3.2, 0.3), 26)}`;
-};
 
-// ---------------------------------------------------------------- 8. Le tombeau de Lazare
-SCENES.tombeau = (ctx) => {
-  const t = ctx.t, l2 = LG(ctx, 12);
-  const sort = entre(l2, 0.9, 1.8), lum = entre(l2, 0.6, 0.6);
-  return `${ciel("to", [[0, "#a8a8b0"], [0.6, "#d8d0c4"], [1, "#e8dcc4"]])}
-    ${collines(600, 26, "#a89a80", 2)}
-    <path d="M330 1000q-10 -340 140 -460q170 -60 330 80v380z" fill="#9a8a72"/><path d="M380 1000q10 -260 120 -360q110 -40 220 40v320z" fill="#8a7a62"/>
-    <path d="M430 900v-170a70 80 0 0 1 140 0v170z" fill="#1a1612"/>
-    ${halo("to-l", 500, 820, 140, "#fff6d8", lum * 0.6)}
-    <ellipse cx="${640}" cy="850" rx="70" ry="80" fill="#7a6a54"/><ellipse cx="628" cy="840" rx="44" ry="52" fill="#8a7a62"/>
-    ${dallage(900, 1080, "#b8a888", "#a09070")}
-    ${sort > 0 ? `<g opacity="${sort.toFixed(2)}">${lazare(mix(500, 520, sort), mix(900, 960, sort), mix(0.5, 0.62, sort), -1)}</g>` : ""}
-    ${place({ qui: "soeur", brasAvant: sort > 0.4 ? 100 : 20, brasArriere: sort > 0.4 ? 80 : 30, bouche: sort > 0.4 ? "o" : "triste", sourcils: "triste", yeux: yeuxDe(ctx, 2), larmes: sort < 0.4, larmesT: t, tete: sort > 0.4 ? 0 : 10, regard: sort > 0.4 ? undefined : "bas" }, 80, 1000, 0.74, 1)}
-    ${place({ qui: "marie", brasAvant: sort > 0.4 ? 60 : 10, bouche: sort > 0.4 ? "o" : "triste", sourcils: "triste", yeux: yeuxDe(ctx, 3), larmes: sort < 0.4, larmesT: t + 1, tete: sort > 0.4 ? 0 : 12, regard: sort > 0.4 ? undefined : "bas" }, 160, 1015, 0.7, 1)}
-    ${place({ qui: "jesus", brasAvant: l2 > 0 ? 100 : 20, brasArriere: 10, bouche: boucheDe(ctx, "jesus", "grave"), sourcils: l2 > 0 ? undefined : "triste", larmes: l2 < 0, larmesT: t, yeux: yeuxDe(ctx, 6) }, 300, 1000, 0.8, 1)}`;
-};
-HUD.tombeau = (ctx) => {
-  const l = LG(ctx, 11), l2 = LG(ctx, 12);
-  return `${etiquette(360, 360, "Béthanie : quatre jours dans le tombeau", fen(l, 0.4, 3.4), { couleur: "#fff", fond: "#4a4440", taille: 19 })}
-    ${parole(360, 360, "« Lazare, sors ! »", entre(l2, 0.2, 0.3), 28)}`;
-};
-
-// ---------------------------------------------------------------- 9. Le feu de braises
-SCENES.braises = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 13), l2 = LG(ctx, 14);
-  const ose = entre(l2, 1.0, 1.0);
-  return `${ciel("br", [[0, "#7a9ac0"], [0.5, "#e8b49a"], [1, "#f6d8b0"]])}
-    ${astre("br-s", 560, 430, 46, "#fff1c8", "#ffc87a", 0.6)}
-    ${collines(470, 20, "#6a7a8a", 5)}
-    ${mer("br-m", 480, t, "#8aa8c0", "#6a8aa8", "#fff0d8")}
-    ${bateau(560, 520, 0.5, t, "#d8cbb0", "#5a3a20", 2)}
-    <path d="M-160 700q400 -40 1040 0v380H-160z" fill="#d8c09a"/>
-    ${feu("br-f", 300, 880, t, 1, 1)}
-    <g transform="translate(300 868)">${[-18, 16].map((dx) => `<path d="M${dx - 18} 0q18 -10 36 0q-18 10 -36 0z" fill="#9aa0a8"/><path d="M${dx + 18} 0l8 -6v12z" fill="#9aa0a8"/>`).join("")}</g>
-    <g transform="translate(400 880)"><ellipse cx="0" cy="0" rx="30" ry="12" fill="#c9883e"/><path d="M-16 -4q16 -6 32 0" stroke="#e0a65a" stroke-width="3" fill="none"/></g>
-    ${place({ qui: "jesus", brasAvant: l2 > 0 ? 75 : 25, brasArriere: 10, bouche: boucheDe(ctx, "jesus", "sourire"), yeux: yeuxDe(ctx, 6), tete: 2 }, 170, 960, 0.8, 1)}
-    ${place({ qui: "pierre", brasAvant: 6 + ose * 20, brasArriere: 6, pas: ose > 0 && ose < 1 ? t * 3 : undefined, bouche: ose > 0.5 ? "sourire" : "grave", sourcils: ose > 0.5 ? undefined : "triste", yeux: yeuxDe(ctx, 4), regard: ose > 0.5 ? undefined : "bas", tete: 12 - ose * 12 }, mix(620, 540, ose), 975, 0.8, -1)}
-    ${Array.from({ length: 4 }, (_, i) => `<circle cx="${614 + i * 7 - ose * 80}" cy="${880 + ((t * 60 + i * 30) % 90)}" r="3" fill="#9ac8e8" opacity=".7"/>`).join("")}`;
-};
-HUD.braises = (ctx) => {
-  const l = LG(ctx, 13), l2 = LG(ctx, 14);
-  return `${etiquette(360, 360, "souvenez-vous : jour 16", fen(l, 0.4, 3.0), { taille: 20 })}
-    ${etiquette(520, 420, "trois reniements", fen(l, 3.0, 5.6), { couleur: "#fff", fond: "#5a3a3a", taille: 20 })}
-    ${parole(300, 400, "« Venez, mangez »", entre(l2, 0.25, 0.3))}`;
-};
-
-// ---------------------------------------------------------------- 10. Ceux qui sont venus, et ceux qu'ils ont appelés
-SCENES.rappel = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 15);
-  const carte = entre(l, 4.9, 0.8);
-  const m = [
-    [210, 300, 5.6, (cx, cy) => `${ciel("rp1", [[0, "#ffe9a8"], [1, "#d8b07a"]])}${rayons(cx + 60, cy - 120, t, "#ffffff", 10, 0.3, 300)}
-      <rect x="${cx - 130}" y="${cy + 50}" width="260" height="90" fill="#c8a06a"/>
-      ${place({ qui: "paul", brasAvant: 150, brasArriere: 120, bouche: "o", yeux: "fermes", regard: "haut" }, cx - 10, cy + 110, 0.46, 1)}`],
-    [510, 420, 8.9, (cx, cy) => `<rect x="${cx - 130}" y="${cy - 130}" width="260" height="260" fill="#3a3030"/>
-      ${[-80, -40, 0, 40, 80].map((dx) => `<rect x="${cx + dx - 4}" y="${cy - 130}" width="8" height="200" fill="#1a1414"/>`).join("")}
-      ${halo("rp2", cx, cy, 120, "#ffc35a", 0.5)}
-      ${place({ qui: "soldat", objet: "lampe", brasAvant: 70, bouche: "o", yeux: yeuxDe(ctx, 2) }, cx, cy + 120, 0.46, 1)}`],
-    [210, 610, 11.3, (cx, cy) => `${ciel("rp3", [[0, "#9cc8e6"], [1, "#e8d8b8"]])}<rect x="${cx - 130}" y="${cy + 40}" width="260" height="100" fill="#c8b07a"/>
-      ${place({ qui: "onesime", objet: "baluchon", brasAvant: 20, pas: t * 3, bouche: "sourire", yeux: yeuxDe(ctx, 3) }, cx, cy + 116, 0.44, 1)}`],
-    [510, 730, 14.5, (cx, cy) => `<rect x="${cx - 130}" y="${cy - 130}" width="260" height="260" fill="#c4aa80"/>
-      <g transform="translate(${cx + 40} ${cy + 120}) scale(.42)">${maisonPorte(0, 0, { porte: 1, mur: "#e6d3ae" })}</g>
-      ${place({ qui: "gaius", brasAvant: 100, brasArriere: 90, bouche: "sourire", yeux: yeuxDe(ctx, 5) }, cx - 50, cy + 120, 0.44, 1)}`],
-  ];
-  const noms = [["Paul, sur le chemin de Damas", 0, 165], ["le geôlier de Philippes", 1, 165], ["Onésime, l'esclave en fuite", 2, 165], ["Gaïus, qui ouvrait sa porte", 3, 165]];
-  const route = `M120 180C420 200 640 300 520 420S120 480 210 610S640 640 510 730S300 900 360 1000`;
-  return `${ciel("rp", [[0, "#9cc8e6"], [0.6, "#d8ecf4"], [1, "#f4ead2"]])}
-    ${collines(640, 30, "#b8a578", 3)}<rect x="-160" y="780" width="1040" height="300" fill="#d8c08a"/>
-    <path d="M-160 900q500 -60 1040 0" stroke="#c8ae76" stroke-width="60" fill="none"/>
-    ${["pierre", "jeanJeune", "disciple"].map((q, i) => place({ qui: q, objet: "baton", brasAvant: 20, pas: t * 3 + i, bouche: "sourire", yeux: yeuxDe(ctx, i + 1) }, 120 + l * 40 + i * 130, 960 - i * 6, 0.68, 1)).join("")}
-    ${carte > 0 ? `<g opacity="${carte.toFixed(3)}"><rect x="-160" y="-100" width="1040" height="1180" fill="#f2e6cc"/>
-      ${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<path d="M${-100 + i * 120} -100l${60 - i * 4} 1200" stroke="#e4d4b2" stroke-width="2"/>`).join("")}
-      <path d="${route}" stroke="#c8a46a" stroke-width="10" fill="none" stroke-dasharray="4 18" stroke-linecap="round"/>
-      ${m.map(([cx, cy, d, f], i) => medaillon(`rp-m${i}`, cx, cy, 118, entre(l, d - 0.3, 0.5), f(cx, cy))).join("")}
-      ${noms.map(([n, i]) => { const [cx, cy, d] = m[i]; return etiquette(cx, cy + 160, n, entre(l, d, 0.4), { taille: 18 }); }).join("")}</g>` : ""}`;
-};
-HUD.rappel = (ctx) => {
-  const l = LG(ctx, 15);
-  return `${etiquette(360, 380, "Nous sommes venus", fen(l, 0.3, 2.1), { taille: 22 })}
-    ${parole(360, 380, "« Venez »", fen(l, 4.1, 5.4), 26)}`;
-};
-
-// ---------------------------------------------------------------- 11. La ville sainte descend du ciel
-SCENES.ville = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 16), l2 = LG(ctx, 17);
-  const desc = entre(l, 0.2, 5.0);
-  const fleuve = entre(l2, 2.9, 2.2), arbres = entre(l2, 7.2, 1.6);
-  const larme = l < 11.2;
-  const veuve = 1 - entre(l2, -0.6, 0.6);
-  return `${ciel("vi", [[0, teinte("#141a3a", "#f4dc9a", desc)], [0.55, teinte("#3a3a6a", "#fbeed0", desc)], [1, teinte("#6a5a7a", "#fff6e0", desc)]])}
-    ${etoiles(t, 60, 500, 1 - desc)}
-    <g transform="translate(0 ${mix(-620, 0, desc).toFixed(1)})">
-      ${ville(360, 800, 1.0, t, { lumiere: 0.6 + 0.4 * desc })}
-      ${[[90, 780], [330, 800], [600, 785]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="190" ry="40" fill="#ffffff" opacity=".75"/>`).join("")}
-    </g>
-    ${fleuve > 0 ? `<path d="M${360 - 26 * fleuve} 770C${330 - 40 * fleuve} 860 ${250 - 60 * fleuve} 940 ${200 - 80 * fleuve} 1080H${520 + 80 * fleuve}C${470 + 60 * fleuve} 940 ${390 + 40 * fleuve} 860 ${360 + 26 * fleuve} 770z" fill="#8ad4f0" opacity="${(0.9 * fleuve).toFixed(2)}"/>
-      ${Array.from({ length: 8 }, (_, i) => { const ph = (t * 0.35 + i / 8) % 1; const y = 780 + ph * 300; const w = 20 + ph * 140; return `<path d="M${360 - w / 2} ${y.toFixed(1)}h${w.toFixed(1)}" stroke="#ffffff" stroke-width="3" opacity="${(fleuve * (1 - ph) * 0.8).toFixed(2)}" stroke-linecap="round"/>`; }).join("")}` : ""}
-    ${arbreVie(150, 1000, 0.85, t, arbres)}${arbreVie(580, 1000, 0.85, t, entre(l2, 7.5, 1.6))}
-    ${veuve > 0 ? `<g opacity="${veuve.toFixed(2)}">${place({ qui: "veuve", brasAvant: larme ? 10 : 120, brasArriere: larme ? 10 : 100, bouche: larme ? "triste" : "sourire", sourcils: larme ? "triste" : undefined, yeux: yeuxDe(ctx, 2), larmes: larme, larmesT: t, regard: "haut", tete: -6 }, 120, 1010, 0.7, 1)}</g>` : ""}`;
-};
-HUD.ville = (ctx) => {
-  const l = LG(ctx, 16), l2 = LG(ctx, 17);
-  return `${etiquette(360, 380, "la nouvelle Jérusalem", fen(l, 2.8, 6.8), { couleur: "#5a3a00", fond: OR_C })}
-    ${etiquette(360, 380, "Dieu avec les hommes", fen(l, 7.1, 10.5), { couleur: "#5a3a00", fond: OR_C })}
-    ${etiquette(360, 380, "plus de larmes", fen(l, 10.8, 12.8), { couleur: "#fff", fond: "#3a6a8a" })}
-    ${etiquette(360, 380, "plus de mort", entre(l, 12.9, 0.35) * (1 - entre(l2, -0.6, 0.4)), { couleur: "#fff", fond: "#3a6a8a" })}
-    ${etiquette(360, 380, "des portes toujours ouvertes", fen(l2, 0.3, 2.9), { couleur: "#5a3a00", fond: OR_C, taille: 20 })}
-    ${etiquette(360, 380, "le fleuve de la vie", fen(l2, 3.2, 7.1), { couleur: "#fff", fond: "#2a7aa8" })}
-    ${etiquette(360, 380, "l'arbre de vie", entre(l2, 7.4, 0.35) * (1 - entre(l2, 9.0, 0.3)), { couleur: "#fff", fond: "#3a7a3a" })}
-    ${etiquette(360, 380, "la guérison des nations", entre(l2, 9.1, 0.35), { couleur: "#fff", fond: "#3a7a3a" })}`;
-};
-
-// ---------------------------------------------------------------- 12. Par les portes, ils entrent
-const MARCHEURS = [["samaritaine", 0.3, "La Samaritaine", "qui avait soif", { objet: "cruche" }], ["pierre", 3.3, "Pierre", "qui avait renié", {}], ["paul", 5.7, "Paul", "qui persécutait", {}], ["onesime", 8.1, "Onésime", "l'esclave en fuite", {}], ["veuve", 10.9, "La veuve", "qu'on avait renvoyée", {}], ["mere", 13.2, "La mère de Smyrne", "et son fils", {}]];
-function marcheur(ctx, q, l, debut, o = {}, d = 6) {
-  const u = (l - debut) / d;
-  if (u <= 0 || u >= 1) return "";
-  const x = mix(-90, 360, u), y = mix(1010, 836, Math.pow(u, 0.8)), s = mix(0.68, 0.34, u);
-  const a = 1 - entre(u, 0.8, 0.2);
-  return `<g opacity="${a.toFixed(3)}">${place({ qui: q, brasAvant: 25, brasArriere: 10, pas: ctx.t * 3 + debut, bouche: "sourire", yeux: yeuxDe(ctx, debut), regard: "haut", tete: -3, ...o }, x, y, s, 1)}</g>`;
-}
-SCENES.procession = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 18), l2 = LG(ctx, 19);
-  const voit = entre(l2, 3.8, 0.8);
-  const ju = clamp(l2 / 4.2);
-  const jx = mix(-70, 300, ju), jy = mix(1010, 850, ju), js = mix(0.7, 0.42, ju);
-  return `${cielOr("pr", t)}
-    <!-- muraille et grande porte -->
-    <path d="M-160 330H880v510H-160z" fill="#d8ecde"/>
-    ${Array.from({ length: 12 }, (_, i) => `<rect x="${-150 + i * 90}" y="330" width="86" height="14" fill="${["#7ab8e8", "#e86a6a", "#8ad88a", "#f2cf6a", "#c88ae8", "#6ad8d0"][i % 6]}" opacity=".75"/>`).join("")}
-    ${[-120, 840].map((x) => `<rect x="${x - 60}" y="260" width="120" height="580" fill="#e6f4ea"/><rect x="${x - 66}" y="246" width="132" height="20" fill="#e0b84e"/>`).join("")}
-    <path d="M230 840V500a130 130 0 0 1 260 0v340z" fill="#ffffff"/>
-    ${halo("pr-p", 360, 640, 260, "#fff8d8", 0.9 + voit * 0.1)}
-    <path d="M230 840V500a130 130 0 0 1 260 0v340" fill="none" stroke="#f4eef8" stroke-width="26"/>
-    <path d="M230 840V500a130 130 0 0 1 260 0v340" fill="none" stroke="#ffffff" stroke-width="8" opacity=".9"/>
-    <circle cx="360" cy="352" r="16" fill="#ffffff"/>
-    <!-- le chemin -->
-    <path d="M300 840L420 840L760 1080H-160z" fill="#f2d68a"/><path d="M300 840L420 840L760 1080H-160z" fill="#fff" opacity="${(0.15 + 0.1 * Math.sin(t * 2)).toFixed(2)}"/>
-    ${herbes(1000, 16, t, "#6ab85a", "#f2a23a", 3)}
-    ${MARCHEURS.map(([q, d, , , o]) => marcheur(ctx, q, l, d, o)).join("")}
-    ${marcheur(ctx, "fils", l, 13.6, { brasAvant: 60 })}
-    ${l2 > 0 ? `<g opacity="${(1 - voit).toFixed(3)}">${place({ qui: "jeanVieux", objet: "baton", brasAvant: 20, pas: ju < 1 ? t * 2.6 : undefined, bouche: boucheDe(ctx, "jean", "sourire"), yeux: yeuxDe(ctx, 5), regard: "haut" }, jx, jy, js, 1)}</g>
-      <g opacity="${voit.toFixed(3)}">${place({ qui: "jeanJeune", brasAvant: 150, brasArriere: 140, bouche: "sourire", yeux: yeuxDe(ctx, 5), regard: "haut", tete: -6 }, jx, jy, js, 1)}
-        <circle cx="${jx + 6 * js}" cy="${jy - 368 * js}" r="${12 * js}" fill="#fff6c8" opacity="${entre(l2, 5.3, 0.6).toFixed(2)}"/></g>
-      ${halo("pr-v", 360, 600, 420, "#ffffff", 0.5 * voit)}` : ""}`;
-};
-HUD.procession = (ctx) => {
-  const l = LG(ctx, 18), l2 = LG(ctx, 19);
-  const noms = [[2.5, 5.2, 0], [5.5, 7.6, 1], [7.9, 10.0, 2], [10.3, 12.8, 3], [13.1, 15.1, 4], [15.4, 18.4, 5]];
-  return `${etiquette(360, 200, "Par ces portes, ils entrent", fen(l, 0.2, 2.3), { couleur: "#5a3a00", fond: OR_C })}
-    ${noms.map(([a, b, i]) => { const [, , n, s] = MARCHEURS[i]; const op = fen(l, a, b, 0.25); return op > 0 ? `${etiquette(360, 170, n, op, { couleur: "#024542", taille: 24 })}${etiquette(360, 226, s, op, { couleur: "#fff", fond: "#03615d", taille: 19 })}` : ""; }).join("")}
-    ${etiquette(360, 200, "le vieux Jean", fen(l2, 0.9, 3.6), { taille: 22 })}
-    ${parole(360, 200, "« Ils verront sa face »", fen(l2, 3.9, 5.2))}
-    ${parole(360, 200, "« son nom sur leurs fronts »", entre(l2, 5.3, 0.3), 22)}`;
-};
-
-// ---------------------------------------------------------------- 13. La grande table : une place vide
-SCENES.table = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 20);
-  const place_ = entre(l, 1.3, 0.8);
-  const convives = [["samaritaine", 70], ["pierre", 150], ["paul", 230], ["onesime", 300], ["mere", 430], ["fils", 495], ["veuve", 570], ["gaius", 650]];
-  return `${cielOr("ta", t)}
-    <rect x="-160" y="660" width="1040" height="420" fill="#f2e2b8"/>
-    ${[-40, 160, 560, 760].map((x) => colonne(x, 700, 420, 40, "#fbf3dc", "#e6d4a8")).join("")}
-    <path d="M-40 290Q60 340 160 290M560 290Q660 340 760 290" stroke="#e0b84e" stroke-width="10" fill="none"/>
-    <path d="M160 290Q360 240 560 290" stroke="#e0b84e" stroke-width="10" fill="none"/>
-    ${arbreVie(360, 700, 1.05, t, 1)}
-    ${[60, 660].map((x, i) => `<path d="M${x - 70} 330q70 40 140 0" stroke="#6ab85a" stroke-width="12" fill="none"/>${[0, 1, 2].map((k) => `<circle cx="${x - 40 + k * 40}" cy="${352 - (k === 1 ? 6 : 0)}" r="8" fill="${["#e8584a", "#f2a23a", "#b85ad8"][(k + i) % 3]}"/>`).join("")}`).join("")}
-    ${convives.map(([q, x], i) => place({ qui: q, brasAvant: 40 + Math.sin(t * 2 + i) * 8, bouche: Math.sin(t * 3 + i * 2) > 0.3 ? "parle" : "sourire", yeux: yeuxDe(ctx, i + 1), tete: i % 2 ? 3 : -3 }, x, 880, 0.58, x < 360 ? 1 : -1)).join("")}
-    <rect x="-160" y="740" width="1040" height="22" rx="4" fill="#fffaf0"/><rect x="-160" y="762" width="1040" height="120" fill="#f8f0dc"/>
-    <path d="M-160 762h1040" stroke="#e0b84e" stroke-width="5"/>
-    ${[40, 120, 200, 270, 460, 530, 600, 680].map((x, i) => `<ellipse cx="${x}" cy="742" rx="22" ry="7" fill="#e8d8b0"/>${i % 2 ? `<path d="M${x + 14} 740l4 -22h12l4 22z" fill="#d9b24a"/>` : `<ellipse cx="${x}" cy="736" rx="14" ry="6" fill="#c9883e"/>`}`).join("")}
-    <!-- la place vide -->
-    ${halo("ta-v", 365, 760, 120, "#fff6c8", 0.4 + place_ * 0.5)}
-    <ellipse cx="365" cy="743" rx="30" ry="9" fill="#fffaf0" stroke="${OR}" stroke-width="3"/><path d="M394 742l4 -26h14l4 26z" fill="#e0b84e"/>
-    <g transform="translate(365 1000)"><rect x="-60" y="-100" width="120" height="16" rx="4" fill="#a8784a"/><rect x="-52" y="-84" width="14" height="84" fill="#7a5535"/><rect x="38" y="-84" width="14" height="84" fill="#7a5535"/>
-      <rect x="-54" y="-200" width="14" height="100" fill="#7a5535"/><rect x="40" y="-200" width="14" height="100" fill="#7a5535"/><rect x="-54" y="-200" width="108" height="16" rx="4" fill="#a8784a"/></g>`;
-};
-HUD.table = (ctx) => {
-  const l = LG(ctx, 20);
-  return `${etiquette(360, 680, "une place vide", fen(l, 1.4, 3.3), { taille: 22 })}
-    ${parole(360, 680, "pour vous", entre(l, 3.4, 0.35), 28)}`;
-};
-
-// ---------------------------------------------------------------- 14. L'appel : « Viens »
-SCENES.appel = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 21), l3 = LG(ctx, 23);
-  const jean = entre(l3, -0.2, 0.6);
-  return `${cielOr("ap", t)}
-    ${halo("ap-j", 420, 640, 300, "#ffffff", 0.7)}
-    <rect x="-160" y="780" width="1040" height="300" fill="#cfe6b8"/>
-    <path d="M-160 870q520 -40 1040 0v70q-520 -40 -1040 0z" fill="#8ad4f0"/>
-    ${Array.from({ length: 6 }, (_, i) => `<path d="M${-120 + ((i * 180 + t * 40) % 1000)} ${885 + (i % 2) * 18}h70" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`).join("")}
-    ${arbreVie(40, 860, 0.7, t, 1)}${arbreVie(660, 860, 0.7, t, 1)}
-    ${place({ qui: "jesus", objet: l > 4.5 && l < 8 ? "coupe" : undefined, brasAvant: l > 4.5 && l < 8 ? 70 : 110, brasArriere: 100, bouche: boucheDe(ctx, "jesus", "sourire"), yeux: yeuxDe(ctx, 6) }, 430, 860, 0.8, -1)}
-    <rect x="-160" y="940" width="1040" height="140" fill="#b8d8a0"/>
-    ${jean > 0 ? `<g opacity="${jean.toFixed(2)}">${place({ qui: "jeanVieux", brasAvant: 150, brasArriere: 140, bouche: boucheDe(ctx, "jean", "sourire"), yeux: yeuxDe(ctx, 4), regard: "haut", tete: -6 }, 140, 1020, 0.86, 1)}</g>` : ""}`;
-};
-HUD.appel = (ctx) => {
-  const l = LG(ctx, 21), l2 = LG(ctx, 22), l3 = LG(ctx, 23);
-  return `${parole(430, 380, "« Viens »", fen(l, 1.9, 2.9), 28)}
-    ${parole(430, 380, "celui qui a soif", fen(l, 3.0, 6.4))}
-    ${parole(430, 380, "gratuitement", fen(l, 6.5, 7.9 + 0.6), 26)}
-    ${parole(430, 380, "« Je viens bientôt »", fen(l2, 0.6, 2.4), 26)}
-    ${etiquette(330, 380, "« Viens, Seigneur Jésus ! »", entre(l3, 1.9, 0.35), { couleur: "#fff", fond: "#8a3a3a", taille: 22 })}`;
-};
-
-// ---------------------------------------------------------------- 15. Pour nous aujourd'hui
-SCENES.aujourdhui = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 24);
-  const ferme = entre(l, 2.8, 0.6), porte = entre(l, 4.1, 1.0), prie = l > 7.5 && l < 8.9, vers = entre(l, 8.9, 1.0);
-  const ox = 0;
-  return `${murEnduit(-160, -100, 1040, 900, "#e8d6b8", "#d6c4a4", 12)}
-    ${dallage(800, 1080, "#b89a78", "#9a7e60")}
-    <!-- calendrier 45 / 45 -->
-    <g transform="translate(120 300)"><rect x="-70" y="-60" width="140" height="150" rx="6" fill="#fffaf0" stroke="#c4ab7c" stroke-width="3"/><rect x="-70" y="-60" width="140" height="36" rx="6" fill="#03615d"/>
-      <text x="0" y="-36" text-anchor="middle" ${SANS} font-weight="700" font-size="16" fill="#fff">22 DÉC.</text>
-      <text x="0" y="40" text-anchor="middle" ${SERIF} font-size="50" fill="#024542">45</text>
-      <path d="M-34 60l14 14l34 -40" stroke="${OR}" stroke-width="8" fill="none" stroke-linecap="round" opacity="${entre(l, 0.6, 0.5)}"/></g>
-    <!-- la porte qui s'ouvre sur le chemin -->
-    <g transform="translate(560 800)"><rect x="-80" y="-380" width="160" height="380" fill="${teinte("#3a2a20", "#fff0c0", porte)}"/>
-      ${porte > 0 ? `<path d="M-80 0L-20 -120h40L80 0z" fill="#e8c890" opacity="${porte}"/><circle cx="0" cy="-250" r="40" fill="#fff8d8" opacity="${porte * 0.8}"/>` : ""}
-      <path d="M${-80 + 150 * porte} -380h${160 - 150 * porte}v380h${-160 + 150 * porte}z" fill="#6b4a30" stroke="#4a3020" stroke-width="4"/>
-      <rect x="-90" y="-392" width="180" height="16" fill="#8a6a44"/></g>
-    ${table(300, 842, 0.7)}
-    <g transform="translate(300 838)">${ferme < 1 ? `<path d="M0 0l${-70 * (1 - ferme)} -6v-6l${70 * (1 - ferme)} 6z" fill="#fffaf0" stroke="#8a6a44" stroke-width="2"/><path d="M0 0l${70 * (1 - ferme)} -6v-6l${-70 * (1 - ferme)} 6z" fill="#fffaf0" stroke="#8a6a44" stroke-width="2"/>` : ""}
-      ${ferme > 0 ? `<rect x="-44" y="-16" width="88" height="16" rx="3" fill="#3a2a5a" opacity="${ferme}"/><path d="M-4 -14v12M-10 -9h12" stroke="${OR}" stroke-width="2" opacity="${ferme}"/>` : ""}</g>
-    ${place({ qui: "fils", brasAvant: prie ? 150 : vers > 0.95 ? 115 : ferme < 1 ? 50 : 20, brasArriere: prie ? 140 : 10, pas: vers > 0 && vers < 1 ? t * 3 : undefined, bouche: l > 9.8 ? boucheDe(ctx, "narr", "sourire") : "sourire", yeux: prie ? "fermes" : yeuxDe(ctx, 2), regard: ferme < 1 && !prie ? "bas" : undefined, tete: prie ? -4 : 0 }, mix(180, 380, vers) + ox, 1000, 0.82, 1)}
-    ${vers > 0.5 ? `<g opacity="${entre(l, 9.6, 0.5)}">${place({ qui: "voisin", brasAvant: 30, bouche: "sourire", yeux: yeuxDe(ctx, 4) }, 600, 960, 0.7, -1)}</g>` : ""}`;
-};
-HUD.aujourdhui = (ctx) => {
-  const l = LG(ctx, 24);
-  return `${vignette("aj", 0.3)}
-    ${etiquette(330, 460, "le chemin continue", fen(l, 4.2, 6.0), { taille: 22 })}
-    ${parole(330, 460, "Relisez", fen(l, 6.1, 7.5), 26)}
-    ${parole(330, 460, "Priez", fen(l, 7.6, 8.9), 26)}
-    ${parole(430, 460, "« Viens »", entre(l, 9.9, 0.3), 28)}`;
-};
-
-// ---------------------------------------------------------------- 16. La bénédiction
-SCENES.benediction = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 25);
-  return `${ciel("be", [[0, "#6a8ac0"], [0.5, "#f0b890"], [1, "#fbe0b0"]])}
-    ${astre("be-s", 360, 600, 70, "#fff6d8", "#ffd27a", 0.8)}${rayons(360, 600, t, "#fff2c0", 14, 0.12, 900)}
-    ${mer("be-m", 640, t, "#7a9ac0", "#5a7aa8", "#fff0d8")}
-    <path d="M-160 860q300 -90 560 -60t480 40v240H-160z" fill="#7a6a5a"/><path d="M-160 900q340 -70 620 -40t420 40v180H-160z" fill="#6a5a4a"/>
-    ${place({ qui: "jeanVieux", brasAvant: 150, brasArriere: 140, bouche: boucheDe(ctx, "jean", "sourire"), yeux: yeuxDe(ctx, 4), tete: -2 }, 360, 900, 0.92, 1)}`;
-};
-HUD.benediction = (ctx) => {
-  const l = LG(ctx, 25);
-  return `${vignette("be", 0.3)}${parole(360, 360, "Amen", entre(l, 4.1, 0.35), 30)}`;
-};
-
-// ---------------------------------------------------------------- 17. Générique : les 45 jours
+// ---------------------------------------------------------------- 13. Générique : la grâce, merci, les titres
 const TITRES = ["La Samaritaine", "L'aveugle-né", "La nuit du reniement", "Le feu de braises", "Un seul mot", "Impur", "Citoyen romain", "La mer fermée", "Meurtrier ou dieu ?", "Fils adoptif", "La branche sauvage", "Folie", "La couronne qui se fane", "Les membres du corps", "Le parfum du triomphe", "Quarante moins un", "Le pédagogue", "Le mur", "Je peux tout", "La dette clouée", "Pas comme les autres", "Être un modèle", "Raviver le don", "Comme un frère", "Le voile déchiré", "Un petit feu", "L'or éprouvé par le feu", "Il use de patience", "N'imite pas le mal, mais le bien", "Ton premier amour", "Les prières des saints", "Noël vu du ciel"];
 function disposition() {
   const T = 25, larg = 640, lignes = [[]];
@@ -543,19 +560,26 @@ function disposition() {
 }
 const DISPO = disposition();
 SCENES.generique = (ctx) => {
-  const t = ctx.t, l = LG(ctx, 26);
-  const monte = entre(l, 4.2, 1.2);
-  const fin = entre(l, 17.2, 1.0);
+  const t = ctx.t, g = LG(ctx, 29), m = LG(ctx, 30);
+  const grace = entre(g, 0.2, 0.8) * (1 - entre(m, -0.5, 0.6));
+  const monte = entre(m, 3.0, 1.2);
+  const fin = entre(m, 16.2, 1.0);
   return `${ciel("ge", [[0, "#0b2a27"], [0.6, "#0f3632"], [1, "#16423c"]], 1280)}
     ${halo("ge-h", 360, 1080, 420, "#f6d77a", 0.18 + fin * 0.3)}
     ${poussiere(t, 40, "#f6d77a", [0, 0, 720, 1280], 6, 7)}
-    <g transform="translate(0 ${mix(0, -380, monte).toFixed(1)})">
-      <text x="360" y="${520}" text-anchor="middle" ${SANS} font-weight="700" font-size="20" letter-spacing="6" fill="${OR}" opacity="${entre(l, 0.1, 0.6)}">EXERCICE DE PRIÈRE</text>
-      <text x="360" y="600" text-anchor="middle" ${SERIF} font-size="50" fill="#fbf6ea" opacity="${entre(l, 0.2, 0.7)}">Merci d'avoir marché</text>
-      <text x="360" y="664" text-anchor="middle" ${SERIF} font-size="50" fill="#fbf6ea" opacity="${entre(l, 1.6, 0.7)}">avec nous ces 45 jours</text>
+    ${grace > 0 ? `<g opacity="${grace.toFixed(3)}">
+      <text x="360" y="520" text-anchor="middle" ${SERIF} font-size="44" fill="#fbf6ea">Que la grâce</text>
+      <text x="360" y="580" text-anchor="middle" ${SERIF} font-size="44" fill="#fbf6ea">du Seigneur Jésus</text>
+      <text x="360" y="640" text-anchor="middle" ${SERIF} font-size="44" fill="#fbf6ea">soit avec vous tous.</text>
+      <text x="360" y="730" text-anchor="middle" ${SERIF} font-size="56" fill="${OR_C}" opacity="${entre(g, 4.1, 0.5)}">Amen.</text>
+      <text x="360" y="800" text-anchor="middle" ${SANS} font-weight="700" font-size="18" letter-spacing="4" fill="${OR}">APOCALYPSE 22.21</text></g>` : ""}
+    <g transform="translate(0 ${mix(0, -380, monte).toFixed(1)})" opacity="${entre(m, 0.0, 0.7)}">
+      <text x="360" y="520" text-anchor="middle" ${SANS} font-weight="700" font-size="20" letter-spacing="6" fill="${OR}">EXERCICE DE PRIÈRE</text>
+      <text x="360" y="600" text-anchor="middle" ${SERIF} font-size="50" fill="#fbf6ea">Merci d'avoir marché</text>
+      <text x="360" y="664" text-anchor="middle" ${SERIF} font-size="50" fill="#fbf6ea" opacity="${entre(m, 1.2, 0.7)}">avec nous ces 45 jours</text>
     </g>
-    ${DISPO.map(([s, i, x, y]) => { const a = entre(l, 5.0 + i * 0.33, 0.5); return a > 0 ? `<text x="${x.toFixed(1)}" y="${(y + (1 - a) * 14).toFixed(1)}" text-anchor="middle" ${SERIF} font-size="25" fill="${i === TITRES.length - 1 ? OR_C : "#e8efe8"}" opacity="${(a * (0.9 - fin * 0.35)).toFixed(3)}">${s.replace(/'/g, "’")}</text>${i < TITRES.length - 1 && DISPO[i + 1] && DISPO[i + 1][3] === y ? `<circle cx="${(x + (DISPO[i + 1][2] - x) / 2).toFixed(1)}" cy="${y - 8}" r="2.5" fill="${OR}" opacity="${(a * 0.7).toFixed(2)}"/>` : ""}` : ""; }).join("")}
-    <text x="360" y="${1130 + (1 - fin) * 20}" text-anchor="middle" ${SERIF} font-size="110" fill="${OR_C}" opacity="${fin}">Viens.</text>`;
+    ${DISPO.map(([s, i, x, y]) => { const a = entre(m, 4.0 + i * 0.33, 0.5); return a > 0 ? `<text x="${x.toFixed(1)}" y="${(y + (1 - a) * 14).toFixed(1)}" text-anchor="middle" ${SERIF} font-size="25" fill="${i === TITRES.length - 1 ? OR_C : "#e8efe8"}" opacity="${(a * (0.9 - fin * 0.35)).toFixed(3)}">${s.replace(/'/g, "’")}</text>${i < TITRES.length - 1 && DISPO[i + 1] && DISPO[i + 1][3] === y ? `<circle cx="${(x + (DISPO[i + 1][2] - x) / 2).toFixed(1)}" cy="${y - 8}" r="2.5" fill="${OR}" opacity="${(a * 0.7).toFixed(2)}"/>` : ""}` : ""; }).join("")}
+    <text x="360" y="${1110 + (1 - fin) * 20}" text-anchor="middle" ${SERIF} font-size="110" fill="${OR_C}" opacity="${fin}">Viens.</text>`;
 };
 
 // ---------------------------------------------------------------- 18. Écran final

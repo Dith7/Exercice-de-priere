@@ -63,6 +63,13 @@ const SCENES = {};       // rempli par le fichier du jour
 const HUD = {};          // éléments d'une scène qui ne bougent pas avec la caméra
 let TL = null;           // chronologie (timeline.json)
 const PLEIN = new Set(["fin"]);
+/** Attend que les images (<image>) de la scène soient chargées et décodées avant la capture. */
+async function attendreImages() {
+  const hrefs = [...document.querySelectorAll("image")].map((im) => im.getAttribute("href"));
+  if (!hrefs.length) return;
+  await Promise.all(hrefs.map((h) => { const i = new Image(); i.src = h; return i.decode().catch(() => {}); }));
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+}
 const AVANCE = 0.45;     // la scène change un peu avant la voix
 
 /** La bouche s'ouvre et se ferme pendant que ce personnage parle. */

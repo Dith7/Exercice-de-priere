@@ -11,5 +11,5 @@ p.on("pageerror", (e) => console.error("Erreur page :", e.message));
 p.on("console", (m) => console.log("console:", m.text()));
 await p.goto("file://" + path.join(lib, "_page.html"));
 await p.evaluate(async (tl) => { TL = tl; await document.fonts.ready; }, tl);
-for (const t of temps) { await p.evaluate((t) => renderAt(t), Number(t)); await p.screenshot({ path: `apercu-${t}.jpg`, type: "jpeg", quality: 80 }); }
+for (const t of temps) { await p.evaluate(async (t) => { renderAt(t); await attendreImages(); }, Number(t)); await p.screenshot({ path: `apercu-${t}.jpg`, type: "jpeg", quality: 80 }); }
 await b.close();

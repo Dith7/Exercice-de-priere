@@ -21,6 +21,8 @@ AMBIANCES = {
     "grave": [["A3", "C4", "E4"], ["F3", "A3", "C4"], ["D3", "F3", "A3"], ["E3", "G#3", "B3"]],
     "transition": [["F3", "A3", "C4"], ["C4", "E4", "G4"], ["D3", "F3", "A3"], ["G3", "B3", "D4"]],
     "espoir": [["C4", "E4", "G4"], ["G3", "B3", "D4"], ["A3", "C4", "E4"], ["F3", "A3", "C4"]],
+    "fete": [["C4", "E4", "G4"], ["F3", "A3", "C4"], ["G3", "B3", "D4"], ["C4", "E4", "G4"]],
+    "silence": [],
 }
 
 
@@ -44,6 +46,8 @@ def nappe(n, tl, graine=32):
         debut = k * duree_accord
         amb = ambiance_a(tl, debut + 1.0)
         i = compte.get(amb, 0); compte[amb] = i + 1
+        if amb == "silence":
+            continue
         accord = [N[x] for x in AMBIANCES.get(amb, AMBIANCES[None])[i % 4]]
         a, b = int((debut - 1.5) * SR), int((debut + duree_accord + 1.5) * SR)
         a, b = max(a, 0), min(b, n)
@@ -57,15 +61,16 @@ def nappe(n, tl, graine=32):
                 out[a:b] += env * (np.sin(2 * np.pi * (f + det) * tt + ph) + 0.25 * np.sin(2 * np.pi * 2 * (f + det) * tt + ph)) / 6
         out[a:b] += env * np.sin(2 * np.pi * accord[0] / 2 * tt) * 0.35
         # Harpe : arpège lent sur l'accord (ambiances transition et espoir)
-        if amb in ("transition", "espoir"):
-            force = 0.16 if amb == "espoir" else 0.09
+        if amb in ("transition", "espoir", "fete"):
+            force = {"espoir": 0.16, "transition": 0.09, "fete": 0.26}[amb]
             notes = accord + [accord[0] * 2, accord[1] * 2]
-            for j in range(8):
-                t0 = debut + j * duree_accord / 8
+            pas = 16 if amb == "fete" else 8
+            for j in range(pas):
+                t0 = debut + j * duree_accord / pas
                 s0, s1 = int(t0 * SR), min(int((t0 + 2.5) * SR), n)
                 if s0 >= n or s0 < 0:
                     continue
-                f = notes[[0, 1, 2, 3, 4, 3, 2, 1][j]] * 2
+                f = notes[[0, 1, 2, 3, 4, 3, 2, 1][j % 8]] * 2
                 u = t[s0:s1] - t0
                 out[s0:s1] += force * np.exp(-u * 2.2) * (np.sin(2 * np.pi * f * u) + 0.3 * np.sin(2 * np.pi * 2 * f * u) * np.exp(-u * 4))
     # filtre passe-bas simple
