@@ -5332,3 +5332,10 @@ button.bouton-ecouter {
 .rencontre-inscrit[data-present="true"] strong {
   color: #1f7a45;
 }
+.rencontre-flyer {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+  box-shadow: 0 6px 20px rgba(9, 29, 25, 0.25);
+}

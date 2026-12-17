@@ -1,0 +1,13 @@
+# Seuil lumineux
+
+**Philosophie :** l'appel rendu visible. Une ouverture dans l'obscurité, et la lumière qui en sort par vagues régulières, comme un son qui se propage.
+
+**Espace et forme.** Tout part d'une seule forme parfaite : l'arche, un rectangle couronné d'un demi-cercle exact. Elle est le centre de gravité, l'unique porte de la composition. Autour d'elle, l'espace n'est pas vide : il est travaillé par la répétition patiente de la même forme, reprise des dizaines de fois à intervalles égaux, chaque reprise un peu plus pâle que la précédente. La forme se démultiplie sans jamais se déformer. Le regard est attiré vers le seuil puis renvoyé vers l'extérieur, dans un battement calme. Chaque espacement doit sembler mesuré au dixième de millimètre, le fruit d'une exécution de maître.
+
+**Couleur et matière.** Une palette volontairement étroite : un vert de nuit presque noir, un or chaud, un ivoire de lumière. Pas de quatrième couleur, sauf un souffle d'eau très pâle. Le fond porte un grain fin, comme un papier d'art imprimé avec soin, pour que l'œuvre semble touchée par la main et non produite par une machine. La lumière naît à l'intérieur de l'ouverture et s'éteint par degrés vers les bords : le dégradé est calibré avec une attention minutieuse, sans palier visible.
+
+**Échelle et rythme.** Le contraste d'échelle fait le travail : un mot immense, monumental, posé sous la porte ; autour, de minuscules repères techniques, des numéros de série, des filets d'un cheveu. Le rythme vient de la répétition (lignes, anneaux, graduations) qui récompense le regard prolongé : de loin, une porte qui rayonne ; de près, un relevé méticuleux, presque scientifique, d'un phénomène invisible.
+
+**Composition et équilibre.** Symétrie axiale stricte, rompue seulement par les annotations marginales, alignées sur une grille rigoureuse. Les marges sont généreuses et rien ne touche le bord, rien ne se chevauche par accident. La partie haute est contemplative, la partie basse ordonnée, en filets et colonnes, comme le cartouche d'une planche gravée. Chaque élément occupe la place qu'un professionnel au sommet de son art lui aurait donnée après d'innombrables ajustements.
+
+**Hiérarchie visuelle.** D'abord la lumière, puis le mot, puis l'essentiel pratique, et enfin le murmure des annotations. Le texte reste rare : il fait partie de l'architecture et ne vient jamais l'expliquer. Les caractères sont fins, très espacés pour les petites capitales, d'une élégance retenue pour le mot principal. L'ensemble doit donner l'impression d'un objet imprimé précieux, exécuté avec un soin méticuleux, que l'on a envie de garder.

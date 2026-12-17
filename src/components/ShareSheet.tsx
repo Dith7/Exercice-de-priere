@@ -34,7 +34,7 @@ export function ShareSheet({ request, onClose }: { request: ShareRequest | null;
       .draw()
       .then((blob) => {
         if (cancelled) return;
-        const file = new File([blob], request.fileName, { type: "image/png" });
+        const file = new File([blob], request.fileName, { type: blob.type || "image/png" });
         url = URL.createObjectURL(blob);
         setImage({ url, file, canShare: Boolean(navigator.canShare?.({ files: [file] })) });
       })

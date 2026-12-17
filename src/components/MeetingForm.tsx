@@ -119,7 +119,7 @@ export function MeetingForm({ initial, editing, onDone }: { initial?: MeetingAns
       <div className="carte pile sondage-bloc" role="group" aria-labelledby="q-aide">
         <h2 className="sondage-question" id="q-aide">
           <span className="sondage-numero">5</span>
-          {t("Pouvez-vous aider ?", "Can you help?")} <span className="facultatif">{t("facultatif", "optional")}</span>
+          {t("Voulez-vous participer à l'organisation ?", "Would you like to take part in the organisation?")} <span className="facultatif">{t("facultatif", "optional")}</span>
         </h2>
         <div className="sondage-choix">
           {HELP_OPTIONS.map((option) => {
@@ -135,7 +135,7 @@ export function MeetingForm({ initial, editing, onDone }: { initial?: MeetingAns
               </label>
             );
           })}
-          <p className="discret">{t("Plusieurs choix possibles. Rien de coché : pas de souci !", "You can pick several. Nothing ticked: no problem!")}</p>
+          <p className="discret">{t("Choisissez où vous aimeriez servir, plusieurs choix possibles. Rien de coché : pas de souci !", "Choose where you would like to serve, you can pick several. Nothing ticked: no problem!")}</p>
         </div>
       </div>
 

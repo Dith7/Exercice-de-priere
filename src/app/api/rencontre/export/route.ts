@@ -15,7 +15,7 @@ export async function GET() {
     return NextResponse.json({ error: "Accès refusé" }, { status: 403 });
   }
   const rows = (await listRegistrations()).filter((row) => row.status === "inscrit");
-  const header = ["Nom et prénom", "Pseudo", "Téléphone", "Moment marquant", "Témoignage", "Témoignage (détail)", "Sujet de prière", "Aide", "Inscrit le", "Présent"];
+  const header = ["Nom et prénom", "Pseudo", "Téléphone", "Moment marquant", "Témoignage", "Témoignage (détail)", "Sujet de prière", "Participation à l'organisation", "Inscrit le", "Présent"];
   const lines = rows.map((row) =>
     [
       row.fullName,

@@ -2,8 +2,7 @@
 
 import { type FormEvent, useState, useTransition } from "react";
 import { markMeetingPresence, setMeetingStatus, updateMeetingSettings } from "@/app/(app)/admin/actions";
-import { HELP_OPTIONS, type MeetingSettings, type MeetingStatus, type RegistrationStatus } from "@/lib/rencontre";
-import { drawFlyer } from "./flyerViens";
+import { DEFAULT_MEETING, HELP_OPTIONS, type MeetingSettings, type MeetingStatus, type RegistrationStatus } from "@/lib/rencontre";
 import { CheckIcon, CopyIcon, SearchIcon, ShareIcon } from "./icons";
 import { type ShareRequest, ShareSheet } from "./ShareSheet";
 
@@ -105,7 +104,7 @@ function Figures({ rows }: { rows: AdminRegistration[] }) {
     ["Présents (pointés)", inscrits.filter((row) => row.present).length],
     ["Veulent témoigner", inscrits.filter((row) => row.testimony).length],
     ["Sujets de prière", inscrits.filter((row) => row.prayer).length],
-    ...HELP_OPTIONS.map((option) => [`Aide : ${option.fr.toLowerCase()}`, inscrits.filter((row) => row.help.includes(option.id)).length] as [string, number]),
+    ...HELP_OPTIONS.map((option) => [`Participation : ${option.fr.toLowerCase()}`, inscrits.filter((row) => row.help.includes(option.id)).length] as [string, number]),
     ["Ne pourront pas venir", rows.filter((row) => row.status === "absent").length],
     ["Ont annulé", rows.filter((row) => row.status === "annule").length],
   ];
@@ -221,7 +220,7 @@ function List({ rows }: { rows: AdminRegistration[] }) {
     { id: "arrives", label: "Présents" },
     { id: "temoignage", label: "Témoignages" },
     { id: "priere", label: "Sujets de prière" },
-    { id: "aide", label: "Bénévoles" },
+    { id: "aide", label: "Participants à l'organisation" },
   ];
   return (
     <>
@@ -315,6 +314,14 @@ function SettingsForm({ settings }: { settings: MeetingSettings }) {
   );
 }
 
+const FLYER_WIDTH = 1750;
+const FLYER_HEIGHT = 2485;
+
+/** Le flyer est une œuvre imprimée, figée : il faut le refaire si les informations changent. */
+function flyerOutdated(settings: MeetingSettings): boolean {
+  return settings.date !== DEFAULT_MEETING.date || settings.time !== DEFAULT_MEETING.time || settings.place !== DEFAULT_MEETING.place;
+}
+
 function Communication({ settings, messages }: { settings: MeetingSettings; messages: { id: string; title: string; text: string }[] }) {
   const [request, setRequest] = useState<ShareRequest | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
@@ -330,11 +337,11 @@ function Communication({ settings, messages }: { settings: MeetingSettings; mess
   const flyer = (locale: "fr" | "en") =>
     setRequest({
       label: locale === "fr" ? "Flyer de la rencontre" : "Flyer (anglais)",
-      fileName: `flyer-viens-${locale}.png`,
+      fileName: `flyer-viens-${locale}.jpg`,
       text: messages[0]?.text ?? "",
-      width: 1080,
-      height: 1350,
-      draw: () => drawFlyer(settings, locale),
+      width: FLYER_WIDTH,
+      height: FLYER_HEIGHT,
+      draw: async () => (await fetch(`/flyers/flyer-viens-${locale}.jpg`)).blob(),
     });
   return (
     <>
@@ -342,7 +349,12 @@ function Communication({ settings, messages }: { settings: MeetingSettings; mess
         <h2 id="rencontre-flyer" className="titre-section">
           Le flyer
         </h2>
-        <p className="discret">Il reprend automatiquement la date, l&apos;heure et le lieu enregistrés ci-dessus.</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="rencontre-flyer" src="/flyers/flyer-viens-fr.jpg" alt="Flyer « Viens ! » : mardi 22 décembre 2026 à partir de 15h30, Bois de Sainte Anastasie, Yaoundé" width={FLYER_WIDTH} height={FLYER_HEIGHT} loading="lazy" />
+        <p className="discret">Format A5. L&apos;image se partage sur WhatsApp ; le PDF est prêt pour l&apos;imprimeur.</p>
+        {flyerOutdated(settings) && (
+          <p className="alerte">La date, l&apos;heure ou le lieu ont changé depuis la création du flyer : demandez une nouvelle version avant de le diffuser.</p>
+        )}
         <button type="button" className="bouton" onClick={() => flyer("fr")}>
           <ShareIcon />
           Flyer en français
@@ -351,6 +363,14 @@ function Communication({ settings, messages }: { settings: MeetingSettings; mess
           <ShareIcon />
           Flyer en anglais
         </button>
+        <div className="rencontre-deux">
+          <a className="bouton-texte" href="/flyers/flyer-viens-fr.pdf" download>
+            PDF à imprimer (français)
+          </a>
+          <a className="bouton-texte" href="/flyers/flyer-viens-en.pdf" download>
+            PDF à imprimer (anglais)
+          </a>
+        </div>
       </section>
       <h2 className="titre-section">Les messages à copier</h2>
       {messages.map((message) => (
