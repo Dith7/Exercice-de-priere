@@ -37,7 +37,7 @@ export const DEFAULT_MEETING: MeetingSettings = {
 export const HELP_OPTIONS = [
   { id: "accueil", fr: "Accueil", en: "Welcome" },
   { id: "louange", fr: "Louange", en: "Worship" },
-  { id: "repas", fr: "Repas", en: "Meal" },
+  { id: "repas", fr: "Casse-croûte", en: "Snacks" },
   { id: "installation", fr: "Installation et rangement", en: "Setting up and tidying" },
 ] as const;
 export type HelpId = (typeof HELP_OPTIONS)[number]["id"];
