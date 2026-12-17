@@ -296,6 +296,15 @@ export const SCENES: Readonly<Record<number, SceneInfo>> = {
       en: "Who have you been praying for a long time, and how can you keep praying with confidence?",
     },
   },
+  44: {
+    titre: { fr: "Noël vu du ciel", en: "Christmas seen from heaven" },
+    reference: "Apocalypse 12",
+    duree: "2 min 27",
+    question: {
+      fr: "Que représente Noël pour vous, et à qui pouvez-vous raconter cette année pourquoi Jésus est venu ?",
+      en: "What does Christmas mean to you, and who can you tell this year why Jesus came?",
+    },
+  },
 };
 
 export const SCENE_FILE_PATTERN = /^jour-(\d{1,2})\.(mp4|jpg)$/;
