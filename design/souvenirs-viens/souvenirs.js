@@ -1,8 +1,9 @@
 // Souvenirs de la rencontre « Viens ! » : marque-pages, mur des versets, calendrier 2027, cadre photo.
 const fs = require('fs');
+const logoSvg = require('./logo.js'); // logo vectorisé, couleurs selon le fond
 const { chromium } = require('playwright');
 const D = __dirname + '/';
-const A = (f) => 'file://' + D + (f === 'logo-partage.webp' ? '../../public/images/' : '../flyer-viens/assets/') + f; // groupe-detoure.webp n'est pas versionné
+const A = (f) => 'file://' + D + '../flyer-viens/assets/' + f; // groupe-detoure.webp n'est pas versionné
 const OUT = D + 'out/';
 fs.mkdirSync(OUT, { recursive: true });
 const NB = '\u00A0';
@@ -48,7 +49,7 @@ function marquePages() {
   };
   const recto = (i) => `<div class="mp vert" style="left:${X0 + i * (W + G)}mm;top:${Y0}mm">
     ${rayonsSvg(48, 200, 24, 118, 110)}${confettis(3 + i, 30, 48, 200, 2.2, (x, y) => (y > 18 && y < 62) || y > 118)}
-    <div class="badge"><img src="${A('logo-partage.webp')}"></div>
+    <div class="badge">${logoSvg({ variante: 'sombre', style: 'width:36mm;display:block;filter:drop-shadow(0 .5mm 1mm rgba(0,0,0,.35))' })}</div>
     <div class="sur anton">RENCONTRE DE CLÔTURE</div>
     <div class="viens" style="font-size:12.5mm;${viensShadow(0.45)};text-align:center;margin-top:2.5mm">VIENS${NB}!</div>
     <div class="cit">«${NB}Que celui qui a soif vienne.${NB}»</div><div class="ref">Apocalypse 22.17</div>
@@ -56,7 +57,7 @@ function marquePages() {
     <div class="q45"><b>45</b><span>JOURS DANS<br>LA PAROLE</span></div>
     <img class="groupe" src="${A('groupe-detoure.webp')}"></div>`;
   const verso = (i) => `<div class="mp dos" style="left:${X0 + (n - 1 - i) * (W + G)}mm;top:${Y0}mm">
-    <img class="logo" src="${A('logo-partage.webp')}"><div class="titre">J’ai lu<br><b>le Nouveau Testament</b><br>en 45 jours</div>
+    ${logoSvg({ style: 'width:27mm;display:block;margin:0 auto 2.5mm' })}<div class="titre">J’ai lu<br><b>le Nouveau Testament</b><br>en 45 jours</div>
     <div class="livres">${LIVRES.map((l) => `<div>${COCHE}<span>${l}</span></div>`).join('')}</div>
     <div class="nomligne"><span>Prénom</span><i></i></div><div class="nomligne"><span>Équipe</span><i></i></div>
     <div class="periode">8 novembre – 22 décembre 2026</div>
@@ -65,7 +66,7 @@ function marquePages() {
   .page{position:relative;width:210mm;height:297mm;break-after:page;overflow:hidden}.t{position:absolute}
   .mp{position:absolute;width:${W}mm;height:${H}mm;border-radius:2mm;overflow:hidden}
   .mp>:not(svg):not(.groupe):not(.periode):not(.url){position:relative}
-  .badge{width:max-content;margin:4.5mm auto 0;background:#fff;border-radius:3mm;padding:1.6mm 2.6mm;box-shadow:0 .6mm 1.5mm rgba(0,0,0,.3)}.badge img{display:block;width:30mm}
+  .badge{width:max-content;margin:5mm auto 0}
   .nom{font:800 2.5mm/1 Montserrat;letter-spacing:.35mm;text-align:center;margin-top:2mm}
   .sur{font-size:2.7mm;color:#ffd24a;text-align:center;margin-top:4mm}
   .groupe{position:absolute;left:-3mm;bottom:-1mm;width:54mm;filter:drop-shadow(0 1.5mm 2mm rgba(0,0,0,.45))}
@@ -87,7 +88,7 @@ function marquePages() {
 function murAffiche() {
   const css = `${BASE}@page{size:420mm 297mm;margin:0}body{width:420mm;height:297mm}
   .a{width:420mm;height:297mm;padding:22mm 26mm}.a>:not(svg){position:relative}
-  .haut{display:flex}.haut .badge{background:#fff;border-radius:6mm;padding:4mm 7mm;box-shadow:0 2mm 5mm rgba(0,0,0,.3)}.haut img{height:30mm;display:block}
+  .haut{display:flex}
   .haut b{font:900 9mm/1 Montserrat;letter-spacing:1mm}
   .sur{margin-top:8mm;font-size:11mm;color:#ffd24a}
   h1{font:normal 44mm/1 'Luckiest Guy';letter-spacing:1mm;margin-top:4mm;${viensShadow(1.6)};transform:rotate(-2deg);transform-origin:left}
@@ -97,7 +98,7 @@ function murAffiche() {
   .ref{text-align:right;margin-top:6mm;font:italic 600 7mm/1 Montserrat;color:#ffe08a}`;
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
   <div class="a vert">${rayonsSvg(420,297,350,170,330)}${confettis(9, 90, 420, 297, 5, (x, y) => x < 330 && y > 60 && y < 250)}
-  <div class="haut"><span class="badge"><img src="${A('logo-partage.webp')}"></span></div>
+  <div class="haut">${logoSvg({ variante: 'sombre', style: 'height:36mm;display:block;filter:drop-shadow(0 1mm 2mm rgba(0,0,0,.35))' })}</div>
   <div class="sur anton">45 JOURS DANS LA PAROLE</div>
   <h1>LE MUR DES VERSETS</h1>
   <div class="s script">Le verset qui m’a marqué…</div>
@@ -106,7 +107,7 @@ function murAffiche() {
 }
 function murCartes() {
   const cols = ['#e8601c', '#1f8a55', '#f2b705', '#7a3ae0'];
-  const carte = (i) => `<div class="c" style="--k:${cols[i % 4]}"><div class="h"><span>Le verset qui m’a marqué</span><img src="${A('logo-partage.webp')}"></div>
+  const carte = (i) => `<div class="c" style="--k:${cols[i % 4]}"><div class="h"><span>Le verset qui m’a marqué</span>${logoSvg({ style: 'height:9mm;display:block;margin:-1mm 0' })}</div>
     <div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div>
     <div class="pied"><div><small>Référence</small><i></i></div><div><small>Prénom</small><i></i></div></div></div>`;
   const css = `${BASE}@page{size:A4;margin:0}body{width:210mm}
@@ -155,7 +156,7 @@ function calendrier() {
   const css = `${BASE}@page{size:A4;margin:0}body{width:210mm;height:297mm}
   .feuille{width:210mm;height:297mm;display:flex;flex-direction:column}
   .tete{height:50mm;padding:7mm 10mm 0;flex:none}.tete>:not(svg):not(.viens):not(.an){position:relative}
-  .tete .badge{width:max-content;background:#fff;border-radius:3.5mm;padding:2mm 3.5mm;margin-top:1mm;box-shadow:0 1mm 3mm rgba(0,0,0,.3)}.tete .badge img{height:26mm;display:block}
+  .tete .badge{width:max-content;margin-top:2mm}
   .tete .viens{position:absolute;left:75mm;top:17mm;font-size:16mm;${viensShadow(0.7)}}
   .tete .an{position:absolute;right:10mm;top:9mm;text-align:right}
   .tete .an b{display:block;font:normal 25mm/1 Anton;color:#ffd24a;letter-spacing:1mm}
@@ -176,7 +177,7 @@ function calendrier() {
   .noms .lignes{display:grid;grid-template-columns:repeat(4,1fr);gap:0 5mm}.noms .lignes i{border-bottom:.3mm dashed #9bb3a5;height:6.4mm}`;
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body><div class="feuille">
   <div class="tete vert">${rayonsSvg(210,50,170,30,150)}${confettis(21, 30, 210, 50, 2.2, (x, y) => x < 140)}
-    <div class="badge"><img src="${A('logo-partage.webp')}"></div>
+    <div class="badge">${logoSvg({ variante: 'sombre', style: 'height:30mm;display:block;filter:drop-shadow(0 .5mm 1mm rgba(0,0,0,.35))' })}</div>
     <div class="viens">VIENS${NB}!</div>
     <div class="an"><b>2027</b><span>Une année avec la Parole</span></div></div>
   <div class="corps">${mois}</div>
@@ -207,7 +208,7 @@ function cadre({ mode }) { // mode : 'impression' (trait de coupe), 'apercu' (ph
   .coupe{position:absolute;left:${u(x)};top:${u(y)};width:${u(ow)};height:${u(oh)};border:${u(1.2)} dashed #ff00a0;border-radius:${u(r)}}
   .coupe span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 ${u(16)}/1.3 Montserrat;color:#ff00a0;text-align:center;white-space:nowrap}
   .haut{position:absolute;left:0;right:0;top:${u(20)};text-align:center}
-  .haut .badge{display:inline-block;background:#fff;border-radius:${u(16)};padding:${u(8)} ${u(18)};box-shadow:0 ${u(5)} ${u(14)} rgba(0,0,0,.35)}.haut .badge img{height:${u(66)};display:block}
+  .haut .badge{display:inline-block}
   .haut .viens{font-size:${u(112)};${viensShadow(4.5 * s)};margin-top:${u(10)};display:inline-block}
   .ruban{display:inline-block;transform:rotate(-2deg);background:#ffd24a;color:#0b4a33;font:${u(24)}/1 Anton;letter-spacing:${u(3)};padding:${u(10)} ${u(18)} ${u(12)};border-radius:${u(8)};border:${u(3)} solid #fff;box-shadow:0 ${u(6)} ${u(14)} rgba(0,0,0,.35)}
   .bas{position:absolute;left:0;right:0;top:${u(y + oh + 22)};text-align:center;color:#fff}
@@ -223,7 +224,7 @@ function cadre({ mode }) { // mode : 'impression' (trait de coupe), 'apercu' (ph
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
   ${mode === 'apercu' ? `<div class="photo"><img src="${A('groupe-detoure.webp')}"></div>` : ''}
   <div class="z fond vert">${rayonsSvg(w,h,350,520,700)}${confettis(5, 160, w, h, 11, (px, py) => px > x - 20 && px < x + ow + 20 && py > y - 20 && py < y + oh + 20)}
-    <div class="haut"><div class="badge"><img src="${A('logo-partage.webp')}"></div><br><div class="viens">VIENS${NB}!</div></div>
+    <div class="haut"><div class="badge">${logoSvg({ variante: 'sombre', style: `height:${u(84)};display:block;filter:drop-shadow(0 ${u(3)} ${u(6)} rgba(0,0,0,.35))` })}</div><br><div class="viens">VIENS${NB}!</div></div>
         <div class="bas"><div class="ruban">RENCONTRE DE CLÔTURE</div><div class="l1">45 JOURS DANS LA PAROLE</div>
       <div class="l3"><span>22 · 12 · 2026</span><em>Bois de Sainte Anastasie, Yaoundé</em></div></div>
     ${stickers}</div>
