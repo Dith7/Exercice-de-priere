@@ -269,7 +269,7 @@ function calendrierMarquePage() {
 
 // ------------------------------------------------------------------ 4. Cadre photo 70 × 100 cm, avec une ouverture au centre
 // ouverture : 48 × 53 cm, à 11 cm des bords latéraux et 25 cm du haut
-const CADRE = { w: 700, h: 1000, x: 110, y: 250, ow: 480, oh: 530, r: 40 };
+const CADRE = { w: 700, h: 1000, x: 140, y: 140, ow: 420, oh: 720, r: 36 }; // bande de 14 cm tout autour, ouverture 42 × 72 cm
 function cadre({ mode }) { // mode : 'impression' (trait de coupe), 'apercu' (photo dans l'ouverture), 'transparent' (PNG numérique)
   const { w, h, x, y, ow, oh, r } = CADRE;
   const k0 = mode === 'impression' ? 96 / 25.4 : mode === 'transparent' ? 2 : 1;
@@ -277,37 +277,57 @@ function cadre({ mode }) { // mode : 'impression' (trait de coupe), 'apercu' (ph
   const unit = mode === 'impression' ? 'mm' : 'px';
   const s = mode === 'transparent' ? 2 : 1; // 1400 × 2000 px pour la version numérique
   const u = (v) => `${v * s}${unit}`;
+  // Les 27 livres lus, cochés, font le tour de l'ouverture : chemin A (gauche en montant, haut, droite en descendant), chemin B (bas).
+  const G = 17, R = r + G; // distance entre le bord de l'ouverture et la ligne de base du texte
+  const pathA = `M${x - G} ${y + oh}V${y + r}A${R} ${R} 0 0 1 ${x + r} ${y - G}H${x + ow - r}A${R} ${R} 0 0 1 ${x + ow + G} ${y + r}V${y + oh}`;
+  const lenA = 2 * (oh - r) + (ow - 2 * r) + Math.PI * R;
+  const yB = y + oh + G + 8, pathB = `M${x + 4} ${yB}H${x + ow - 4}`, lenB = ow - 8;
+  const items = LIVRES.map((l) => `<tspan class="ck">✓</tspan>${NB}${l.replace(/ /g, NB)}`);
+  const poids = LIVRES.map((l) => l.length + 4), tot = poids.reduce((a, b) => a + b, 0);
+  let cum = 0, cut = 0; for (; cut < LIVRES.length; cut++) { if ((cum + poids[cut]) / tot > lenA / (lenA + lenB)) break; cum += poids[cut]; }
+  const sep = `<tspan class="sep">${NB}${NB}•${NB}${NB}</tspan>`;
+  const anneau = `<svg class="anneau" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><path id="pa" d="${pathA}"/><path id="pb" d="${pathB}"/></defs>
+    <text class="livres"><textPath href="#pa" data-l="${lenA.toFixed(1)}">${items.slice(0, cut).join(sep)}</textPath></text>
+    <text class="livres"><textPath href="#pb" data-l="${lenB.toFixed(1)}">${items.slice(cut).join(sep)}</textPath></text></svg>`;
+  const ajuste = `<script>document.fonts.ready.then(()=>{const tp=[...document.querySelectorAll('textPath')];const t=tp.map(e=>e.parentNode);
+    let f=12;t.forEach(e=>e.style.fontSize=f+'px');
+    const ratio=Math.min(...tp.map(e=>(+e.dataset.l)/e.parentNode.getComputedTextLength()));f=Math.min(13,f*ratio*0.985);
+    t.forEach(e=>e.style.fontSize=f+'px');tp.forEach(e=>{e.setAttribute('textLength',e.dataset.l);e.setAttribute('lengthAdjust','spacing')});document.body.dataset.taille=f.toFixed(2)});</script>`;
   const css = `${BASE}@page{size:${u(w)} ${u(h)};margin:0}html,body{width:${u(w)};height:${u(h)};background:${mode === 'transparent' ? 'transparent' : '#fff'}}
   .z{position:absolute;inset:0}
   .fond{clip-path:path(evenodd,'${trou}')}
   .photo{position:absolute;left:${u(x)};top:${u(y)};width:${u(ow)};height:${u(oh)};border-radius:${u(r)};overflow:hidden;background:#d2e8e5}
-  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
   .bord{position:absolute;left:${u(x - 6)};top:${u(y - 6)};width:${u(ow + 12)};height:${u(oh + 12)};border:${u(6)} solid #ffd27a;border-radius:${u(r + 6)}}
   .coupe{position:absolute;left:${u(x)};top:${u(y)};width:${u(ow)};height:${u(oh)};border:${u(1.2)} dashed #ff00a0;border-radius:${u(r)}}
   .coupe span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 ${u(16)}/1.3 Montserrat;color:#ff00a0;text-align:center;white-space:nowrap}
-  .haut{position:absolute;left:0;right:0;top:${u(20)};text-align:center}
+  .anneau{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .livres{font-family:Montserrat;font-weight:800;fill:#fff;letter-spacing:.02em}.livres .ck{fill:#ffd27a;font-family:'DejaVu Sans',sans-serif;font-weight:700}.livres .sep{fill:#7fe0d0}
+  .haut{position:absolute;left:0;right:0;top:${u(10)};text-align:center}
   .haut .badge{display:inline-block}
-  .haut .viens{font-size:${u(112)};${viensShadow(4.5 * s)};margin-top:${u(10)};display:inline-block}
-  .ruban{display:inline-block;transform:rotate(-2deg);background:#ffd27a;color:#024542;font:${u(24)}/1 Anton;letter-spacing:${u(3)};padding:${u(10)} ${u(18)} ${u(12)};border-radius:${u(8)};border:${u(3)} solid #fff;box-shadow:0 ${u(6)} ${u(14)} rgba(0,0,0,.35)}
-  .bas{position:absolute;left:0;right:0;top:${u(y + oh + 22)};text-align:center;color:#fff}
-  .bas .l1{font:${u(46)}/1 Anton;letter-spacing:${u(4)};margin-top:${u(16)}}
-  .bas .l2{font:${u(54)}/1 'Great Vibes';color:#ffd98a;margin-top:${u(8)}}
-  .bas .l3{display:inline-flex;gap:${u(14)};margin-top:${u(18)};align-items:center}
-  .bas .l3 span{background:#e8601c;border-radius:${u(30)};padding:${u(9)} ${u(20)};font:800 ${u(22)}/1 Montserrat;letter-spacing:${u(1)}}
-  .bas .l3 em{font:italic 600 ${u(17)}/1 Montserrat;color:#d6ecea}
-  .st{position:absolute;transform-origin:center;font:800 ${u(21)}/1 Montserrat;padding:${u(9)} ${u(16)};border-radius:${u(30)};border:${u(3.5)} solid #fff;box-shadow:0 ${u(6)} ${u(12)} rgba(0,0,0,.35);white-space:nowrap}`;
-  const st = (txt, cote, top, fond, coul, bord, rot) => `<div class="st" style="${cote}:${u(55)};top:${u(top)};background:${fond};color:${coul};border-color:${bord};transform:translate(${cote === 'left' ? '-50%' : '50%'},-50%) rotate(${rot}deg)">${txt}</div>`;
-  const stickers = st('Louange', 'left', 360, '#ff7a1a', '#fff', '#fff', -86) + st('Témoignages', 'left', 640, '#ffd27a', '#024542', '#fff', -94)
-    + st('Prière', 'right', 400, '#fff', '#024542', '#ff7a1a', 86) + st('Casse-croûte', 'right', 660, '#7a3ae0', '#fff', '#fff', 94);
+  .haut .viens{font-size:${u(66)};${viensShadow(3 * s * (mode === 'impression' ? 3.78 : 1))};margin-top:${u(2)};display:inline-block}
+  .ruban{position:absolute;right:${u(14)};top:${u(26)};transform:rotate(8deg);background:#ffd27a;color:#024542;font:${u(15)}/1 Anton;letter-spacing:${u(2)};padding:${u(7)} ${u(12)} ${u(8)};border-radius:${u(6)};border:${u(2.5)} solid #fff;box-shadow:0 ${u(4)} ${u(10)} rgba(0,0,0,.35);white-space:nowrap}
+  .bas{position:absolute;left:0;right:0;top:${u(y + oh + 40)};text-align:center;color:#fff}
+  .bas .l1{font:${u(33)}/1 Anton;letter-spacing:${u(3)}}
+  .bas .l3{display:inline-flex;gap:${u(12)};margin-top:${u(11)};align-items:center}
+  .bas .l3 span{background:#e8601c;border-radius:${u(30)};padding:${u(7)} ${u(16)};font:800 ${u(17)}/1 Montserrat;letter-spacing:${u(1)}}
+  .bas .l3 em{font:italic 600 ${u(14)}/1 Montserrat;color:#d6ecea}
+  .st{position:absolute;transform-origin:center;font:800 ${u(18)}/1 Montserrat;padding:${u(8)} ${u(14)};border-radius:${u(30)};border:${u(3)} solid #fff;box-shadow:0 ${u(5)} ${u(10)} rgba(0,0,0,.35);white-space:nowrap}`;
+  const st = (txt, cote, top, fond, coul, bord, rot) => `<div class="st" style="${cote}:${u(52)};top:${u(top)};background:${fond};color:${coul};border-color:${bord};transform:translate(${cote === 'left' ? '-50%' : '50%'},-50%) rotate(${rot}deg)">${txt}</div>`;
+  const stickers = st('Louange', 'left', 330, '#ff7a1a', '#fff', '#fff', -86) + st('Témoignages', 'left', 640, '#ffd27a', '#024542', '#fff', -94)
+    + st('Prière', 'right', 380, '#fff', '#024542', '#ff7a1a', 86) + st('Casse-croûte', 'right', 680, '#7a3ae0', '#fff', '#fff', 94);
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${FONTS}<style>${css}</style></head><body>
   ${mode === 'apercu' ? `<div class="photo"><img src="${A('groupe-detoure.webp')}"></div>` : ''}
-  <div class="z fond vert">${rayonsSvg(w,h,350,520,700)}${confettis(5, 160, w, h, 11, (px, py) => px > x - 20 && px < x + ow + 20 && py > y - 20 && py < y + oh + 20)}
-    <div class="haut"><div class="badge">${logoSvg({ variante: 'sombre', style: `height:${u(84)};display:block;filter:drop-shadow(0 ${u(3)} ${u(6)} rgba(0,0,0,.35))` })}</div><br><div class="viens">VIENS${NB}!</div></div>
-        <div class="bas"><div class="ruban">RENCONTRE DE CLÔTURE</div><div class="l1">45 JOURS DANS LA PAROLE</div>
+  <div class="z fond vert">${rayonsSvg(w, h, 350, 500, 720)}${confettis(5, 150, w, h, 10, (px, py) => px > x - 40 && px < x + ow + 40 && py > y - 40 && py < y + oh + 40)}
+    <div class="haut"><div class="badge">${logoSvg({ variante: 'sombre', style: `height:${u(30)};display:block;filter:drop-shadow(0 ${u(2)} ${u(4)} rgba(0,0,0,.35))` })}</div><br><div class="viens">VIENS${NB}!</div></div>
+    ${anneau}
+    <div class="bas"><div class="l1">45 JOURS DANS LA PAROLE</div>
       <div class="l3"><span>22 · 12 · 2026</span><em>Bois de Sainte Anastasie, Yaoundé</em></div></div>
     ${stickers}</div>
   <div class="bord"></div>
-  ${mode === 'impression' ? `<div class="coupe"><span>ZONE À DÉCOUPER<br>48 × 53 cm</span></div>` : ''}
+  <div class="ruban">RENCONTRE DE CLÔTURE</div>
+  ${mode === 'impression' ? `<div class="coupe"><span>ZONE À DÉCOUPER<br>42 × 72 cm</span></div>` : ''}
+  ${ajuste}
   </body></html>`;
 }
 

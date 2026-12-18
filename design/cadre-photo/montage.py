@@ -33,12 +33,12 @@ g=Image.open('/home/user/exercice-de-priere/design/flyer-viens/assets/groupe-det
 gx,gy=(W-g.width)//2, H-g.height+45
 sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).ellipse([gx+40,H-110,gx+g.width-40,H+60],fill=(15,35,10,170)); sh=sh.filter(ImageFilter.GaussianBlur(35))
 bg=Image.alpha_composite(bg,sh); bg.alpha_composite(g,(gx,gy))
-# 3. cadre 70 x 100 cm (ouverture 48 x 53 cm à 11 cm du bord, 25 cm du haut)
+# 3. cadre 70 x 100 cm (ouverture 42 x 72 cm, bande de 14 cm tout autour)
 fr=Image.open('/home/user/souvenirs-viens/cadre-photo-numerique.png').convert('RGBA')
 pxcm=9.5; fw,fh=round(70*pxcm),round(100*pxcm)
 fr=fr.resize((fw,fh),Image.LANCZOS)
-hcx,hcy=gx+1205,gy+745
-fx=round(hcx-(11+24)*pxcm); fy=round(hcy-(25+26.5)*pxcm)
+hcx,hcy=gx+1205,gy+845   # haut de l'ouverture un peu au-dessus des deux visages assis
+fx=round(hcx-(14+21)*pxcm); fy=round(hcy-(14+36)*pxcm)
 ang=-1.5
 a=fr.split()[-1]
 ep=Image.new('RGBA',fr.size,(222,226,222,255)); ep.putalpha(a)

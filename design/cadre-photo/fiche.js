@@ -19,25 +19,25 @@ const cote = (x1, y1, x2, y2, txt, dx = 0, dy = 0) => {
 const face = `<svg viewBox="0 0 300 320" class="schema">
   <defs><marker id="f" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 4 4 0 7" fill="none" stroke="#e8601c" stroke-width="1.2"/></marker></defs>
   <rect x="${X(0)}" y="${Y(0)}" width="${70 * k}" height="${100 * k}" rx="2" fill="#03615d"/>
-  <rect x="${X(11)}" y="${Y(25)}" width="${48 * k}" height="${53 * k}" rx="${4 * k}" fill="#fff" stroke="#ff00a0" stroke-width="1.2" stroke-dasharray="4 3"/>
-  <text x="${X(35)}" y="${Y(12)}" class="t-blanc">VIENS !</text>
-  <text x="${X(35)}" y="${Y(51.5)}" class="t-rose">ouverture</text><text x="${X(35)}" y="${Y(51.5) + 11}" class="t-rose">à découper</text>
-  <text x="${X(35)}" y="${Y(90)}" class="t-blanc petit">45 JOURS DANS LA PAROLE</text>
+  <rect x="${X(14)}" y="${Y(14)}" width="${42 * k}" height="${72 * k}" rx="${3.6 * k}" fill="#fff" stroke="#ff00a0" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="${X(35)}" y="${Y(7.5)}" class="t-blanc">VIENS !</text>
+  <text x="${X(35)}" y="${Y(48)}" class="t-rose">ouverture</text><text x="${X(35)}" y="${Y(48) + 11}" class="t-rose">à découper</text>
+  <text x="${X(35)}" y="${Y(93)}" class="t-blanc petit">45 JOURS DANS LA PAROLE</text>
   ${cote(X(0), Y(100) + 14, X(70), Y(100) + 14, '70 cm', 0, 12)}
   ${cote(X(0) - 16, Y(0), X(0) - 16, Y(100), '100 cm', -6, 0)}
-  ${cote(X(11), Y(25) - 6, X(59), Y(25) - 6, '48 cm', 0, -4)}
-  ${cote(X(59) + 8, Y(25), X(59) + 8, Y(78), '53 cm', 12, 0)}
-  ${cote(X(0), Y(70), X(11), Y(70), '11', 0, -4)}
-  ${cote(X(59), Y(70), X(70), Y(70), '11', 0, -4)}
-  ${cote(X(5), Y(0), X(5), Y(25), '25 cm', 10, 0)}
-  ${cote(X(5), Y(78), X(5), Y(100), '22 cm', 10, 0)}
+  ${cote(X(14), Y(14) + 8, X(56), Y(14) + 8, '42 cm', 0, 8)}
+  ${cote(X(56) - 8, Y(14), X(56) - 8, Y(86), '72 cm', -8, 0)}
+  ${cote(X(0), Y(60), X(14), Y(60), '14', 0, -4)}
+  ${cote(X(56), Y(60), X(70), Y(60), '14', 0, -4)}
+  ${cote(X(7), Y(0), X(7), Y(14), '14', 7, 0)}
+  ${cote(X(7), Y(86), X(7), Y(100), '14', 7, 0)}
 </svg>`;
 
 // Schéma du dos : deux lattes qui dépassent en bas pour la prise
 const dos = `<svg viewBox="0 0 300 358" class="schema dos">
   <defs><marker id="g" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 4 4 0 7" fill="none" stroke="#e8601c" stroke-width="1.2"/></marker></defs>
   <rect x="${X(0)}" y="${Y(0)}" width="${70 * k}" height="${100 * k}" rx="2" fill="#eef4f2" stroke="#9fbfba"/>
-  <rect x="${X(11)}" y="${Y(25)}" width="${48 * k}" height="${53 * k}" rx="${4 * k}" fill="#fff" stroke="#9fbfba" stroke-dasharray="3 3"/>
+  <rect x="${X(14)}" y="${Y(14)}" width="${42 * k}" height="${72 * k}" rx="${3.6 * k}" fill="#fff" stroke="#9fbfba" stroke-dasharray="3 3"/>
   <rect x="${X(3)}" y="${Y(8)}" width="${2.5 * k}" height="${107 * k}" rx="1" fill="#c8945a" stroke="#8a5d2e"/>
   <rect x="${X(64.5)}" y="${Y(8)}" width="${2.5 * k}" height="${107 * k}" rx="1" fill="#c8945a" stroke="#8a5d2e"/>
   ${[12, 40, 68, 96].map((c) => `<circle cx="${X(4.25)}" cy="${Y(c)}" r="2" fill="#566a68"/><circle cx="${X(65.75)}" cy="${Y(c)}" r="2" fill="#566a68"/>`).join('')}
@@ -89,10 +89,11 @@ const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
     <div>
       <table>
         <tr><td>Format</td><td><b>70 × 100 cm</b>, vertical, impression recto seul.</td></tr>
-        <tr><td>Ouverture</td><td><b>48 × 53 cm</b>, coins arrondis (rayon 4 cm), centrée en largeur : 11 cm de chaque côté, 25 cm du haut, 22 cm du bas.</td></tr>
+        <tr><td>Ouverture</td><td><b>42 × 72 cm</b>, coins arrondis (rayon 3,6 cm), avec une bande de <b>14 cm</b> tout autour (en haut, en bas et sur les côtés).</td></tr>
         <tr><td>Fichier</td><td><b>cadre-photo-70x100-impression.pdf</b> (vectoriel, à l’échelle 1:1). Le contour rose en pointillé marque la découpe : il part avec la chute.</td></tr>
         <tr><td>Matériau</td><td><b>Akilux 5 mm</b> (carton alvéolaire plastique) : léger, facile à tenir longtemps. Le <b>forex 5 mm</b> est plus rigide et plus net, mais plus lourd et plus cher.</td></tr>
         <tr><td>Finition</td><td><b>Pelliculage mat</b> si possible : pas de reflets du soleil ni du flash sur les photos.</td></tr>
+        <tr><td>Décor</td><td>Les <b>27 livres du Nouveau Testament</b>, cochés, font le tour de l’ouverture : de Matthieu (en bas à gauche) à Apocalypse (en bas à droite).</td></tr>
         <tr><td>Quantité</td><td>1 exemplaire.</td></tr>
       </table>
     </div>
