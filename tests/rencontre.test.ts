@@ -3,10 +3,10 @@ import { DEFAULT_MEETING, csvCell, meetingMessages, meetingWhen, registrationSch
 
 describe("meetingWhen", () => {
   it("écrit la date en français", () => {
-    expect(meetingWhen(DEFAULT_MEETING, "fr")).toBe("mardi 22 décembre à 14h30");
+    expect(meetingWhen(DEFAULT_MEETING, "fr")).toBe("mardi 22 décembre à 15h");
   });
   it("écrit la date en anglais", () => {
-    expect(meetingWhen(DEFAULT_MEETING, "en")).toContain("14:30");
+    expect(meetingWhen(DEFAULT_MEETING, "en")).toContain("15:00");
     expect(meetingWhen(DEFAULT_MEETING, "en")).toContain("Tuesday");
   });
 });

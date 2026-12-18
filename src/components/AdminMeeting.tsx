@@ -305,7 +305,7 @@ function SettingsForm({ settings }: { settings: MeetingSettings }) {
           </label>
           <label className="champ">
             <span>Heure</span>
-            <input value={values.time} maxLength={20} placeholder="14h30" onChange={(event) => set("time", event.target.value)} required />
+            <input value={values.time} maxLength={20} placeholder="15h" onChange={(event) => set("time", event.target.value)} required />
           </label>
         </div>
         <label className="champ">
