@@ -27,7 +27,7 @@ export type MeetingSettings = {
 export const DEFAULT_MEETING: MeetingSettings = {
   status: "attente",
   date: "2026-12-22",
-  time: "15h30",
+  time: "14h30",
   place: "Bois de Sainte Anastasie, Yaoundé",
   placeDetails: null,
   invitationFr:
@@ -41,8 +41,8 @@ export const DEFAULT_MEETING: MeetingSettings = {
 export const FLYER_WIDTH = 2160;
 export const FLYER_HEIGHT = 2700;
 export const FLYER_ALT = {
-  fr: "Flyer « Viens ! » : rencontre de clôture, mardi 22 décembre 2026 dès 15h30, Bois de Sainte Anastasie, Yaoundé. Louange, témoignages, prière, casse-croûte.",
-  en: "“Viens !” flyer: closing gathering, Tuesday 22 December 2026 from 3:30 PM, Bois de Sainte Anastasie, Yaoundé. Worship, testimonies, prayer, snacks.",
+  fr: "Flyer « Viens ! » : rencontre de clôture, mardi 22 décembre 2026 dès 14h30, Bois de Sainte Anastasie, Yaoundé. Louange, témoignages, prière, casse-croûte.",
+  en: "“Viens !” flyer: closing gathering, Tuesday 22 December 2026 from 2:30 PM, Bois de Sainte Anastasie, Yaoundé. Worship, testimonies, prayer, snacks.",
 };
 export const flyerUrl = (file: string) => `/api/rencontre/flyer/${file}`;
 
@@ -80,7 +80,7 @@ export function teamLabel(id: string | null | undefined, locale: Locale = "fr"):
   return TEAMS.find((team) => team.id === id)?.label ?? id;
 }
 
-/** « mardi 22 décembre 2026 à 15h30 » */
+/** « mardi 22 décembre 2026 à 14h30 » */
 export function meetingWhen(settings: Pick<MeetingSettings, "date" | "time">, locale: Locale = "fr"): string {
   const time = locale === "en" ? settings.time.replace(/^(\d{1,2})h(\d{2})?$/, (_, h, m) => `${h}:${m ?? "00"}`) : settings.time;
   return `${formatDateLong(settings.date, locale)} ${locale === "en" ? "at" : "à"} ${time}`;

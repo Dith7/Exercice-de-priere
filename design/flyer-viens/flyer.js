@@ -12,14 +12,14 @@ const T = {
   fr: {
     lang: 'fr', org: 'EXERCICE DE PRIÈRE', tag: '45 jours dans la Parole, ça se fête !', ruban: 'RENCONTRE DE CLÔTURE',
     stickers: ['Louange', 'Témoignages', 'Prière', 'Casse-croûte'],
-    jour: 'MARDI', mois: 'DÉC. 2026', heure: 'DÈS 15H30', lieu: 'BOIS DE SAINTE ANASTASIE', ville: 'YAOUNDÉ',
+    jour: 'MARDI', mois: 'DÉC. 2026', heure: 'DÈS 14H30', lieu: 'BOIS DE SAINTE ANASTASIE', ville: 'YAOUNDÉ',
     cta: 'INSCRIVEZ-VOUS DANS L’APPLI', url: 'exercice-de-priere.online/rencontre', infos: 'Infos :',
     verse: '« L’Esprit et l’épouse disent : Viens. » Apocalypse 22.17',
   },
   en: {
     lang: 'en', org: 'EXERCICE DE PRIÈRE', tag: '45 days in the Word, let’s celebrate!', ruban: 'CLOSING GATHERING',
     stickers: ['Worship', 'Testimonies', 'Prayer', 'Snacks'],
-    jour: 'TUESDAY', mois: 'DEC. 2026', heure: 'FROM 3:30 PM', lieu: 'BOIS DE SAINTE ANASTASIE', ville: 'YAOUNDÉ',
+    jour: 'TUESDAY', mois: 'DEC. 2026', heure: 'FROM 2:30 PM', lieu: 'BOIS DE SAINTE ANASTASIE', ville: 'YAOUNDÉ',
     cta: 'REGISTER IN THE APP', url: 'exercice-de-priere.online/rencontre', infos: 'Info:',
     verse: '“The Spirit and the bride say, Come.” Revelation 22:17',
   },
