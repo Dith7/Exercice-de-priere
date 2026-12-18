@@ -22,8 +22,9 @@ for o in sorted(out,key=lambda o:-len(o['texte']))[:8]: print(len(o['texte']),o[
 import re
 for o in out:
     t=o['texte'].strip()
-    for a,b in (('“','”'),('«','»'),('‘','’')):
+    for a,b in (('“','”'),('«','»')):
         if t.count(a)!=t.count(b): t=t.replace(a,'').replace(b,'').strip()
+    t=t.replace('‘','')  # ’ sert d'apostrophe : on le garde toujours
     t=t[0].upper()+t[1:]
     t=re.sub(r'\s*[;,:]$','…',t)
     o['texte']=t
