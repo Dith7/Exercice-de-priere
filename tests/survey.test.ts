@@ -5,10 +5,11 @@ const mi = getSurvey("mi-parcours-2026")!;
 const bilan = getSurvey("bilan-2026")!;
 
 describe("ouverture des sondages", () => {
-  it("ouvre la mi-parcours du jour 22 au jour 42", () => {
+  it("ouvre la mi-parcours du jour 22 au jour 41 (arrêtée le jour 42)", () => {
     expect(openSurvey("2026-11-28")).toBeUndefined(); // jour 21
     expect(openSurvey("2026-11-29")?.key).toBe("mi-parcours-2026"); // jour 22
-    expect(openSurvey("2026-12-19")?.key).toBe("mi-parcours-2026"); // jour 42
+    expect(openSurvey("2026-12-18")?.key).toBe("mi-parcours-2026"); // jour 41
+    expect(openSurvey("2026-12-19")).toBeUndefined(); // jour 42 : arrêtée
     expect(openSurvey("2026-12-20")).toBeUndefined(); // jour 43
   });
   it("ouvre le bilan le dernier jour et jusqu'au 31 décembre", () => {

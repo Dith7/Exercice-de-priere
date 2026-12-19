@@ -134,7 +134,9 @@ const MI_PARCOURS: Survey = {
   ],
   isOpen: (date) => {
     const state = programStateFor(date);
-    return state.phase === "active" && state.day >= 22 && state.day <= 42;
+    // Arrêté le 19 décembre 2026 (jour 42) à la demande de l'équipe : les réponses
+    // déjà reçues restent visibles dans l'admin, mais on n'en recueille plus.
+    return state.phase === "active" && state.day >= 22 && state.day <= 41;
   },
 };
 
